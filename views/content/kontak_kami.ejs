@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kontak | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Hubungi sekretariat INKINDO Jawa Tengah: telepon, WhatsApp, alamat, jam pelayanan, dan formulir pesan. Prototipe dengan data contoh.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1" class="kt">
+  <div class="container-xl kt-tata">
+    <div class="kt-info">
+      <h1>Hubungi sekretariat</h1>
+      <p class="pengantar">Telepon, kirim WhatsApp, atau <a href="#judulForm">tulis pesan lewat formulir</a>.</p>
+      <ul class="kt-saluran" id="ktSaluran"></ul>
+      <section class="kt-jam" aria-labelledby="judulJam">
+        <h2 id="judulJam">Jam pelayanan</h2>
+        <p class="catatan-contoh"><i class="bi bi-info-circle" aria-hidden="true"></i> Jam dan hari libur masih contoh. Data resmi diisi sekretariat.</p>
+        <p class="kt-status" id="ktStatus"></p>
+        <table><caption class="visually-hidden">Jam pelayanan sekretariat per hari, waktu WIB</caption><tbody id="ktJam"></tbody></table>
+      </section>
+    </div>
+    <div class="kt-amplop" id="ktAmplop">
+      <!-- Di Express: beri action="/kontak" method="post", lalu periksa ulang isinya di server -->
+      <form class="kt-surat" id="ktForm" novalidate aria-labelledby="judulForm">
+        <h2 id="judulForm">Tulis pesan</h2>
+        <fieldset aria-describedby="salahKeperluan">
+          <legend>Tentang apa?</legend>
+          <div class="kt-pilihan" id="ktKeperluan"></div>
+          <p class="kt-salah" id="salahKeperluan" hidden></p>
+          <p class="kt-petunjuk" id="ktPetunjuk" aria-live="polite" hidden></p>
+        </fieldset>
+        <div class="kt-dua">
+          <div><label for="nama">Nama</label><input class="form-control" id="nama" name="nama" autocomplete="name" required aria-describedby="salahNama"><p class="kt-salah" id="salahNama" hidden></p></div>
+          <div><label for="usaha">Badan usaha <span>(boleh kosong)</span></label><input class="form-control" id="usaha" name="usaha" autocomplete="organization"></div>
+          <div><label for="surel">Surel</label><input class="form-control" id="surel" name="surel" type="email" autocomplete="email" required aria-describedby="salahSurel"><p class="kt-salah" id="salahSurel" hidden></p></div>
+          <div><label for="telepon">Telepon <span>(boleh kosong)</span></label><input class="form-control" id="telepon" name="telepon" type="tel" autocomplete="tel"></div>
+        </div>
+        <div><label for="pesan">Pesan</label><textarea class="form-control" id="pesan" name="pesan" rows="5" maxlength="1000" required aria-describedby="salahPesan sisaPesan"></textarea>
+          <p class="kt-salah" id="salahPesan" hidden></p><p class="kt-sisa" id="sisaPesan"></p></div>
+        <button type="submit" class="btn btn-primary btn-lg">Kirim pesan</button>
+      </form>
+      <div class="kt-depan" aria-hidden="true"></div>
+      <div class="kt-selesai" id="ktSelesai" hidden>
+        <svg viewBox="0 0 360 330" aria-hidden="true">
+          <path d="M0 110h360v220H0z" fill="#06304f"/>
+          <g class="kt-kertas"><path d="M30 30h300v240H30z" fill="#fff"/><path d="M60 70h150v12H60zM60 104h240v8H60zM60 126h240v8H60zM60 148h180v8H60z" fill="#cbdde7"/></g>
+          <path d="M0 110 180 235 0 330z" fill="#0072bc"/><path d="M360 110 180 235 360 330z" fill="#005a96"/><path d="M0 330 180 205 360 330z" fill="#57c5d0"/>
+          <path class="kt-tutup" d="M0 110h360L180 250z" fill="#0072bc" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <h2 id="judulSelesai" tabindex="-1">Formulir terisi lengkap</h2>
+        <p id="ktKabar"></p>
+        <button type="button" class="btn btn-outline-primary" id="ktLagi">Tulis pesan lain</button>
+      </div>
+    </div>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/kontak.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berita | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Berita, pengumuman, panduan, dan agenda INKINDO Jawa Tengah. Prototipe dengan data contoh.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="container-xl br-kepala">
+    <h1>Berita dan agenda</h1>
+    <p>Kegiatan, pelatihan, dan pengumuman untuk anggota. Semua isinya masih contoh.</p>
+    <a class="br-ke-agenda" href="#judulAgenda">Lihat agenda terdekat</a>
+  </div>
+  <article class="br-utama gelap" id="brUtama"></article>
+  <div class="container-xl br-tata">
+    <section aria-labelledby="jumlah">
+      <form class="br-saring" id="brForm" role="search" data-u>
+        <div><label for="q">Cari berita</label><input class="form-control" id="q" name="q" type="search" placeholder="Misalnya pelatihan" autocomplete="off"></div>
+        <div class="pf-bidang" id="brKategori" role="group" aria-label="Kategori"></div>
+      </form>
+      <div class="pf-ringkas" data-u><h2 id="jumlah" tabindex="-1" aria-live="polite"></h2><button type="button" class="btn btn-link px-0" data-reset id="brReset" hidden>Reset</button></div>
+      <ul class="br-daftar" id="brDaftar"></ul>
+      <div class="kosong-hasil" id="kosong" hidden>
+        <h3>Tidak ada berita yang cocok</h3>
+        <p>Coba kata lain, atau tampilkan semua berita.</p>
+        <button type="button" class="btn btn-primary" data-reset>Tampilkan semua berita</button>
+      </div>
+      <button type="button" class="btn btn-outline-primary mt-4" id="brLagi" hidden></button>
+    </section>
+    <aside class="br-agenda" aria-labelledby="judulAgenda">
+      <h2 id="judulAgenda" data-u>Agenda terdekat</h2>
+      <ol id="brAgenda"></ol>
+    </aside>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/berita.js"></script>
+</body>
+</html>

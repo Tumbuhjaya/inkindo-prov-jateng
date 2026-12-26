@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Berita | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Berita INKINDO Jawa Tengah. Prototipe dengan data contoh.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<% include ../template/header.ejs %>
+<body data-menu-aktif="/berita/detail/<%= id %>">
+<main id="isi" tabindex="-1">
+  <article id="baca" class="baca" data-id="<%= id %>"></article>
+  <section class="baca-lain" id="bacaLain" aria-labelledby="judulLain">
+    <div class="container-xl">
+      <div class="kepala-bagian"><h2 id="judulLain" class="mb-0">Berita lainnya</h2><a href="/berita">Lihat semua berita</a></div>
+      <ul id="daftarLain"></ul>
+    </div>
+  </section>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/berita-baca.js"></script>
+</body>
+</html>

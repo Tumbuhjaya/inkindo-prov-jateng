@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil anggota | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Profil anggota INKINDO Jawa Tengah: spesialisasi, kualifikasi, kontak, dan project. Prototipe dengan data contoh.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-menu-aktif="/direktori">
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="container-xl ks">
+    <a class="baca-kembali" href="/direktori"><i class="bi bi-chevron-left" aria-hidden="true"></i> Direktori anggota</a>
+    <div class="ks-tata" id="ksTata" data-id="<%= id %>">
+      <div class="ks-kartu" id="ksKartu"></div>
+      <div class="ks-badan">
+        <section id="project" aria-labelledby="judulProject">
+          <div class="kepala-bagian"><h2 id="judulProject" class="mb-0">Project</h2><a id="ksSemua" hidden>Buka di Portofolio</a></div>
+          <div id="ksJelajah"></div>
+          <div class="ks-lainnya" id="ksTabelProject" hidden></div>
+        </section>
+        <section class="ks-prestasi gelap" id="prestasi" aria-labelledby="judulPrestasi">
+          <h2 id="judulPrestasi">Penghargaan hasil karya</h2>
+          <div id="ksPrestasi"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/konsultan.js"></script>
+</body>
+</html>

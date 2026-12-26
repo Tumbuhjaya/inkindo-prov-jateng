@@ -33,6 +33,14 @@ var cek_login_all = require('./isine/login.js').cek_login_all;
 // FE
 var basic = require('./isine/basic.js');
 var data = require('./isine/data.js');
+var direktori = require('./isine/direktori.js');
+var portofolio = require('./isine/portofolio.js');
+var peta_spasial = require('./isine/peta_spasial.js');
+var tentang_kami = require('./isine/tentang_kami.js');
+var berita = require('./isine/berita.js');
+var kontak_kami = require('./isine/kontak_kami.js');
+var login_user = require('./isine/login_user.js');
+var pendaftaran = require('./isine/pendaftaran.js');
 
 // BO
 var manajemen_basic = require('./isine/manajemen_basic.js');
@@ -104,6 +112,14 @@ app.use('/upload_excel', upload_excel);
 // FE
 app.use('/basic', basic);
 app.use('/data', data);
+app.use('/direktori', direktori);
+app.use('/portofolio', portofolio);
+app.use('/peta_spasial', peta_spasial);
+app.use('/tentang_kami', tentang_kami);
+app.use('/berita', berita);
+app.use('/kontak_kami', kontak_kami);
+app.use('/login_user', login_user);
+app.use('/pendaftaran', pendaftaran);
 
 // BO
 app.use('/manajemen_basic', manajemen_basic);
@@ -137,6 +153,10 @@ app.get('/backoffice', cek_login_all,async function (req, res) {
 });
 app.get('/', function (req, res) {
   res.render('content/index')
+});
+
+app.get('/baru', function (req, res) {
+  res.render('content/index_baru')
 });
 app.get('/get_kab',async function (req, res) {
   let data = await sql_enak.raw(`select jk.kdpkab ,jk.wadmkk  from jateng_kemendagri jk `)

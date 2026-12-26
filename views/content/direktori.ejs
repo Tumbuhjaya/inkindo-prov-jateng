@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Direktori anggota | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Saring anggota INKINDO Jawa Tengah menurut spesialisasi, kabupaten/kota, kualifikasi, dan status keanggotaan. Prototipe dengan data contoh.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="dir-kepala">
+    <div class="container-xl">
+      <h1>Direktori anggota</h1>
+      <p class="pengantar">Cari anggota INKINDO Jawa Tengah menurut nama, spesialisasi, lokasi, dan kualifikasi. Seluruh isi direktori ini masih data contoh.</p>
+      <form class="dir-cari" id="formCari" role="search">
+        <label class="visually-hidden" for="q">Nama atau spesialisasi</label>
+        <input class="form-control" id="q" name="q" type="search" placeholder="Nama atau spesialisasi" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Cari</button>
+      </form>
+    </div>
+  </div>
+  <div class="container-xl dir-tata" id="atasHasil">
+    <aside class="panel-filter offcanvas-lg offcanvas-start" tabindex="-1" id="panelFilter" aria-labelledby="judulFilter">
+      <div class="offcanvas-header">
+        <h2 class="offcanvas-title fs-4" id="judulFilter">Filter</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#panelFilter" aria-label="Tutup filter"></button>
+      </div>
+      <div class="offcanvas-body d-block">
+        <form id="formFilter">
+          <label class="judul-filter" for="fKab">Kabupaten/kota</label>
+          <select class="form-select" id="fKab" name="kab"></select>
+          <fieldset><legend>Status keanggotaan</legend><div id="fStatus"></div></fieldset>
+          <fieldset><legend>Spesialisasi</legend><div id="fBidang"></div></fieldset>
+          <fieldset><legend>Kualifikasi</legend><div id="fKual"></div></fieldset>
+        </form>
+        <div class="d-lg-none d-grid gap-2 mt-4">
+          <button type="button" class="btn btn-primary" id="tombolHasil" data-bs-dismiss="offcanvas" data-bs-target="#panelFilter"></button>
+          <button type="button" class="btn btn-outline-primary" data-reset>Reset filter</button>
+        </div>
+      </div>
+    </aside>
+    <section aria-labelledby="jumlah">
+      <div class="alat">
+        <h2 id="jumlah" tabindex="-1" aria-live="polite"></h2>
+        <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#panelFilter" aria-controls="panelFilter"><i class="bi bi-sliders" aria-hidden="true"></i> Filter<span id="jmlFilter"></span></button>
+        <div>
+          <label class="visually-hidden" for="urut">Urutkan</label>
+          <select class="form-select" id="urut"><option value="nama">Urut nama A–Z</option><option value="project">Project terbanyak</option></select>
+        </div>
+        <div class="btn-group" role="group" aria-label="Tampilan hasil">
+          <input type="radio" class="btn-check" name="tampil" id="tampilKartu" value="kartu"><label class="btn btn-outline-primary" for="tampilKartu"><i class="bi bi-grid" aria-hidden="true"></i><span class="visually-hidden">Kartu</span></label>
+          <input type="radio" class="btn-check" name="tampil" id="tampilDaftar" value="daftar"><label class="btn btn-outline-primary" for="tampilDaftar"><i class="bi bi-list-ul" aria-hidden="true"></i><span class="visually-hidden">Daftar</span></label>
+        </div>
+      </div>
+      <ul class="label-aktif" id="labelAktif" aria-label="Filter aktif"></ul>
+      <ul class="hasil kartu" id="hasil"></ul>
+      <div class="kosong-hasil" id="kosong" hidden>
+        <h3>Tidak ada anggota yang cocok</h3>
+        <p>Hapus salah satu filter di atas, atau mulai lagi dari seluruh direktori.</p>
+        <button type="button" class="btn btn-primary" data-reset>Reset filter</button>
+      </div>
+      <nav class="halaman d-flex flex-wrap justify-content-between align-items-center gap-3" aria-label="Halaman hasil">
+        <p class="mb-0 text-body-secondary" id="rentang"></p>
+        <div id="halaman"></div>
+      </nav>
+    </section>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/direktori.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar menjadi anggota | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Daftarkan badan usaha konsultansi Anda menjadi anggota INKINDO Jawa Tengah lewat SIMPRO. Prototipe, belum mengirim data.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="container-xl df">
+    <h1>Daftar menjadi anggota</h1>
+    <p class="pengantar">Isi data badan usaha Anda dalam empat langkah. Sudah terdaftar? <a href="/login_user">Masuk anggota</a>.</p>
+    <ol class="df-langkah" id="dfLangkah">
+      <li><button type="button" data-ke="1"><b>1</b> <span>Badan usaha</span></button></li>
+      <li><button type="button" data-ke="2"><b>2</b> <span>Spesialisasi</span></button></li>
+      <li><button type="button" data-ke="3"><b>3</b> <span>Kontak</span></button></li>
+      <li><button type="button" data-ke="4"><b>4</b> <span>Dokumen</span></button></li>
+    </ol>
+    <div class="df-tata">
+      <!-- Di Express: beri action="/daftar" method="post" enctype="multipart/form-data", lalu periksa ulang isi dan berkasnya di server -->
+      <form class="isian" id="dfForm" novalidate>
+        <section data-langkah="1" aria-labelledby="dfJudul1">
+          <h2 id="dfJudul1" tabindex="-1">Badan usaha</h2>
+          <fieldset aria-describedby="salah-bentuk"><legend>Bentuk usaha</legend>
+            <div class="kt-pilihan">
+              <input class="visually-hidden" type="radio" name="bentuk" id="bentuk-pt" value="PT"><label for="bentuk-pt">PT</label>
+              <input class="visually-hidden" type="radio" name="bentuk" id="bentuk-cv" value="CV"><label for="bentuk-cv">CV</label>
+              <input class="visually-hidden" type="radio" name="bentuk" id="bentuk-lain" value="Lainnya"><label for="bentuk-lain">Lainnya</label>
+            </div><p class="kt-salah" id="salah-bentuk" hidden></p>
+          </fieldset>
+          <div><label for="nama">Nama badan usaha</label><input class="form-control" id="nama" name="nama" autocomplete="organization" maxlength="100" aria-describedby="bantu-nama salah-nama"><p class="bantu" id="bantu-nama">Tanpa PT atau CV di depannya.</p><p class="kt-salah" id="salah-nama" hidden></p></div>
+          <div><label for="kab">Kabupaten/kota</label><select class="form-select" id="kab" name="kab" aria-describedby="salah-kab"><option value="">Pilih kabupaten/kota</option></select><p class="kt-salah" id="salah-kab" hidden></p></div>
+          <div><label for="alamat">Alamat kantor</label><textarea class="form-control" id="alamat" name="alamat" rows="2" maxlength="200" autocomplete="street-address" aria-describedby="salah-alamat"></textarea><p class="kt-salah" id="salah-alamat" hidden></p></div>
+        </section>
+        <section data-langkah="2" aria-labelledby="dfJudul2" hidden>
+          <h2 id="dfJudul2" tabindex="-1">Spesialisasi dan kualifikasi</h2>
+          <fieldset aria-describedby="salah-bidang"><legend>Spesialisasi <span>(bisa lebih dari satu)</span></legend>
+            <div class="df-bidang" id="dfBidang"></div><p class="kt-salah" id="salah-bidang" hidden></p>
+          </fieldset>
+          <fieldset aria-describedby="bantuKual salah-kualifikasi"><legend>Kualifikasi</legend>
+            <div class="kt-pilihan" id="dfKual"></div>
+            <p class="bantu" id="bantuKual">Sesuai yang tertulis di sertifikat badan usaha (SBU).</p><p class="kt-salah" id="salah-kualifikasi" hidden></p>
+          </fieldset>
+          <div><label for="sertifikat">No. sertifikat <span>(boleh kosong)</span></label><input class="form-control" id="sertifikat" name="sertifikat" maxlength="60" aria-describedby="salah-sertifikat"><p class="kt-salah" id="salah-sertifikat" hidden></p></div>
+        </section>
+        <section data-langkah="3" aria-labelledby="dfJudul3" hidden>
+          <h2 id="dfJudul3" tabindex="-1">Penanggung jawab dan kontak</h2>
+          <div><label for="direktur">Nama direktur/penanggung jawab</label><input class="form-control" id="direktur" name="direktur" autocomplete="name" maxlength="100" aria-describedby="salah-direktur"><p class="kt-salah" id="salah-direktur" hidden></p></div>
+          <div class="kt-dua">
+            <div><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" aria-describedby="bantu-email salah-email"><p class="bantu" id="bantu-email">Akun masuk dikirim ke sini setelah pendaftaran disetujui.</p><p class="kt-salah" id="salah-email" hidden></p></div>
+            <div><label for="whatsapp">No. WhatsApp</label><input class="form-control" id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="08…" aria-describedby="salah-whatsapp"><p class="kt-salah" id="salah-whatsapp" hidden></p></div>
+            <div><label for="telepon">No. telepon kantor <span>(boleh kosong)</span></label><input class="form-control" id="telepon" name="telepon" type="tel" autocomplete="off" aria-describedby="salah-telepon"><p class="kt-salah" id="salah-telepon" hidden></p></div>
+            <div><label for="fax">No. fax <span>(boleh kosong)</span></label><input class="form-control" id="fax" name="fax" type="tel" autocomplete="off" aria-describedby="salah-fax"><p class="kt-salah" id="salah-fax" hidden></p></div>
+          </div>
+        </section>
+        <section data-langkah="4" aria-labelledby="dfJudul4" hidden>
+          <h2 id="dfJudul4" tabindex="-1">Dokumen</h2>
+          <p class="catatan-contoh"><i class="bi bi-info-circle" aria-hidden="true"></i> Daftar dokumen ini contoh. Syarat resmi diisi sekretariat.</p>
+          <p class="mb-0">Setiap berkas berupa PDF, JPG, atau PNG, paling besar 5 MB.</p>
+          <div class="berkas" data-berkas="akta">
+            <div><b id="judul-akta">Akta pendirian</b><p class="bantu" id="nama-akta" data-asal="Wajib">Wajib</p></div>
+            <div class="berkas-aksi"><input class="visually-hidden" type="file" id="akta" name="akta" accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="judul-akta" aria-describedby="nama-akta salah-akta"><label class="btn btn-outline-primary" for="akta">Pilih berkas</label><button type="button" class="btn btn-link" data-lepas-berkas="akta" aria-label="Lepas berkas Akta pendirian" hidden>Lepas</button></div>
+            <p class="kt-salah" id="salah-akta" hidden></p>
+          </div>
+          <div class="berkas" data-berkas="nib">
+            <div><b id="judul-nib">Nomor Induk Berusaha (NIB)</b><p class="bantu" id="nama-nib" data-asal="Wajib">Wajib</p></div>
+            <div class="berkas-aksi"><input class="visually-hidden" type="file" id="nib" name="nib" accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="judul-nib" aria-describedby="nama-nib salah-nib"><label class="btn btn-outline-primary" for="nib">Pilih berkas</label><button type="button" class="btn btn-link" data-lepas-berkas="nib" aria-label="Lepas berkas Nomor Induk Berusaha (NIB)" hidden>Lepas</button></div>
+            <p class="kt-salah" id="salah-nib" hidden></p>
+          </div>
+          <div class="berkas" data-berkas="sbu">
+            <div><b id="judul-sbu">Sertifikat badan usaha (SBU)</b><p class="bantu" id="nama-sbu" data-asal="Boleh menyusul">Boleh menyusul</p></div>
+            <div class="berkas-aksi"><input class="visually-hidden" type="file" id="sbu" name="sbu" accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="judul-sbu" aria-describedby="nama-sbu salah-sbu"><label class="btn btn-outline-primary" for="sbu">Pilih berkas</label><button type="button" class="btn btn-link" data-lepas-berkas="sbu" aria-label="Lepas berkas Sertifikat badan usaha (SBU)" hidden>Lepas</button></div>
+            <p class="kt-salah" id="salah-sbu" hidden></p>
+          </div>
+          <div class="berkas" data-berkas="ahli">
+            <div><b id="judul-ahli">Data tenaga ahli</b><p class="bantu" id="nama-ahli" data-asal="Boleh menyusul">Boleh menyusul</p></div>
+            <div class="berkas-aksi"><input class="visually-hidden" type="file" id="ahli" name="ahli" accept=".pdf,.jpg,.jpeg,.png" aria-labelledby="judul-ahli" aria-describedby="nama-ahli salah-ahli"><label class="btn btn-outline-primary" for="ahli">Pilih berkas</label><button type="button" class="btn btn-link" data-lepas-berkas="ahli" aria-label="Lepas berkas Data tenaga ahli" hidden>Lepas</button></div>
+            <p class="kt-salah" id="salah-ahli" hidden></p>
+          </div>
+          <div><label class="centang" for="setuju"><input class="form-check-input" type="checkbox" id="setuju" name="setuju" aria-describedby="salah-setuju"> <span>Data yang saya isi benar, dan saya setuju profil badan usaha ini tampil di SIMPRO.</span></label><p class="kt-salah" id="salah-setuju" hidden></p></div>
+        </section>
+        <div class="df-aksi">
+          <button type="submit" class="btn btn-primary btn-lg" id="dfMaju">Lanjut</button>
+          <button type="button" class="btn btn-link" id="dfMundur" hidden>Kembali</button>
+        </div>
+      </form>
+      <div class="df-selesai" id="dfSelesai" hidden>
+        <h2 id="dfJudulSelesai" tabindex="-1">Formulir terisi lengkap</h2>
+        <p id="dfKabar"></p>
+        <p>Untuk mendaftar sekarang, hubungi sekretariat lewat WhatsApp.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" id="dfWa" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Hubungi sekretariat</a>
+          <button type="button" class="btn btn-outline-primary" id="dfUbah">Periksa lagi isian</button>
+        </div>
+      </div>
+      <aside class="df-pratinjau" aria-labelledby="dfPratinjauJudul">
+        <h2 id="dfPratinjauJudul">Tampilan Anda di Direktori</h2>
+        <div id="dfKartu"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/daftar.js"></script>
+</body>
+</html>

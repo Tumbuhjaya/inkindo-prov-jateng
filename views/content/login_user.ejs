@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk anggota | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Masuk ke akun anggota SIMPRO INKINDO Jawa Tengah. Prototipe, belum mengirim data.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="container-xl ms">
+    <div class="ms-isi">
+      <!-- Di Express: beri action="/masuk" method="post" -->
+      <form class="isian" id="msForm" novalidate aria-labelledby="msJudul">
+        <h1 id="msJudul">Masuk anggota</h1>
+        <div><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="username" aria-describedby="salah-email"><p class="kt-salah" id="salah-email" hidden></p></div>
+        <div><label for="sandi">Kata sandi</label>
+          <div class="ms-sandi"><input class="form-control" id="sandi" name="sandi" type="password" autocomplete="current-password" aria-describedby="salah-sandi"><button type="button" id="msLihat" aria-pressed="false" aria-controls="sandi">Tampilkan</button></div><p class="kt-salah" id="salah-sandi" hidden></p></div>
+        <div class="ms-baris"><label class="centang" for="ingat"><input class="form-check-input" type="checkbox" id="ingat" name="ingat"> <span>Ingat saya di perangkat ini</span></label><a href="#lupa">Lupa kata sandi?</a></div>
+        <button type="submit" class="btn btn-primary btn-lg">Masuk</button>
+        <p class="kt-petunjuk m-0" id="msKabar" role="status" hidden></p>
+        <p class="ms-ganti">Belum menjadi anggota? <a href="/pendaftaran">Daftar menjadi anggota</a></p>
+      </form>
+      <form class="isian" id="msLupa" novalidate aria-labelledby="msJudulLupa" hidden>
+        <h1 id="msJudulLupa" tabindex="-1">Lupa kata sandi</h1>
+        <p class="pengantar">Tulis email akun Anda. Tautan untuk membuat kata sandi baru akan dikirim ke sana.</p>
+        <div><label for="emailLupa">Email</label><input class="form-control" id="emailLupa" name="emailLupa" type="email" autocomplete="username" aria-describedby="salah-emailLupa"><p class="kt-salah" id="salah-emailLupa" hidden></p></div>
+        <button type="submit" class="btn btn-primary btn-lg">Kirim tautan</button>
+        <p class="kt-petunjuk m-0" id="msKabarLupa" role="status" hidden></p>
+        <p class="ms-ganti"><a href="/login_user">Kembali ke halaman masuk</a></p>
+      </form>
+    </div>
+    <div class="ms-panel gelap">
+      <svg id="logoAjakan" viewBox="0 0 926 916" aria-hidden="true" data-u="logo"></svg>
+      <h2>Yang bisa Anda lakukan setelah masuk</h2>
+      <ul>
+        <li>Perbarui profil dan kontak badan usaha.</li>
+        <li>Tambah project, penghargaan, dan karya ilmiah.</li>
+        <li>Daftar pelatihan dan kegiatan anggota.</li>
+      </ul>
+    </div>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/masuk.js"></script>
+</body>
+</html>

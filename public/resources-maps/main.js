@@ -1,4 +1,5 @@
-var root ="http://survplus.id:8936"
+// var root ="http://survplus.id:8936"
+var root ="http://localhost.id:8936"
    String.prototype.replaceAll = function(search, replacement) {
        var target = this;
        return target.split(search).join(replacement);

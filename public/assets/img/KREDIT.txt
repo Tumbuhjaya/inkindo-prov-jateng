@@ -1,0 +1,131 @@
+﻿KREDIT FOTO
+Semua foto dari Wikimedia Commons, diperkecil dan dipotong. Foto hanya ilustrasi, bukan hasil kerja konsultan contoh.
+
+hero/lawang-sewu.jpg, project/gedung-halaman.jpg
+  Judul   : Lawang Sewu (Arief Broto Susilo) - Flickr.jpg
+  Pembuat : Arief Broto Susilo
+  Lisensi : CC0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Lawang_Sewu_(Arief_Broto_Susilo)_-_Flickr.jpg
+
+project/gedung-heritage.jpg
+  Judul   : Lawang Sewu (Timothy Subroto) - Flickr.jpg
+  Pembuat : Timothy Subroto
+  Lisensi : CC BY-SA 2.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Lawang_Sewu_(Timothy_Subroto)_-_Flickr.jpg
+
+hero/tol-semarang-solo.jpg, project/jalan-tol.jpg
+  Judul   : Jalan TOL Semarang-Solo, Indonesia.jpg
+  Pembuat : Inas Hasna Azizah
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Jalan_TOL_Semarang-Solo,_Indonesia.jpg
+
+project/alat-berat.jpg
+  Judul   : Excavator Komatsu PC200 yang digunakan untuk rekontruksi Jembatan Sungai Dengkeng Cawas (difoto sore 16 Oktober 2026).jpg
+  Pembuat : Dani Safa Adi Nugraha
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Excavator_Komatsu_PC200_yang_digunakan_untuk_rekontruksi_Jembatan_Sungai_Dengkeng_Cawas_(difoto_sore_16_Oktober_2026).jpg
+
+project/jembatan-rangka.jpg
+  Judul   : Jembatan Cepu, Blora, Jateng, Indonesia.jpg
+  Pembuat : PL09Puryono
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Jembatan_Cepu,_Blora,_Jateng,_Indonesia.jpg
+
+project/konstruksi-jembatan.jpg
+  Judul   : Jembatan Sungai Dengkeng Cawas dalam masa rekontruksi (difoto sore 16 Oktober 2026).jpg
+  Pembuat : Dani Safa Adi Nugraha
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Jembatan_Sungai_Dengkeng_Cawas_dalam_masa_rekontruksi_(difoto_sore_16_Oktober_2026).jpg
+
+project/sungai-normalisasi.jpg
+  Judul   : Jembatan Sungai Dengkeng Cawas yang sedang dihancurkan (Demolisi) untuk di Rekonstruksi (difoto jam 09.26 tanggal 12 Juli 2026).jpg
+  Pembuat : Dani Safa Adi Nugraha
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Jembatan_Sungai_Dengkeng_Cawas_yang_sedang_dihancurkan_(Demolisi)_untuk_di_Rekonstruksi_(difoto_jam_09.26_tanggal_12_Juli_2026).jpg
+
+hero/kalikuto.jpg, project/jembatan-lengkung.jpg
+  Judul   : Kalikuto Bridge.jpg
+  Pembuat : Uncredited
+  Lisensi : Public domain
+  Sumber  : https://commons.wikimedia.org/wiki/File:Kalikuto_Bridge.jpg
+
+project/terminal-joglo.jpg
+  Judul   : AhmadYaniTerminal.jpg
+  Pembuat : Davidelit
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:AhmadYaniTerminal.jpg
+
+project/kanopi-terminal.jpg
+  Judul   : Jenderal Ahmad Yani International Airport (49810893452).jpg
+  Pembuat : Jorge Franganillo
+  Lisensi : CC BY 2.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Jenderal_Ahmad_Yani_International_Airport_(49810893452).jpg
+
+project/terminal-apron.jpg
+  Judul   : SemarangAirportTerminal.jpg
+  Pembuat : Davidelit
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:SemarangAirportTerminal.jpg
+
+hero/semarang-udara.jpg, project/kawasan-masjid.jpg
+  Judul   : Indonesia - View of Semarang.jpg
+  Pembuat : P. Hughes
+  Lisensi : CC BY 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Indonesia_-_View_of_Semarang.jpg
+
+project/plaza-tangga.jpg
+  Judul   : MAJT.jpg
+  Pembuat : JV051Neni
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:MAJT.jpg
+
+project/pelataran-masjid.jpg
+  Judul   : Masjid Agung Semarang.jpg
+  Pembuat : Zanaven
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Masjid_Agung_Semarang.jpg
+
+project/balai-kota.jpg
+  Judul   : Balai Kota Semarang.JPG
+  Pembuat : Midori
+  Lisensi : CC BY 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Balai_Kota_Semarang.JPG
+
+project/koridor-malam.jpg
+  Judul   : Bangunan Usahagudang Tiga Unit 1, Semarang, 2025 (01).jpg
+  Pembuat : Bahnfrend
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Bangunan_Usahagudang_Tiga_Unit_1,_Semarang,_2025_(01).jpg
+
+project/gedung-kampus.jpg
+  Judul   : IKIP Veteran.jpg
+  Pembuat : PL09Puryono
+  Lisensi : CC0
+  Sumber  : https://commons.wikimedia.org/wiki/File:IKIP_Veteran.jpg
+
+project/kawasan-industri.jpg
+  Judul   : Kiw1.jpg
+  Pembuat : PT KIW
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Kiw1.jpg
+
+hero/dieng.jpg, project/lereng-dieng.jpg
+  Judul   : 047 The Road to Dieng.jpg
+  Pembuat : Anandajoti
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:047_The_Road_to_Dieng.jpg
+
+project/telaga-dieng.jpg
+  Judul   : 050 Dieng at Dawn.jpg
+  Pembuat : Anandajoti
+  Lisensi : CC BY-SA 3.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:050_Dieng_at_Dawn.jpg
+
+project/desa-dieng.jpg
+  Judul   : A day in the Dieng Plateau (14011488960).jpg
+  Pembuat : Bryn Pinzgauer
+  Lisensi : CC BY 2.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:A_day_in_the_Dieng_Plateau_(14011488960).jpg
+
+PETA
+Batas kabupaten/kota: geoBoundaries gbOpen IDN ADM2 (BPS, WFP, OCHA ROAP), CC BY 3.0 IGO, disederhanakan.
