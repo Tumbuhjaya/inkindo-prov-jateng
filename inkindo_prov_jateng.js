@@ -148,7 +148,7 @@ WHERE a.deleted_at  is null and YEAR(CURRENT_DATE()) - COALESCE(d.max_tahun, 0)<
 	"Asia/Jakarta" // timeZone
 );
 job.start() 
-app.get('/backoffice', cek_login_all,async function (req, res) {
+app.get('/dashboard', cek_login_all,async function (req, res) {
   res.render('content-backoffice/index',{user:req.user[0], });
 });
 app.get('/', function (req, res) {

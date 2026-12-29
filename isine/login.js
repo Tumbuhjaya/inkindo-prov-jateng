@@ -149,14 +149,14 @@ router.get('/auth/google',
 router.get('/auth/google/callback', 
   passport.authenticate('google', { failureRedirect: '/' }),
   function(req, res) {
-    res.redirect("/backoffice")}
+    res.redirect("/dashboard")}
   );
 
 
 router.get('/',async function(req, res) {
 var tujuan = req.flash('tujuan');
 var pesan = req.flash('pesan');
-var menuju = "/backoffice";
+var menuju = "/dashboard";
 	if(tujuan!=""){
 		 menuju = tujuan;
 	}
