@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iuran anggota | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Rekapitulasi iuran keanggotaan INKINDO Jawa Tengah: target, realisasi, dan tunggakan per tahun, serta besaran iuran menurut kualifikasi.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body data-menu-aktif="/iuran">
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="dir-kepala">
+    <div class="container-xl">
+      <h1>Rekapitulasi iuran keanggotaan</h1>
+      <p class="pengantar">Target, realisasi, dan tunggakan iuran anggota INKINDO Jawa Tengah.</p>
+    </div>
+  </div>
+  <div class="container-xl iuran">
+    <% if (adaRekap) { %>
+    <div id="iuranRekap">
+      <div class="iuran-tahun" id="iuranTahun" role="group" aria-label="Tahun"></div>
+      <h2 class="visually-hidden" id="iuranPeriode" aria-live="polite"></h2>
+      <dl class="iuran-total">
+        <div class="kartu-target" data-seri="target" data-u><dt><i class="bi bi-bullseye" aria-hidden="true"></i>Total target iuran</dt><dd id="totalTarget">–</dd><dd class="iuran-porsi"><span class="iuran-bar" aria-hidden="true"><span></span></span><span class="iuran-ket"></span></dd></div>
+        <div class="kartu-realisasi" data-seri="realisasi" data-u><dt><i class="bi bi-cash-coin" aria-hidden="true"></i>Total realisasi iuran</dt><dd id="totalRealisasi">–</dd><dd class="iuran-porsi"><span class="iuran-bar" aria-hidden="true"><span></span></span><span class="iuran-ket"></span></dd></div>
+        <div class="kartu-tunggakan" data-seri="tunggakan" data-u><dt><i class="bi bi-hourglass-split" aria-hidden="true"></i>Total tunggakan iuran</dt><dd id="totalTunggakan">–</dd><dd class="iuran-porsi"><span class="iuran-bar" aria-hidden="true"><span></span></span><span class="iuran-ket"></span></dd></div>
+      </dl>
+      <section class="iuran-panel" aria-labelledby="judulGrafik">
+        <h2 id="judulGrafik">Target dan realisasi per tahun</h2>
+        <ul class="iuran-legenda" aria-hidden="true"><li><i style="background:#c2571a"></i>Target</li><li><i style="background:#0072bc"></i>Realisasi</li></ul>
+        <div class="iuran-grafik" id="iuranGrafik"></div>
+        <details class="iuran-tabel"><summary>Lihat angkanya dalam tabel</summary>
+          <div><table><thead><tr><th scope="col">Tahun</th><th scope="col">Target</th><th scope="col">Realisasi</th><th scope="col">Tunggakan</th></tr></thead><tbody id="iuranTabel"></tbody></table></div>
+        </details>
+      </section>
+      <section class="iuran-panel" aria-labelledby="judulKual">
+        <h2 id="judulKual">Realisasi menurut kualifikasi</h2>
+        <p class="pengantar" id="ketKual"></p>
+        <div class="iuran-kual"><div id="iuranPie"></div><ul id="iuranKual"></ul></div>
+      </section>
+    </div>
+    <% } else { %>
+    <p class="iuran-kosong">Rekap iuran belum bisa ditampilkan. Coba lagi nanti.</p>
+    <% } %>
+    <h2 class="iuran-judul">Besaran iuran per tahun</h2>
+    <% if (tarif.length) { %>
+    <ul class="iuran-tarif">
+      <% tarif.forEach(function (t) { %>
+      <li data-u>
+        <span data-cincin="<%= t.nama %>"></span>
+        <h3><%= t.nama %></h3>
+        <p><b>Rp<%= t.nominal %></b> per tahun</p>
+      </li>
+      <% }); %>
+    </ul>
+    <% } else { %>
+    <p class="iuran-kosong">Besaran iuran belum bisa ditampilkan. Hubungi sekretariat untuk informasinya.</p>
+    <% } %>
+    <section class="iuran-bantu" aria-labelledby="judulBantu">
+      <h2 id="judulBantu">Ada pertanyaan tentang iuran?</h2>
+      <p class="pengantar">Tanyakan cara pembayaran atau tagihan Anda ke sekretariat.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-primary" href="/kontak_kami?keperluan=lainnya">Hubungi sekretariat</a>
+        <a class="btn btn-outline-primary" href="https://wa.me/6282265123321" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+      </div>
+    </section>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script>
+  document.querySelectorAll('[data-cincin]').forEach(function (e) { e.innerHTML = INKINDO.cincin(e.dataset.cincin, 72); });
+  INKINDO.amati();
+</script>
+<% if (adaRekap) { %>
+<script>window.IURAN_REKAP = <%- rekapJson %>;</script>
+<script src="<%= rooturl %>/assets/js/iuran.js"></script>
+<% } %>
+</body>
+</html>

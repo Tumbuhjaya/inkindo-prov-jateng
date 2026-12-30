@@ -67,8 +67,15 @@
   setel(); tampil(0, true);
 
   $('jmlKonsultan').textContent = angka(D.konsultan.length);
+  /* Rekap status keanggotaan; angkanya membuka direktori yang sudah disaring */
+  var perStatus = U.hitung(D.konsultan, function (k) { return k.status; });
+  [['jmlAktif', 'Aktif', 'anggota aktif'], ['jmlNonaktif', 'Nonaktif', 'anggota tidak aktif']].forEach(function (x) {
+    var n = angka(perStatus[x[1]] || 0);
+    $(x[0]).textContent = n;
+    $(x[0]).setAttribute('aria-label', n + ' ' + x[2] + ', lihat di direktori');
+  });
   $('jmlProject').textContent = angka(D.project.length);
-  $('jmlKab').textContent = angka(Object.keys(perKab).length);
+  if ($('jmlKab')) $('jmlKab').textContent = angka(Object.keys(perKab).length);
 
   $('saranBidang').innerHTML = D.bidang.map(function (b) { return '<option value="' + aman(b.nama) + '">'; }).join('');
   $('cariKab').insertAdjacentHTML('beforeend', D.kabKota.map(function (k) { return '<option>' + aman(k) + '</option>'; }).join(''));

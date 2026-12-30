@@ -185,7 +185,9 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem); letter-spacing: -.012em
 .hero-cari label { font-weight: 600; font-size: .95rem; margin-bottom: .2rem; }
 .hero-cari .btn { min-height: 46px; align-self: end; }
 .hero-cari :focus-visible { outline-color: var(--biru); }
-.hero-angka { display: flex; gap: clamp(1.25rem, 4vw, 3rem); margin: 2rem 0 0; }
+.hero-angka { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.25rem clamp(.9rem, 4vw, 3rem); margin: 2rem 0 0; }
+.hero-angka a { color: inherit; text-decoration: none; }
+.hero-angka a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: .15em; }
 .hero-angka div { display: flex; flex-direction: column-reverse; }
 .hero-angka dd { font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.75rem); font-stretch: 118%; font-weight: 650; line-height: 1; margin: 0; }
 .hero-angka dt { font-weight: 450; line-height: 1.25; margin-top: .25rem; }
@@ -750,6 +752,75 @@ h2 { font-size: clamp(1.75rem, 1.2rem + 2.1vw, 2.75rem); letter-spacing: -.012em
 .br-agenda .btn-link, .baca-acara .btn-link { padding: .4rem 0; font-weight: 600; text-align: left; }
 @media (min-width: 992px) { .br-tata { grid-template-columns: minmax(0, 1fr) 350px; gap: 4rem; } .br-ke-agenda { display: none; } }
 
+/* Halaman iuran */
+.iuran { padding-block: 3.5rem 6rem; }
+.iuran-tarif { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.iuran-tarif li { position: relative; isolation: isolate; overflow: hidden; background: var(--kabut); padding: 1.75rem 1.5rem; }
+.iuran-tarif li::before { content: ""; position: absolute; z-index: -1; inset: 0; background: #d9ecf6; clip-path: polygon(0 0, 0 0, -30% 100%, 0 100%); transition: clip-path .55s var(--kurva); }
+.iuran-tarif li:hover::before { clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%); }
+.iuran-tarif li::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 5px; background: var(--toska); transform: scaleX(0); transform-origin: left; transition: transform .55s var(--kurva); }
+.iuran-tarif li:hover::after { transform: none; }
+.iuran-tarif .cincin { transition: transform .55s var(--kurva); }
+.iuran-tarif li:hover .cincin { transform: rotate(90deg); }
+.iuran-tarif h3 { font-size: 1.35rem; letter-spacing: 0; margin: 1rem 0 .35rem; }
+.iuran-tarif p { margin: 0; color: var(--tinta-2); }
+.iuran-tarif b { display: block; font-size: clamp(1.7rem, 1.3rem + 1.2vw, 2.25rem); font-stretch: 112%; font-weight: 650; line-height: 1.15; color: var(--biru-tekan); white-space: nowrap; }
+.iuran-judul { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin: 3.5rem 0 1.5rem; }
+.iuran-tahun { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+.iuran-tahun button { min-height: 44px; padding: .3rem 1rem; border: 1px solid #7f9bab; border-radius: 3px; background: #fff; color: var(--tinta); font-weight: 550; }
+.iuran-tahun button:hover { border-color: var(--biru); background: var(--kabut); }
+.iuran-tahun button[aria-pressed=true] { background: var(--biru); border-color: var(--biru); color: #fff; }
+.iuran-total { display: grid; gap: 1.25rem; margin: 0; }
+/* Kartu total: bilah miring di kanan melebar saat disorot */
+.iuran-total > div { --bilah: rgba(255, 255, 255, .1); position: relative; isolation: isolate; overflow: hidden; background: var(--laut); color: #fff; padding: 1.5rem; }
+.iuran-total > .kartu-realisasi { background: var(--biru); }
+.iuran-total > .kartu-tunggakan { --bilah: rgba(255, 255, 255, .28); background: var(--toska); color: var(--laut); }
+.iuran-total > div::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--bilah); clip-path: polygon(88% 0, 100% 0, 100% 100%, 68% 100%); transition: clip-path .55s var(--kurva); }
+.iuran-total > div:hover::before { clip-path: polygon(48% 0, 100% 0, 100% 100%, 28% 100%); }
+.iuran-total dt { display: flex; align-items: center; gap: 1.15rem; font-weight: 550; line-height: 1.25; }
+/* Ikon di dalam belah ketupat, bentuk dasar logo */
+.iuran-total dt i { position: relative; z-index: 0; display: grid; place-items: center; width: 56px; height: 56px; flex: none; font-size: 1.4rem; color: var(--laut); }
+.iuran-total dt i::after { content: ""; position: absolute; z-index: -1; inset: 8px; background: #fff; transform: rotate(45deg); transition: transform .55s var(--kurva); }
+.iuran-total > div:hover dt i::after { transform: rotate(135deg) scale(1.12); }
+.iuran-total .iuran-porsi { margin-top: 1rem; font-size: 1rem; font-stretch: 100%; font-weight: 450; }
+.iuran-bar { display: block; height: 6px; margin-bottom: .55rem; background: rgba(255, 255, 255, .25); }
+.kartu-tunggakan .iuran-bar { background: rgba(6, 48, 79, .2); }
+.iuran-bar span { display: block; height: 100%; background: currentColor; transform: scaleX(var(--porsi, 0)); transform-origin: left; transition: transform .9s var(--kurva); }
+.iuran-grafik .celah { opacity: 0; transition: opacity .25s; }
+.iuran-grafik .seri { transition: opacity .25s; }
+.iuran-grafik[data-sorot=target] .seri:not([data-seri=target]), .iuran-grafik[data-sorot=realisasi] .seri:not([data-seri=realisasi]) { opacity: .2; }
+.iuran-grafik[data-sorot=tunggakan] .celah { opacity: .4; }
+.iuran-total dd { margin: 1rem 0 0; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-stretch: 110%; font-weight: 650; line-height: 1.2; white-space: nowrap; }
+.iuran-panel { margin-top: 3.5rem; }
+.iuran-panel h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.iuran-legenda { list-style: none; display: flex; gap: 1.5rem; padding: 0; margin: 0 0 .5rem; }
+.iuran-legenda i { display: inline-block; width: 20px; height: 3px; margin-right: .5rem; vertical-align: middle; }
+.iuran-grafik { position: relative; }
+.iuran-grafik svg { display: block; width: 100%; touch-action: pan-y; }
+.iuran-grafik text { font-size: 14px; fill: var(--tinta-2); }
+.iuran-grafik .pilih { font-weight: 650; fill: var(--tinta); }
+.iuran-info { position: absolute; top: 0; pointer-events: none; background: #fff; border: 1px solid var(--garis); box-shadow: 0 2px 14px rgba(6, 48, 79, .13); padding: .6rem .8rem; line-height: 1.4; white-space: nowrap; font-size: .95rem; }
+.iuran-info[hidden] { display: none; }
+.iuran-info i { display: inline-block; width: 14px; height: 3px; margin-right: .45rem; vertical-align: middle; }
+.iuran-tabel { margin-top: 1rem; }
+.iuran-tabel summary { font-weight: 600; padding-block: .5rem; color: var(--biru-tekan); cursor: pointer; }
+.iuran-tabel > div { overflow-x: auto; }
+.iuran-tabel table { width: 100%; font-variant-numeric: tabular-nums; }
+.iuran-tabel :is(th, td) { padding: .5rem .75rem; border-bottom: 1px solid var(--garis); text-align: right; white-space: nowrap; }
+.iuran-tabel :is(th, td):first-child { text-align: left; padding-left: 0; }
+.iuran-kual { display: grid; gap: 2rem; align-items: center; margin-top: 1.5rem; }
+.iuran-kual svg { display: block; width: min(100%, 300px); margin-inline: auto; }
+.iuran-kual ul { list-style: none; margin: 0; padding: 0; }
+.iuran-kual li { display: grid; grid-template-columns: 1.5rem 1fr auto; align-items: center; padding-block: .8rem; border-bottom: 1px solid var(--garis); }
+.iuran-kual li i { width: 13px; height: 13px; }
+.iuran-kual li b { font-size: 1.25rem; font-weight: 650; }
+.iuran-kual li span { grid-column: 2 / -1; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+@media (min-width: 768px) { .iuran-total { grid-template-columns: repeat(3, 1fr); } .iuran-kual { grid-template-columns: 340px minmax(0, 28rem); gap: 3rem; } }
+.iuran-kosong { background: var(--kabut); padding: 1.25rem 1.5rem; margin: 0; }
+.iuran-bantu { margin-top: 3.5rem; }
+.iuran-bantu h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+@media (min-width: 768px) { .iuran-tarif { grid-template-columns: repeat(3, 1fr); } }
+
 /* Halaman baca berita */
 .baca { padding-block: 3rem 5rem; }
 .baca-kembali { display: inline-block; font-weight: 600; padding-block: .5rem; margin-bottom: 1rem; }
@@ -1130,6 +1201,8 @@ ul.ks-daftar { border-bottom: 1px solid var(--garis); }
   .js [data-u].tampak { opacity: 1; transform: none; transition: opacity .6s ease-out var(--tunda, 0ms), transform .7s var(--kurva) var(--tunda, 0ms); }
   .isian > section:not([hidden]) { animation: isianMasuk .4s var(--kurva); }
   @keyframes isianMasuk { from { opacity: 0; transform: translateX(-22px); } }
+  /* Bilah persentase kartu iuran mengisi setelah kartunya masuk */
+  .js .iuran-total > div:not(.tampak) .iuran-bar span { transform: scaleX(0); }
   .js [data-u="foto"] { transform: none; }
   .js [data-u="foto"] .project-foto { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
   .js [data-u="foto"].tampak .project-foto { clip-path: polygon(0 0, 140% 0, 100% 100%, 0 100%); transition: clip-path .95s var(--kurva) var(--tunda, 0ms); }

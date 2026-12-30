@@ -35,9 +35,11 @@
         <button class="btn btn-primary" type="submit">Cari anggota</button>
       </form>
       <dl class="hero-angka">
-        <div class="urut" style="--n:4"><dt>anggota</dt><dd id="jmlKonsultan">–</dd></div>
-        <div class="urut" style="--n:5"><dt>project</dt><dd id="jmlProject">–</dd></div>
-        <div class="urut" style="--n:6"><dt>kabupaten/kota</dt><dd id="jmlKab">–</dd></div>
+        <div class="urut" style="--n:4"><dt>Anggota</dt><dd id="jmlKonsultan">–</dd></div>
+        <div class="urut" style="--n:5"><dt>Aktif</dt><dd><a id="jmlAktif" href="/direktori?status=Aktif">–</a></dd></div>
+        <div class="urut" style="--n:6"><dt>Tidak aktif</dt><dd><a id="jmlNonaktif" href="/direktori?status=Nonaktif">–</a></dd></div>
+        <div class="urut" style="--n:7"><dt>Project</dt><dd id="jmlProject">–</dd></div>
+        <!-- <div class="urut" style="--n:8"><dt>kabupaten/kota</dt><dd id="jmlKab">–</dd></div> -->
       </dl>
     </div>
     <div class="hero-kendali" role="group" aria-label="Foto latar">
@@ -59,16 +61,6 @@
     </div>
   </section>
 
-  <section class="bagian pt-0" id="project" aria-labelledby="judulProject">
-    <div class="container-xl">
-      <div class="kepala-bagian">
-        <div><h2 id="judulProject" data-u>Project terbaru anggota</h2><p class="pengantar" data-u>Pilih project untuk melihat anggota yang mengerjakannya. Foto hanya ilustrasi.</p></div>
-        <a href="/portofolio" data-u>Lihat semua project</a>
-      </div>
-      <ul class="project-petak" id="daftarProject"></ul>
-    </div>
-  </section>
-
   <section class="bagian gelap" id="sebaran" aria-labelledby="judulPeta">
     <div class="container-xl peta-tata">
       <div>
@@ -85,7 +77,18 @@
     </div>
   </section>
 
-  <section class="bagian" id="berita" aria-labelledby="judulBerita">
+  <section class="bagian" id="project" aria-labelledby="judulProject">
+    <div class="container-xl">
+      <div class="kepala-bagian">
+        <div><h2 id="judulProject" data-u>Project terbaru anggota</h2><p class="pengantar" data-u>Pilih project untuk melihat anggota yang mengerjakannya. Foto hanya ilustrasi.</p></div>
+        <a href="/portofolio" data-u>Lihat semua project</a>
+      </div>
+      <ul class="project-petak" id="daftarProject"></ul>
+    </div>
+  </section>
+
+  <!-- Section berita disembunyikan sementara. Hapus atribut hidden untuk menampilkannya lagi; jangan dihapus/di-comment karena diisi beranda.js -->
+  <section class="bagian" id="berita" hidden aria-labelledby="judulBerita">
     <div class="container-xl">
       <div class="kepala-bagian">
         <h2 id="judulBerita" class="mb-0" data-u>Berita terbaru</h2>
@@ -98,7 +101,8 @@
     </div>
   </section>
 
-  <section class="ajakan gelap" style="background:var(--biru)" aria-labelledby="judulAjakan">
+  <!-- Section ajakan disembunyikan sementara. Hapus atribut hidden untuk menampilkannya lagi -->
+  <section class="ajakan gelap" hidden style="background:var(--biru)" aria-labelledby="judulAjakan">
     <svg id="logoAjakan" viewBox="0 0 926 916" aria-hidden="true" data-u="logo"></svg>
     <div class="container-xl">
       <h2 id="judulAjakan" data-u>Punya badan usaha konsultansi? Jadi anggota dan tampil di SIMPRO</h2>
