@@ -1,0 +1,50 @@
+<!-- HEADER: sama di semua halaman, siap menjadi partial Express -->
+<a class="lompat" href="#isi">Langsung ke isi</a>
+<header class="kepala" id="kepala">
+  <nav class="kepala-bar" aria-label="Menu utama" data-menu>
+    <div>
+      <button class="tombol-kepala" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuHp" aria-controls="menuHp" aria-label="Buka menu"><i class="bi bi-list" aria-hidden="true"></i></button>
+      <ul class="menu menu-kiri">
+        <li><a href="/baru">Beranda</a></li>
+        <li><a href="/direktori">Direktori</a></li>
+        <li><a href="/portofolio">Portofolio</a></li>
+        <li><a href="/peta_spasial">Peta</a></li>
+      </ul>
+    </div>
+    <a class="merek" href="/baru" aria-label="SIMPRO INKINDO Jawa Tengah, ke Beranda">
+      <span class="merek-nama">SIM</span>
+      <span class="merek-logo"><img src="/assets/img/logo.png" width="256" height="251" alt=""></span>
+      <span class="merek-nama">PRO</span>
+    </a>
+    <div class="kepala-kanan">
+      <a class="tombol-kepala" href="/login_user" aria-label="Masuk anggota"><i class="bi bi-person" aria-hidden="true"></i></a>
+      <ul class="menu menu-kanan">
+        <li><a href="/tentang_kami">Tentang</a></li>
+        <!-- <li><a href="/berita">Berita</a></li> -->
+        <li><a href="/iuran">Iuran</a></li>
+        <li><a href="/kontak_kami">Kontak</a></li>
+        <li class="ms-2"><a class="btn btn-primary" href="/login_user">Masuk anggota</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<div class="offcanvas offcanvas-top menu-hp" tabindex="-1" id="menuHp" aria-labelledby="menuHpJudul">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title fs-5" id="menuHpJudul">Menu</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup menu"></button>
+  </div>
+  <div class="offcanvas-body pt-0">
+    <ul data-menu>
+      <li><a href="/baru">Beranda</a></li>
+      <li><a href="/direktori">Direktori</a></li>
+      <li><a href="/portofolio">Portofolio</a></li>
+      <li><a href="/peta_spasial">Peta</a></li>
+      <li><a href="/tentang_kami">Tentang</a></li>
+      <!-- <li><a href="/berita">Berita</a></li> -->
+      <li><a href="/iuran">Iuran</a></li>
+      <li><a href="/kontak_kami">Kontak</a></li>
+    </ul>
+    <a class="btn btn-primary w-100" href="/login_user">Masuk anggota</a>
+  </div>
+</div>
+<!-- /HEADER -->

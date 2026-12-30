@@ -10,58 +10,94 @@
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/simpro.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/beranda.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <% include ../template/header.ejs %>
 <main id="isi" tabindex="-1">
   <section class="hero" aria-labelledby="judulHero">
-    <div class="hero-latar" id="heroLatar" aria-hidden="true"></div>
-    <div class="hero-bilah" aria-hidden="true"></div>
-    <div class="hero-bilah-toska" aria-hidden="true"></div>
-    <div class="container-xl">
-      <h1 id="judulHero" class="hero-simpro urut" style="--n:1">SIMPRO <span>Sistem Informasi &amp; Promosi Anggota INKINDO Jawa Tengah</span></h1>
-      <p class="hero-antar urut" style="--n:2">Cari anggota untuk pekerjaan Anda di Jawa Tengah, lengkap dengan spesialisasi, kualifikasi, dan hasil kerjanya.</p>
-      <form class="hero-cari urut" style="--n:3" id="formCari" action="/direktori" method="get" role="search">
-        <div>
-          <label for="cariQ">Nama atau spesialisasi</label>
-          <input class="form-control" id="cariQ" name="q" type="search" list="saranBidang" placeholder="Misalnya arsitektur" autocomplete="off">
-          <datalist id="saranBidang"></datalist>
-        </div>
-        <div>
-          <label for="cariKab">Kabupaten/kota</label>
-          <select class="form-select" id="cariKab" name="kab"><option value="">Semua kabupaten/kota</option></select>
-        </div>
-        <button class="btn btn-primary" type="submit">Cari anggota</button>
-      </form>
-      <dl class="hero-angka">
-        <div class="urut" style="--n:4"><dt>Anggota</dt><dd id="jmlKonsultan">–</dd></div>
-        <div class="urut" style="--n:5"><dt>Aktif</dt><dd><a id="jmlAktif" href="/direktori?status=Aktif">–</a></dd></div>
-        <div class="urut" style="--n:6"><dt>Tidak aktif</dt><dd><a id="jmlNonaktif" href="/direktori?status=Nonaktif">–</a></dd></div>
-        <div class="urut" style="--n:7"><dt>Project</dt><dd id="jmlProject">–</dd></div>
-        <!-- <div class="urut" style="--n:8"><dt>kabupaten/kota</dt><dd id="jmlKab">–</dd></div> -->
-      </dl>
+    <div class="hero-atas">
+      <div class="hero-senja latar-kota" aria-hidden="true"></div>
+      <svg class="hero-sudut kiri" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <svg class="hero-sudut kanan" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <h1 id="judulHero" class="hero-judul">
+        <svg viewBox="110 180 800 335" aria-hidden="true">
+          <defs>
+            <linearGradient id="gOrbit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b53c"/><stop offset=".3" stop-color="#ffeebb"/><stop offset=".5" stop-color="#bfe9ff"/><stop offset="1" stop-color="#0a7be0"/></linearGradient>
+            <linearGradient id="gBusur" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2b53c" stop-opacity=".2"/><stop offset=".6" stop-color="#ffd879"/><stop offset="1" stop-color="#e29a22"/></linearGradient>
+            <linearGradient id="gPudar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+            <radialGradient id="gBola" cx=".5" cy=".5" r=".5"><stop offset=".6" stop-color="#0a4fa8" stop-opacity="0"/><stop offset="1" stop-color="#1f9bff" stop-opacity=".55"/></radialGradient>
+            <pattern id="titikBola" width="9" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)"><circle cx="2" cy="2" r="1" fill="#5cc4ff"/></pattern>
+            <mask id="mBola"><rect x="350" y="180" width="480" height="115" fill="url(#gPudar)"/></mask>
+          </defs>
+          <g mask="url(#mBola)"><circle cx="590" cy="400" r="209" fill="url(#gBola)"/><circle cx="590" cy="400" r="209" fill="url(#titikBola)" opacity=".7"/><circle class="bola-tepi" cx="590" cy="400" r="209"/></g>
+          <path class="orbit" fill="url(#gOrbit)" d="M640 262C760 230 886 238 893 303 897 345 850 378 805 395 845 368 880 338 875 305 868 256 770 243 640 262Z"/>
+          <path class="orbit" fill="url(#gBusur)" d="M208 391C150 405 117 435 121 468 126 500 175 510 240 507 180 500 140 490 135 465 132 437 160 410 208 391Z"/>
+        </svg>
+        <span class="hero-kata">SIMPRO</span>
+        <span class="hero-sub">Sistem Informasi &amp; Promosi <br>Anggota <b>INKINDO</b> Jawa Tengah</span>
+      </h1>
+      <p class="hero-antar">Cari anggota untuk pekerjaan Anda di Jawa Tengah, lengkap dengan spesialisasi, kualifikasi, dan hasil kerjanya.</p>
     </div>
-    <div class="hero-kendali" role="group" aria-label="Foto latar">
-      <p id="heroKet"></p>
-      <button type="button" id="heroMundur" aria-label="Foto sebelumnya"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-      <button type="button" id="heroJeda" aria-label="Hentikan pergantian foto"></button>
-      <button type="button" id="heroMaju" aria-label="Foto berikutnya"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-    </div>
+    <form class="hero-cari" id="formCari" action="/direktori" method="get" role="search">
+      <div>
+        <label for="cariQ"><i class="bi bi-person-vcard-fill" aria-hidden="true"></i>Nama perusahaan</label>
+        <div class="hero-isian"><i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="cariQ" name="q" type="search" placeholder="Ketik nama perusahaan" autocomplete="off"></div>
+      </div>
+      <div>
+        <label for="cariBidang"><i class="bi bi-layers-fill" aria-hidden="true"></i>Spesialisasi</label>
+        <div class="hero-isian"><i class="bi bi-rulers" aria-hidden="true"></i>
+          <select class="form-select" id="cariBidang" name="bidang"><option value="">Semua spesialisasi</option></select></div>
+      </div>
+      <div>
+        <label for="cariKab"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>Kabupaten/kota</label>
+        <div class="hero-isian"><i class="bi bi-buildings" aria-hidden="true"></i>
+          <select class="form-select" id="cariKab" name="kab"><option value="">Semua kabupaten/kota</option></select></div>
+      </div>
+      <button class="hero-tombol" type="submit">
+        <svg viewBox="0 0 722 98" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gTombol"><stop offset="0" stop-color="#a86f14"/><stop offset=".22" stop-color="#dda136"/><stop offset=".5" stop-color="#ffe3a0"/><stop offset=".78" stop-color="#dda136"/><stop offset="1" stop-color="#a86f14"/></linearGradient></defs><path d="M54 2H668Q686 2 696 16L716 54Q728 94 690 96H32Q-6 94 6 54L26 16Q36 2 54 2Z"/></svg>
+        <span><i class="bi bi-search" aria-hidden="true"></i>Cari anggota</span>
+      </button>
+    </form>
+    <canvas class="hero-gelombang" id="heroGelombang" aria-hidden="true"></canvas>
   </section>
 
-  <section class="bagian" aria-labelledby="judulBidang">
-    <div class="container-xl bidang-tata">
-      <div>
-        <h2 id="judulBidang" data-u>Spesialisasi apa yang Anda butuhkan?</h2>
-        <p class="pengantar" data-u>Pilih spesialisasi untuk melihat anggotanya.</p>
-        <ul class="bidang-daftar" id="daftarBidang"></ul>
+  <section class="angka" aria-label="SIMPRO dalam angka">
+    <dl class="container-xl">
+      <div><dt>Anggota</dt><dd id="jmlKonsultan">–</dd></div>
+      <div><dt>Anggota aktif</dt><dd id="jmlAktif">–</dd></div>
+      <div><dt>Anggota tidak aktif</dt><dd id="jmlNonaktif">–</dd></div>
+      <div><dt>Spesialisasi</dt><dd id="jmlSpesialisasi">–</dd></div>
+    </dl>
+  </section>
+
+  <section class="bagian" id="simpro" aria-labelledby="judulSimpro">
+    <div class="container-xl">
+      <div class="ttg-dua">
+        <h2 id="judulSimpro" class="mb-0" data-u>Apa itu SIMPRO?</h2>
+        <p class="ttg-isi" data-u>SIMPRO adalah website yang sedang Anda buka, milik INKINDO Jawa Tengah. Namanya singkatan dari Sistem Informasi &amp; Promosi Anggota: satu tempat untuk mencari anggota dan memperkenalkan usahanya.</p>
       </div>
-      <div class="bidang-foto" id="fotoBidang" aria-hidden="true"></div>
+      <div class="simpro" data-u>
+        <div class="simpro-sim">
+          <h3><b>SIM</b> Sistem Informasi</h3>
+          <p>Untuk Anda yang mencari anggota INKINDO. Bandingkan spesialisasi, wilayah, dan kualifikasinya, lalu hubungi langsung.</p>
+          <a href="/direktori">Buka direktori</a>
+        </div>
+        <div class="simpro-pro">
+          <h3><b>PRO</b> Promosi Anggota</h3>
+          <p>Untuk Anda yang punya usaha konsultansi. Tampilkan profil, portofolio, penghargaan, dan karya ilmiah kepada calon klien.</p>
+          <a href="/direktori/detail/2">Lihat contoh profil</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="bagian gelap" id="sebaran" aria-labelledby="judulPeta">
+    <div class="neon" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
+    <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
     <div class="container-xl peta-tata">
       <div>
         <div class="peta-wadah" id="peta" data-u="peta"></div>
@@ -77,18 +113,34 @@
     </div>
   </section>
 
-  <section class="bagian" id="project" aria-labelledby="judulProject">
+  <section class="bagian" aria-labelledby="judulBidang">
+    <div class="container-xl bidang-tata">
+      <div>
+        <h2 id="judulBidang" data-u>Spesialisasi apa yang Anda butuhkan?</h2>
+        <p class="pengantar" data-u>Pilih spesialisasi untuk melihat anggotanya.</p>
+        <ul class="bidang-daftar" id="daftarBidang"></ul>
+      </div>
+      <div class="bidang-bingkai" aria-hidden="true">
+        <div class="bidang-foto" id="fotoBidang"></div>
+        <svg viewBox="0 0 100 100"><path class="neon-biru" d="M50-4 104 50 50 104-4 50Z"/><path class="neon-emas" d="M34 12 50-4 66 12M34 88 50 104 66 88"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="bagian gelap" id="project" aria-labelledby="judulProject">
+    <div class="neon" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
+    <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
     <div class="container-xl">
       <div class="kepala-bagian">
-        <div><h2 id="judulProject" data-u>Project terbaru anggota</h2><p class="pengantar" data-u>Pilih project untuk melihat anggota yang mengerjakannya. Foto hanya ilustrasi.</p></div>
-        <a href="/portofolio" data-u>Lihat semua project</a>
+        <div><h2 id="judulProject" data-u>Portofolio terbaru anggota</h2><p class="pengantar" data-u>Pilih portofolio untuk melihat anggota yang mengerjakannya. Foto hanya ilustrasi.</p></div>
+        <a href="/portofolio" data-u>Lihat semua portofolio</a>
       </div>
       <ul class="project-petak" id="daftarProject"></ul>
     </div>
   </section>
 
-  <!-- Section berita disembunyikan sementara. Hapus atribut hidden untuk menampilkannya lagi; jangan dihapus/di-comment karena diisi beranda.js -->
-  <section class="bagian" id="berita" hidden aria-labelledby="judulBerita">
+  <!-- Disembunyikan sementara: hapus kata hidden untuk menampilkan lagi -->
+  <section class="bagian" id="berita" aria-labelledby="judulBerita" hidden>
     <div class="container-xl">
       <div class="kepala-bagian">
         <h2 id="judulBerita" class="mb-0" data-u>Berita terbaru</h2>
@@ -100,26 +152,8 @@
       </div>
     </div>
   </section>
-
-  <!-- Section ajakan disembunyikan sementara. Hapus atribut hidden untuk menampilkannya lagi -->
-  <section class="ajakan gelap" hidden style="background:var(--biru)" aria-labelledby="judulAjakan">
-    <svg id="logoAjakan" viewBox="0 0 926 916" aria-hidden="true" data-u="logo"></svg>
-    <div class="container-xl">
-      <h2 id="judulAjakan" data-u>Punya badan usaha konsultansi? Jadi anggota dan tampil di SIMPRO</h2>
-      <ul>
-        <li data-u>Profil usaha Anda tampil di direktori dan peta sebaran.</li>
-        <li data-u>Hasil kerja Anda bisa dilihat calon klien di portofolio.</li>
-        <li data-u>Ikuti pelatihan dan kegiatan bersama sesama anggota.</li>
-      </ul>
-      <div class="d-flex flex-wrap gap-2" data-u>
-        <a class="btn btn-light" href="/pendaftaran">Daftar menjadi anggota</a>
-        <a class="btn btn-outline-light" href="/kontak_kami?keperluan=keanggotaan">Hubungi sekretariat</a>
-      </div>
-    </div>
-  </section>
 </main>
 <% include ../template/footer.ejs %>
-
 <script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
 <script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
 <script src="<%= rooturl %>/assets/data/peta-jateng.js"></script>

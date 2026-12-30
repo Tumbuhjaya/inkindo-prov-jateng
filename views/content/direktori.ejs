@@ -10,22 +10,34 @@
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/simpro.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/direktori.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <% include ../template/header.ejs %>
 <main id="isi" tabindex="-1">
   <div class="dir-kepala">
-    <div class="container-xl">
+    <div class="hero-atas">
+      <div class="hero-senja latar-gunung" aria-hidden="true"></div>
+      <svg class="hero-sudut kiri" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <svg class="hero-sudut kanan" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
       <h1>Direktori anggota</h1>
-      <p class="pengantar">Cari anggota INKINDO Jawa Tengah menurut nama, spesialisasi, lokasi, dan kualifikasi. Seluruh isi direktori ini masih data contoh.</p>
-      <form class="dir-cari" id="formCari" role="search">
-        <label class="visually-hidden" for="q">Nama atau spesialisasi</label>
-        <input class="form-control" id="q" name="q" type="search" placeholder="Nama atau spesialisasi" autocomplete="off">
-        <button class="btn btn-primary" type="submit">Cari</button>
-      </form>
+      <p class="hero-antar">Cari anggota INKINDO Jawa Tengah menurut nama, spesialisasi, lokasi, dan kualifikasi. Seluruh isi direktori ini masih data contoh.</p>
     </div>
+    <form class="hero-cari" id="formCari" role="search">
+      <div>
+        <label for="q"><i class="bi bi-person-vcard-fill" aria-hidden="true"></i>Nama perusahaan</label>
+        <div class="hero-isian"><i class="bi bi-search" aria-hidden="true"></i>
+          <input class="form-control" id="q" name="q" type="search" data-cari="nama" placeholder="Ketik nama perusahaan" autocomplete="off"></div>
+      </div>
+      <button class="hero-tombol" type="submit">
+        <svg viewBox="0 0 722 98" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gTombol"><stop offset="0" stop-color="#a86f14"/><stop offset=".22" stop-color="#dda136"/><stop offset=".5" stop-color="#ffe3a0"/><stop offset=".78" stop-color="#dda136"/><stop offset="1" stop-color="#a86f14"/></linearGradient></defs><path d="M54 2H668Q686 2 696 16L716 54Q728 94 690 96H32Q-6 94 6 54L26 16Q36 2 54 2Z"/></svg>
+        <span><i class="bi bi-search" aria-hidden="true"></i>Cari</span>
+      </button>
+    </form>
   </div>
+  <div class="neon neon-alir" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
   <div class="container-xl dir-tata" id="atasHasil">
     <aside class="panel-filter offcanvas-lg offcanvas-start" tabindex="-1" id="panelFilter" aria-labelledby="judulFilter">
       <div class="offcanvas-header">
@@ -52,7 +64,7 @@
         <button class="btn btn-outline-primary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#panelFilter" aria-controls="panelFilter"><i class="bi bi-sliders" aria-hidden="true"></i> Filter<span id="jmlFilter"></span></button>
         <div>
           <label class="visually-hidden" for="urut">Urutkan</label>
-          <select class="form-select" id="urut"><option value="nama">Urut nama A–Z</option><option value="project">Project terbanyak</option></select>
+          <select class="form-select" id="urut"><option value="">-- Urutkan Berdasarkan --</option><option value="nama">Nama A–Z</option></select>
         </div>
         <div class="btn-group" role="group" aria-label="Tampilan hasil">
           <input type="radio" class="btn-check" name="tampil" id="tampilKartu" value="kartu"><label class="btn btn-outline-primary" for="tampilKartu"><i class="bi bi-grid" aria-hidden="true"></i><span class="visually-hidden">Kartu</span></label>
@@ -72,6 +84,7 @@
       </nav>
     </section>
   </div>
+  <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
 </main>
 <% include ../template/footer.ejs %>
 <script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>

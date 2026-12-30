@@ -6,7 +6,9 @@
   var jmlProject = U.hitung(D.project, function (p) { return p.konsultanId; });
   var tenang = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function rapi(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-  D.konsultan.forEach(function (k) { konsultan[k.id] = k; k._cari = ' ' + rapi(k.nama + ' ' + k.bidang.join(' ')); });
+  /* data-cari="nama" pada kolom pencarian: cocokkan nama perusahaan saja. Tanpa itu (halaman .ejs), nama dan spesialisasi. */
+  var hanyaNama = $('q').dataset.cari === 'nama';
+  D.konsultan.forEach(function (k) { konsultan[k.id] = k; k._cari = ' ' + rapi(hanyaNama ? k.nama : k.nama + ' ' + k.bidang.join(' ')); });
 
   /* ---------- Keadaan <-> URL: q, kab, bidang, konsultan (id terpilih) ---------- */
   var s;
@@ -54,11 +56,15 @@
   }
   function fokus() { return s.kab || (s.konsultan ? konsultan[s.konsultan].kabKota : ''); }
   function redup(nama) { var f = fokus(); return f ? f !== nama : !!(s.q || s.bidang) && !hitungan[nama]; }
+  /* Garis wilayah terpilih mengikuti tema (--peta-pilih di peta.css) */
+  var GARIS_PILIH = getComputedStyle(document.documentElement).getPropertyValue('--peta-pilih').trim() || '#06304f';
   function gaya(f) {
     var nama = f.properties.nama, pilih = nama === fokus(), pekat = (jenis === 'hybrid' ? .7 : .82) * (peta.getZoom() >= 11 ? .4 : 1);
-    return { color: pilih ? '#06304f' : '#fff', weight: pilih ? 4 : 1.5, opacity: 1, fillColor: W[nama].warna, fillOpacity: redup(nama) ? pekat * .3 : pekat };
+    return { color: pilih ? GARIS_PILIH : '#fff', weight: pilih ? 4 : 1.5, opacity: 1, fillColor: W[nama].warna, fillOpacity: redup(nama) ? pekat * .3 : pekat };
   }
-  peta.fitBounds(L.geoJSON(window.INKINDO_BATAS).getBounds(), { padding: [10, 10] });
+  /* Ruang untuk plat SIMPRO di tepi atas; 0 bila platnya tidak ada atau tersembunyi */
+  function ruangPlat() { var e = document.querySelector('.pt-plat'); return e ? e.offsetHeight : 0; }
+  peta.fitBounds(L.geoJSON(window.INKINDO_BATAS).getBounds(), { paddingTopLeft: [10, 10 + ruangPlat()], paddingBottomRight: [10, 10] });
   var batas = L.geoJSON(window.INKINDO_BATAS, {
     attribution: 'Batas wilayah: geoBoundaries',
     style: gaya,
@@ -119,7 +125,7 @@
   function isiPopup(k) {
     var n = jmlProject[k.id] || 0;
     return '<div class="popup-kons"><h3>' + aman(k.nama) + '</h3><p>' + aman(k.kabKota) + ', kualifikasi ' + k.kualifikasi.toLowerCase() + '</p><p>' + aman(k.bidang.join(', ')) + '</p>' +
-      '<p class="popup-tautan"><a href="/direktori/detail/' + k.id + '">Lihat profil</a>' + (n ? '<a href="/portofolio?konsultan=' + k.id + '">' + angka(n) + ' project</a>' : '') + '</p></div>';
+      '<p class="popup-tautan"><a href="/direktori/detail/' + k.id + '">Lihat profil</a>' + (n ? '<a href="/portofolio?konsultan=' + k.id + '">' + angka(n) + ' portofolio</a>' : '') + '</p></div>';
   }
   function pilih(id, langsung) {
     peta.closePopup();
@@ -215,7 +221,7 @@
     segarkan();
   }
   function arahkan(langsung) {
-    var f = fokus(), b = f ? wilayah[f].getBounds() : batas.getBounds(), atur = { padding: [20, 20], maxZoom: 13, duration: .8 };
+    var f = fokus(), b = f ? wilayah[f].getBounds() : batas.getBounds(), atur = { paddingTopLeft: [20, 20 + ruangPlat()], paddingBottomRight: [20, 20], maxZoom: 13, duration: .8 };
     if (langsung || tenang) { atur.animate = false; peta.fitBounds(b, atur); } else peta.flyToBounds(b, atur);
   }
   function ubah(beda, ganti) {

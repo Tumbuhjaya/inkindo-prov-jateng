@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Statistik iuran anggota | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Tingkat kepatuhan pembayaran iuran anggota INKINDO Jawa Tengah per kabupaten/kota dan per tahun.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/simpro.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/iuran.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="dir-kepala halus">
+    <div class="hero-atas">
+      <div class="hero-senja latar-gunung" aria-hidden="true"></div>
+      <svg class="hero-sudut kiri" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <svg class="hero-sudut kanan" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <h1>Statistik</h1>
+      <p class="hero-antar">Tingkat kepatuhan pembayaran iuran anggota INKINDO Jawa Tengah di tiap kabupaten/kota.</p>
+    </div>
+  </div>
+  <div class="neon neon-alir" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
+
+  <section class="container-xl iu" aria-labelledby="iuJudul">
+    <div class="pf-bidang" id="iuTahun" role="group" aria-label="Pilih tahun"></div>
+    <h2 id="iuJudul" aria-live="polite"></h2>
+    <figure class="iu-kotak iu-patuh" aria-labelledby="iuJudulPatuh">
+      <h3 id="iuJudulPatuh">Kepatuhan iuran per kabupaten/kota</h3>
+      <p class="iu-antar">Kepatuhan adalah bagian iuran yang sudah dibayar dari yang seharusnya dibayar. Angka wilayah adalah rata-rata anggotanya. Pilih wilayah di grafik untuk melihat tiap anggota.</p>
+      <p class="catatan-contoh"><i class="bi bi-info-circle" aria-hidden="true"></i> Pembayaran tiap anggota di bagian ini masih data contoh.</p>
+      <dl class="iu-ringkas" id="iuRingkas"></dl>
+      <div class="iu-sebar">
+        <div class="iu-urut" id="iuUrut">
+          <h4>Tingkat kepatuhan tiap wilayah</h4>
+          <p class="iu-rata" id="iuRata"></p>
+          <div class="iu-sumbu" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          <ol id="iuWilayah"></ol>
+          <p class="iu-kosong" id="iuKosong"></p>
+        </div>
+        <section class="iu-anggota" id="iuAnggota" aria-labelledby="iuNamaWilayah">
+          <h4 id="iuNamaWilayah" aria-live="polite"></h4>
+          <p id="iuKetWilayah"></p>
+          <ul id="iuDaftar"></ul>
+        </section>
+      </div>
+      <details>
+        <summary>Lihat tabel semua anggota</summary>
+        <div class="iu-gulir"><table class="iu-semua"><thead><tr id="iuKepala"></tr></thead><tbody id="iuSemua"></tbody></table></div>
+      </details>
+    </figure>
+
+    <figure class="iu-kotak iu-spes" aria-labelledby="iuJudulSpes">
+      <h3 id="iuJudulSpes">Anggota menurut spesialisasi</h3>
+      <p id="iuKetSpes"></p>
+      <ul id="iuSpes"></ul>
+    </figure>
+
+    <figure class="iu-kotak iu-kual" aria-labelledby="iuJudulKual">
+      <div class="iu-lingkaran" id="iuLingkaran"></div>
+      <div>
+        <h3 id="iuJudulKual">Anggota menurut kualifikasi</h3>
+        <p id="iuJumlah"></p>
+        <table class="iu-kunci"><thead class="visually-hidden"><tr><th scope="col">Kualifikasi</th><th scope="col">Bagian</th><th scope="col">Jumlah</th></tr></thead><tbody id="iuKunci"></tbody></table>
+      </div>
+    </figure>
+  </section>
+  <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/data/kepatuhan-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/iuran.js"></script>
+</body>
+</html>

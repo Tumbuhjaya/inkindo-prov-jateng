@@ -1,0 +1,37 @@
+/* ==========================================================================
+   Kontak dengan tema SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 isian bersama, 2 kontak
+   ========================================================================== */
+
+/* 1. Isian bersama ------------------------------------------------------------------ */
+.dir-kepala .hero-antar a { color: var(--emas-muda); }
+:is(.kt-surat, .isian, .df-selesai, .kt-selesai) .btn { --bs-btn-border-radius: 10px; }
+:is(.isian, .df-selesai, .kt-selesai) .btn-outline-primary { --bs-btn-border-color: #3f9fe0; --bs-btn-color: #e6f4ff; --bs-btn-bg: #04193f; --bs-btn-hover-bg: #0c62b3; --bs-btn-hover-border-color: #63cbff; }
+.kt-pilihan label, .isian .df-bidang label { border: 1.5px solid #3f7fc0; border-radius: 10px; background: #0a2850; color: #e6f4ff; }
+.kt-pilihan label:hover, .df-bidang label:hover { border-color: #8fd4ff; background: #0c3a78; }
+.kt-pilihan input:checked + label { background: var(--emas); border-color: var(--emas); color: var(--malam); }
+.kt-pilihan input:focus-visible + label, .berkas-aksi input:focus-visible + label { outline-color: #fff; }
+.kt-petunjuk, .ms .kt-petunjuk { border-left: 4px solid var(--emas); border-radius: 0 10px 10px 0; background: #0a2f66; }
+.kt-salah { color: #ffaaa2; }
+:is(.kt-surat, .isian) :is(.form-control, .form-select, .form-check-input)[aria-invalid=true] { border-color: #ff8278; }
+/* Bingkai cahaya untuk surat, formulir, dan pesan selesai */
+.kt-surat, .kt-selesai, .df .isian, .df-selesai { border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(#05204c, #010e2a) padding-box, linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box;
+  box-shadow: 0 0 20px rgba(28, 148, 255, .4); }
+
+/* 2. Kontak --------------------------------------------------------------------------- */
+.kt { background: none; }
+.kt-saluran { margin-top: 0; }
+.kt-saluran i { color: var(--emas); }
+.kt-saluran a { color: #fff; }
+.kt-saluran a:hover { color: var(--emas-muda); }
+.kt-status.buka::before { background: #3ddc97; }
+.kt-jam .kini :is(th, td) { background: #0c3a78; }
+.kt-jam .kini th { border-radius: 8px 0 0 8px; }
+.kt-jam .kini td { border-radius: 0 8px 8px 0; }
+/* Amplop: sisi biru, lipatan bawah emas */
+.kt-surat { border-radius: 20px 20px 0 0; }
+.kt-amplop:not(.selesai)::before { border-radius: 0 0 16px 16px; background: #03153a; }
+.kt-depan { border-radius: 0 0 16px 16px; overflow: hidden; }
+.kt-depan::before { background: linear-gradient(90deg, #0f63bb 50%, #0a4487 50%); }
+.kt-depan::after { background: linear-gradient(#ffdf94, #e9a52c); }

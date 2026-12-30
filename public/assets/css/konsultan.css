@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Profil anggota dengan tema SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 kepala halaman, 2 kartu identitas, 3 project, 4 tabel, 5 penghargaan dan karya, 6 rincian project
+   ========================================================================== */
+
+/* 1. Kepala halaman: pita senja ------------------------------------------------ */
+/* Tanpa foto pembuka: beri ruang untuk ekor pelat "Jawa Tengah" yang menggantung di bawah header */
+.ks.ks-tanpa-foto { padding-top: clamp(3.5rem, 5vw, 4.5rem); }
+.ks .baca-kembali { margin-bottom: 1.5rem; padding: .5rem 1.1rem .5rem .85rem; border: 1.5px solid #3f9fe0; border-radius: 12px; background: #04193f; box-shadow: 0 0 10px rgba(28, 148, 255, .35); color: #fff; text-decoration: none; }
+.ks .baca-kembali:hover { border-color: var(--emas); color: var(--emas-muda); }
+.ks { padding-top: clamp(2.5rem, 4vw, 3.25rem); }
+
+/* 2. Kartu identitas -------------------------------------------------------------- */
+.ks-kartu, .ks-prestasi.gelap { border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(#05204c, #010e2a) padding-box, linear-gradient(130deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 82%, #1f7ed0) border-box;
+  box-shadow: 0 0 18px rgba(28, 148, 255, .4); }
+/* Logo perusahaan di pelat putih, sama seperti kartu di direktori */
+.ks-logo { width: 6rem; height: 6rem; padding: .7rem; border-radius: 14px; background: #fff; object-fit: contain; }
+.ks-kartu dl { margin-bottom: 0; border-bottom: 0; }
+.ks-alamat .bi { color: var(--emas); }
+.ks-hubungi .btn { --bs-btn-border-radius: 10px; }
+/* Fax tidak bisa diklik: teks biasa di bawah tombol telepon, bukan tombol */
+.ks-fax { flex: 1 0 100%; display: flex; justify-content: center; align-items: center; gap: .45rem; margin: .25rem 0 0; color: var(--tinta-2); }
+.ks-fax i { color: var(--emas); }
+.ks-fax b { color: var(--tinta); font-weight: 600; white-space: nowrap; }
+.ks-hubungi .btn-outline-primary { --bs-btn-color: #e6f4ff; --bs-btn-border-color: #3f9fe0; --bs-btn-hover-bg: #0c62b3; --bs-btn-hover-border-color: #63cbff; }
+.ks-hubungi .btn-outline-primary:not(:hover) { background: #04193f; }
+.ks-bidang a { background: var(--emas); color: var(--malam); font-size: .875rem; font-weight: 600; line-height: 1.35; padding: .3rem 1.25rem .3rem .65rem; }
+.ks-bidang a:hover { background: var(--emas-muda); color: var(--malam); }
+.ks-kartu dd a { color: var(--emas); }
+
+/* 3. Project ------------------------------------------------------------------------- */
+.ks-panggung { border-radius: 16px; background: var(--kabut); box-shadow: 0 0 0 1.5px #3f9fe0, 0 0 18px rgba(28, 148, 255, .45); }
+.ks-panggung a { background: var(--emas); color: var(--malam); }
+.ks-panggung a:hover { background: var(--emas-muda); }
+.ks-daftar button::before { background: var(--emas); }
+.ks-daftar [aria-pressed=true] b, .ks-daftar button:hover b { color: var(--emas-muda); }
+
+/* 4. Tabel ------------------------------------------------------------------------------ */
+.ks-tabel th, .gelap .ks-tabel th { background: #0b4a92; }
+.ks-tabel th button:hover, .gelap .ks-tabel th button:hover { background: #1161b8; }
+.ks-tabel th[aria-sort] button, .gelap .ks-tabel th[aria-sort] button { background: var(--emas); color: var(--malam); }
+.ks-tabel th:first-child, .ks-tabel th:first-child button { border-radius: 10px 0 0 0; }
+.ks-tabel th:last-child, .ks-tabel th:last-child button { border-radius: 0 10px 0 0; }
+.gelap .ks-tabel tr { border-color: var(--garis); }
+.gelap .ks-tabel tbody tr:not(.rinci):hover, .gelap .ks-nihil { background: #0a2f66; }
+.ks-nihil { border-radius: 12px; }
+.gelap .pagination { --bs-pagination-bg: #06224f; --bs-pagination-border-color: #2b6cb0; --bs-pagination-hover-bg: #0c3a78; --bs-pagination-focus-bg: #0c3a78; --bs-pagination-active-bg: var(--emas); --bs-pagination-active-color: var(--malam); --bs-pagination-active-border-color: var(--emas); --bs-pagination-disabled-bg: transparent; --bs-pagination-disabled-color: #7f9cc0; --bs-pagination-disabled-border-color: #1c4478; }
+
+/* 5. Penghargaan dan karya ilmiah --------------------------------------------------------- */
+.ks-baris, .ks-baris li { border-color: var(--garis); }
+/* Satu baris penghargaan: tahun, judul dan sumbernya, tombol unduh */
+.ks-piagam { display: grid; gap: .5rem 1.25rem; padding-block: 1.25rem; }
+.ks-piagam .tahun { color: var(--emas); font-size: 1.05rem; font-weight: 600; }
+.ks-baris .ks-piagam :is(h3, h4) { font-size: 1.25rem; font-stretch: 110%; font-weight: 650; line-height: 1.25; }
+.ks-unduh { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; justify-self: start; min-height: 44px; padding: .4rem 1rem; border: 1.5px solid #3f9fe0; border-radius: 10px; background: #04193f; color: #fff; font-weight: 600; white-space: nowrap; text-decoration: none; }
+.ks-unduh .bi { color: var(--emas); }
+.ks-unduh:hover { border-color: var(--emas); background: var(--emas); color: var(--malam); }
+.ks-unduh:hover .bi { color: inherit; }
+.ks-tabel td b { color: #fff; font-weight: 600; }
+.ks-tabel td.ks-aksi { display: block; margin-top: .6rem; }
+.ks-tabel tr:has(.ks-aksi) td:nth-child(3)::after { content: none; }
+.gelap .ks-tabel td .ks-unduh { color: #fff; }
+.gelap .ks-tabel td .ks-unduh:hover { color: var(--malam); text-decoration: none; }
+@media (min-width: 768px) {
+  .ks-piagam { grid-template-columns: 4.25rem 1fr auto; align-items: center; }
+  .ks-piagam .tahun { font-size: 1.35rem; font-stretch: 116%; }
+  .ks-tabel th.ks-aksi { padding: .4rem .85rem; color: #fff; font-weight: 600; vertical-align: middle; }
+  .ks-tabel td.ks-aksi { display: table-cell; margin: 0; padding-block: .45rem; }
+  .ks-tabel td.ks-aksi .ks-unduh { min-height: 38px; padding-block: .25rem; }
+  .ks-tabel tr:has(.ks-aksi) td { vertical-align: middle; }
+  .ks-tabel tr:has(.ks-aksi) td:nth-child(2) { white-space: normal; }
+}
+/* Layar menengah: tombol di tabel cukup ikon */
+@media (min-width: 768px) and (max-width: 1199.98px) { .ks-tabel .ks-unduh { padding-inline: .7rem; } .ks-tabel .ks-unduh span { display: none; } }
+.ks-predikat { background: var(--emas); color: var(--malam); }
+
+/* 6. Rincian project: jendela seperti di halaman portofolio ------------------------ */
+#detail { --bs-modal-bg: #031a42; --bs-modal-color: var(--tinta); --bs-backdrop-opacity: .75; }
+#detail .btn-close { background-color: var(--emas); border-radius: 10px; }
+#detail .btn-close:hover { background-color: var(--emas-muda); }
+#detail dd { color: var(--emas-muda); }
+.detail-pindah .btn { --bs-btn-border-radius: 10px; --bs-btn-border-color: #3f9fe0; --bs-btn-color: #e6f4ff; --bs-btn-disabled-color: #8aa6c8; --bs-btn-disabled-border-color: #2a5588; }
+/* Slider foto: foto besar, panah di sisinya, thumbnail di bawahnya */
+#detail .carousel-item img { aspect-ratio: 3 / 2; min-height: 0; }
+.ph-panah { position: absolute; z-index: 1; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 1.5px solid #63cbff; border-radius: 12px; background: rgba(3, 26, 66, .85); color: #fff; font-size: 1.15rem; }
+.ph-panah.prev { left: .75rem; }
+.ph-panah.next { right: .75rem; }
+.ph-panah:hover { border-color: var(--emas); background: var(--emas); color: var(--malam); }
+.ph-slider .carousel-indicators { position: relative; display: flex; justify-content: flex-start; gap: .6rem; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #2b6cb0 transparent; margin: 0; padding: .75rem; background: #020f2b; }
+.ph-slider .carousel-indicators button { flex: 0 0 calc((100% - 1.2rem) / 3.25); width: auto; height: auto; margin: 0; padding: 0; overflow: hidden; border: 2px solid #2b6cb0; border-radius: 10px; background: none; opacity: .6; text-indent: 0; transition: opacity .2s, border-color .2s; }
+.ph-slider .carousel-indicators button:hover { opacity: 1; }
+.ph-slider .carousel-indicators .active { border-color: var(--emas); box-shadow: 0 0 10px rgba(255, 207, 107, .45); opacity: 1; }
+#detail .carousel-indicators img { height: auto; aspect-ratio: 3 / 2; min-height: 0; }
+:is(.ph-panah, .ph-slider .carousel-indicators button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#detail figcaption { inset: 0 auto auto 0; z-index: 1; border-radius: 0 0 10px 0; }
+@media (min-width: 992px) {
+  #detail .modal-content { border: 1.5px solid #63cbff; border-radius: 20px; overflow: hidden; box-shadow: 0 0 28px rgba(28, 148, 255, .6); }
+  #detailFoto, .ph-slider { height: 100%; }
+  .ph-slider { display: flex; flex-direction: column; min-height: 560px; }
+  .ph-slider .carousel-inner { flex: 1; }
+  .ph-slider .carousel-item { height: 100%; }
+  #detail .carousel-item img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+}
+@media (max-width: 379.98px) { .detail-pindah .btn { --bs-btn-padding-x: .6rem; white-space: nowrap; } }

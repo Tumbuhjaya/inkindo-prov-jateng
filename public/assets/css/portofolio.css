@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Portofolio dengan tema SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 kotak pencarian, 2 daftar per tahun, 3 detail project
+   ========================================================================== */
+
+/* 1. Kotak pencarian ----------------------------------------------------------- */
+.hero-cari.pf-kotak { max-width: 1190px; }
+.pf-kotak > * { min-width: 0; }
+@media (min-width: 768px) {
+  .pf-kotak { grid-template-columns: 1fr 1fr; }
+  .pf-kotak .pf-cari { grid-column: 1 / -1; }
+}
+@media (min-width: 992px) {
+  .pf-kotak { grid-template-columns: 1.35fr 1.25fr 1fr; column-gap: 1.25rem; }
+  .pf-kotak .pf-cari { grid-column: auto; }
+}
+
+/* 2. Daftar per tahun ------------------------------------------------------------ */
+.pf-ringkas { margin-top: clamp(3.25rem, 5vw, 4.5rem); }
+.pf-ringkas .label-aktif button { border-color: #3f9fe0; border-radius: 10px; color: #e6f4ff; }
+.pf-ringkas .label-aktif button:hover { background: #0c3a78; border-color: var(--emas); }
+.pf-tahun > h2 { color: var(--emas); }
+.pf-petak .project-foto { transition: box-shadow .25s; }
+.pf-petak a:is(:hover, :focus-visible) .project-foto { box-shadow: 0 0 0 1.5px #63cbff, 0 0 18px rgba(28, 148, 255, .55); }
+.pf-petak .project-foto::after { height: 10px; background: var(--emas); }
+.pf-petak a:hover h3 { color: var(--emas-muda); }
+.pf-isi .btn-outline-primary { --bs-btn-border-radius: 10px; --bs-btn-border-color: #3f9fe0; --bs-btn-color: #e6f4ff; --bs-btn-bg: #04193f; --bs-btn-hover-bg: #0c62b3; --bs-btn-hover-border-color: #63cbff; }
+
+/* 3. Detail project ---------------------------------------------------------------- */
+#detail { --bs-modal-bg: #031a42; --bs-modal-color: var(--tinta); --bs-backdrop-opacity: .75; }
+#detail .btn-close { background-color: var(--emas); border-radius: 10px; }
+#detail .btn-close:hover { background-color: var(--emas-muda); }
+#detail figcaption { border-radius: 0 10px 0 0; }
+.detail-konsultan { border: 1.5px solid #1f5a9c; border-radius: 14px; }
+.detail-pindah .btn { --bs-btn-border-radius: 10px; --bs-btn-border-color: #3f9fe0; --bs-btn-color: #e6f4ff; --bs-btn-disabled-color: #8aa6c8; --bs-btn-disabled-border-color: #2a5588; }
+@media (min-width: 992px) {
+  #detail .modal-content { border: 1.5px solid #63cbff; border-radius: 20px; overflow: hidden; box-shadow: 0 0 28px rgba(28, 148, 255, .6); }
+}

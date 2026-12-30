@@ -1,6 +1,27 @@
 <!-- HEADER: sama di semua halaman, siap menjadi partial Express -->
 <a class="lompat" href="#isi">Langsung ke isi</a>
 <header class="kepala" id="kepala">
+  <svg class="kepala-plat" viewBox="0 0 700 160" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="gPerak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aebccd"/><stop offset=".45" stop-color="#e9eef5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+      <linearGradient id="gTepi"><stop offset="0" stop-color="#ffe7a6"/><stop offset=".2" stop-color="#e9a92f"/><stop offset=".42" stop-color="#ffdf8e"/><stop offset=".5" stop-color="#fff"/><stop offset=".58" stop-color="#ffdf8e"/><stop offset=".8" stop-color="#e9a92f"/><stop offset="1" stop-color="#ffe7a6"/></linearGradient>
+      <linearGradient id="gEmas" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#d98f1c"/></linearGradient>
+      <g id="neonPlat">
+        <path class="neon-isi" d="M70 0 92 26Q96 33 106 33H374Q384 33 388 26L410 0Z"/>
+        <path class="neon-biru" d="M0 .75H70L92 26Q96 33 106 33H374Q384 33 388 26L410 .75H480"/>
+        <path class="neon-emas" d="M94 0 110 19Q113 23 120 23H360Q367 23 370 19L386 0"/>
+      </g>
+      <g id="sudut">
+        <path d="M0 330 105 392Q135 408 124 432L0 590Z" fill="#2f8fe0" fill-opacity=".13"/>
+        <path d="M0 330 105 392Q135 408 124 432" fill="none" stroke="#5db8ff" stroke-opacity=".45" stroke-width="1.5"/>
+        <path d="M125 430 0 575V590Z" fill="url(#gEmas)"/>
+        <path d="M0 160 38 128 80 60M0 185 40 180 100 40" fill="none" stroke="#2ba4ff" stroke-opacity=".5" stroke-width="1.5"/>
+      </g>
+    </defs>
+    <path class="plat-sisi" d="M0 0 50 122Q60 148 34 148H0M700 0 650 122Q640 148 666 148H700"/>
+    <path class="plat-sisi plat-ekor" d="M50 148H128Q147 148 155 163L173 194Q182 210 202 210.5L334 212 350 220 366 212 498 210.5Q518 210 527 194L545 163Q553 148 572 148H650"/>
+    <path class="plat-isi" d="M30 0 76 116Q85 139 110 140L148 140.5Q166 141 174 155L190 184Q198 198 214 198.5L334 200 350 208 366 200 486 198.5Q502 198 510 184L526 155Q534 141 552 140.5L590 140Q615 139 624 116L670 0Z"/>
+  </svg>
   <nav class="kepala-bar" aria-label="Menu utama" data-menu>
     <div>
       <button class="tombol-kepala" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuHp" aria-controls="menuHp" aria-label="Buka menu"><i class="bi bi-list" aria-hidden="true"></i></button>
@@ -8,22 +29,20 @@
         <li><a href="/baru">Beranda</a></li>
         <li><a href="/direktori">Direktori</a></li>
         <li><a href="/portofolio">Portofolio</a></li>
-        <li><a href="/peta_spasial">Peta</a></li>
       </ul>
     </div>
     <a class="merek" href="/baru" aria-label="SIMPRO INKINDO Jawa Tengah, ke Beranda">
       <span class="merek-nama">SIM</span>
       <span class="merek-logo"><img src="/assets/img/logo.png" width="256" height="251" alt=""></span>
       <span class="merek-nama">PRO</span>
+      <span class="merek-daerah">Jawa Tengah</span>
     </a>
     <div class="kepala-kanan">
-      <a class="tombol-kepala" href="/login_user" aria-label="Masuk anggota"><i class="bi bi-person" aria-hidden="true"></i></a>
       <ul class="menu menu-kanan">
+        <li><a href="/peta_spasial">Peta</a></li>
+        <li><a href="/statistik">Statistik</a></li>
         <li><a href="/tentang_kami">Tentang</a></li>
-        <!-- <li><a href="/berita">Berita</a></li> -->
-        <li><a href="/iuran">Iuran</a></li>
         <li><a href="/kontak_kami">Kontak</a></li>
-        <li class="ms-2"><a class="btn btn-primary" href="/login_user">Masuk anggota</a></li>
       </ul>
     </div>
   </nav>
@@ -39,12 +58,10 @@
       <li><a href="/direktori">Direktori</a></li>
       <li><a href="/portofolio">Portofolio</a></li>
       <li><a href="/peta_spasial">Peta</a></li>
+      <li><a href="/statistik">Statistik</a></li>
       <li><a href="/tentang_kami">Tentang</a></li>
-      <!-- <li><a href="/berita">Berita</a></li> -->
-      <li><a href="/iuran">Iuran</a></li>
       <li><a href="/kontak_kami">Kontak</a></li>
     </ul>
-    <a class="btn btn-primary w-100" href="/login_user">Masuk anggota</a>
   </div>
 </div>
 <!-- /HEADER -->

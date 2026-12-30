@@ -10,15 +10,25 @@
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/simpro.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/formulir.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <% include ../template/header.ejs %>
 <main id="isi" tabindex="-1" class="kt">
+  <div class="dir-kepala halus">
+    <div class="hero-atas">
+      <div class="hero-senja latar-gunung" aria-hidden="true"></div>
+      <svg class="hero-sudut kiri" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <svg class="hero-sudut kanan" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <h1>Hubungi sekretariat</h1>
+      <p class="hero-antar">Telepon, kirim WhatsApp, atau <a href="#judulForm">tulis pesan lewat formulir</a>.</p>
+    </div>
+  </div>
+  <div class="neon neon-alir" aria-hidden="true"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
   <div class="container-xl kt-tata">
     <div class="kt-info">
-      <h1>Hubungi sekretariat</h1>
-      <p class="pengantar">Telepon, kirim WhatsApp, atau <a href="#judulForm">tulis pesan lewat formulir</a>.</p>
       <ul class="kt-saluran" id="ktSaluran"></ul>
       <section class="kt-jam" aria-labelledby="judulJam">
         <h2 id="judulJam">Jam pelayanan</h2>
@@ -50,10 +60,10 @@
       <div class="kt-depan" aria-hidden="true"></div>
       <div class="kt-selesai" id="ktSelesai" hidden>
         <svg viewBox="0 0 360 330" aria-hidden="true">
-          <path d="M0 110h360v220H0z" fill="#06304f"/>
-          <g class="kt-kertas"><path d="M30 30h300v240H30z" fill="#fff"/><path d="M60 70h150v12H60zM60 104h240v8H60zM60 126h240v8H60zM60 148h180v8H60z" fill="#cbdde7"/></g>
-          <path d="M0 110 180 235 0 330z" fill="#0072bc"/><path d="M360 110 180 235 360 330z" fill="#005a96"/><path d="M0 330 180 205 360 330z" fill="#57c5d0"/>
-          <path class="kt-tutup" d="M0 110h360L180 250z" fill="#0072bc" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M0 110h360v220H0z" fill="#03153a"/>
+          <g class="kt-kertas"><path d="M30 30h300v240H30z" fill="#fff"/><path d="M60 70h150v12H60zM60 104h240v8H60zM60 126h240v8H60zM60 148h180v8H60z" fill="#a9c4e4"/></g>
+          <path d="M0 110 180 235 0 330z" fill="#0f63bb"/><path d="M360 110 180 235 360 330z" fill="#0a4487"/><path d="M0 330 180 205 360 330z" fill="#f3b63f"/>
+          <path class="kt-tutup" d="M0 110h360L180 250z" fill="#1278cf" stroke="#bfe8ff" stroke-width="3" stroke-linejoin="round"/>
         </svg>
         <h2 id="judulSelesai" tabindex="-1">Formulir terisi lengkap</h2>
         <p id="ktKabar"></p>
@@ -61,6 +71,7 @@
       </div>
     </div>
   </div>
+  <div class="neon neon-bawah" aria-hidden="true"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
 </main>
 <% include ../template/footer.ejs %>
 <script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>

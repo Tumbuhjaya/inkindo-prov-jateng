@@ -19,7 +19,7 @@
   function jamPelayanan() {
     var w = new Date(Date.now() + 7 * 36e5), hari = w.getUTCDay(), tgl = w.toISOString().slice(0, 10), kini = w.toISOString().slice(11, 16).replace(':', '.');
     var libur = K.libur.find(function (l) { return tgl >= l.mulai && tgl <= l.selesai; }), j = K.jam[hari], teks, buka = false;
-    if (libur) teks = 'Tutup sementara sampai ' + U.tanggal(libur.selesai) + '. ' + (libur.beritaId ? '<a href="/berita/detail/' + libur.beritaId + '">Baca pengumuman</a>' : '');
+    if (libur) teks = 'Tutup sementara sampai ' + U.tanggal(libur.selesai) + '.';
     else if (j && kini >= j[0] && kini < j[1]) { buka = true; teks = 'Buka sekarang, sampai pukul ' + j[1] + ' WIB'; }
     else if (j && kini < j[0]) teks = 'Sedang tutup. Buka hari ini pukul ' + j[0] + ' WIB';
     else {
@@ -41,7 +41,7 @@
   var KEPERLUAN = [
     ['keanggotaan', 'Menjadi anggota', 'Lihat dulu <a href="/tentang_kami#bergabung">cara menjadi anggota</a>. Tulis pertanyaan yang belum terjawab di sana.'],
     ['konsultan', 'Mencari anggota', 'Anda bisa langsung mencari dan menghubungi anggota di <a href="/direktori">Direktori</a>.'],
-    ['pelatihan', 'Pelatihan dan kegiatan', 'Jadwal terdekat ada di <a href="/berita#judulAgenda">agenda</a>. Sebutkan nama kegiatannya di pesan Anda.'],
+    ['pelatihan', 'Pelatihan dan kegiatan', 'Sebutkan nama kegiatannya di pesan Anda.'],
     ['data', 'Perubahan data anggota', 'Sebutkan nama badan usaha, data yang berubah, dan isinya yang benar.'],
     ['lainnya', 'Hal lain', '']
   ];

@@ -1,0 +1,48 @@
+/* ==========================================================================
+   Berita dan halaman baca dengan tema SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 berita terbaru, 2 pencarian dan daftar, 3 agenda dan jadwal, 4 halaman baca, 5 berita lainnya
+   ========================================================================== */
+
+/* 1. Berita terbaru ---------------------------------------------------------------- */
+.dir-kepala .br-ke-agenda { color: var(--emas-muda); }
+.br-panggung { position: relative; }
+.br-utama { background: linear-gradient(115deg, #0a4d9c, #04245a 60%, var(--malam)); }
+.br-utama-foto::before { background: linear-gradient(var(--emas-muda), var(--emas)); }
+.br-utama .berita-meta { color: #d3e4f7; }
+.berita-meta b, .br-utama .berita-meta b { color: var(--emas); }
+.br-utama .btn-light { --bs-btn-border-radius: 10px; --bs-btn-color: var(--malam); --bs-btn-bg: var(--emas); --bs-btn-border-color: var(--emas); --bs-btn-hover-color: var(--malam); --bs-btn-hover-bg: var(--emas-muda); --bs-btn-hover-border-color: var(--emas-muda); }
+@media (max-width: 991.98px) { .br-utama-teks { padding-bottom: 4.5rem; } }
+
+/* 2. Pencarian dan daftar ------------------------------------------------------------ */
+.br-tata { padding-top: clamp(3.5rem, 6vw, 5rem); }
+.br-daftar h3, .baca-lain h3 { color: #fff; }
+.br-daftar p { color: var(--tinta-2); }
+.br-daftar li::before { background: #0a2f66; }
+.br-daftar li::after { background: var(--emas); }
+.br-daftar li:is(:hover, :focus-within) a, .baca-lain li:is(:hover, :focus-within) a { color: var(--emas-muda); }
+.br-foto { border-radius: 10px; }
+.br-foto::after { background: var(--emas); }
+#brLagi, #salin { --bs-btn-border-radius: 10px; --bs-btn-border-color: #3f9fe0; --bs-btn-color: #e6f4ff; --bs-btn-bg: #04193f; --bs-btn-hover-bg: #0c62b3; --bs-btn-hover-border-color: #63cbff; }
+
+/* 3. Agenda dan jadwal kegiatan --------------------------------------------------------- */
+.br-agenda, .baca-acara { border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(#04193f, #010e2a) padding-box, linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box;
+  box-shadow: 0 0 18px rgba(28, 148, 255, .4), inset 0 0 22px rgba(24, 120, 230, .25); }
+.br-tgl { background: linear-gradient(135deg, #ffe9a8, #e09a26); color: var(--malam); }
+.br-agenda h3 a { color: #fff; }
+.br-agenda h3 a:hover { color: var(--emas-muda); }
+
+/* 4. Halaman baca ------------------------------------------------------------------------ */
+.baca { background: radial-gradient(60% 26rem at 50% 0, #0b4c97 0, transparent 100%), linear-gradient(#03163b 0, #0a4487 12rem, var(--malam) 36rem); }
+.baca-ringkasan { color: #d3e4f7; }
+.baca figure img { clip-path: none; border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box; box-shadow: 0 0 22px rgba(28, 148, 255, .45); }
+.baca-isi { color: #e3eefb; }
+.baca-isi h2 { color: #fff; }
+.baca-isi li::before { background: var(--emas); }
+.baca-acara .btn-primary { --bs-btn-border-radius: 10px; }
+
+/* 5. Berita lainnya ------------------------------------------------------------------------ */
+.baca-lain { position: relative; padding-top: 6rem; background: linear-gradient(#052a63, var(--malam)); }
+.baca-lain li { border-top-color: #2b8fdc; }
+.baca-lain li::before { background: var(--emas); }

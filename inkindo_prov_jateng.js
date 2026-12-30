@@ -37,11 +37,8 @@ var direktori = require('./isine/direktori.js');
 var portofolio = require('./isine/portofolio.js');
 var peta_spasial = require('./isine/peta_spasial.js');
 var tentang_kami = require('./isine/tentang_kami.js');
-var berita = require('./isine/berita.js');
-var iuran = require('./isine/iuran.js');
+var statistik = require('./isine/statistik.js');
 var kontak_kami = require('./isine/kontak_kami.js');
-var login_user = require('./isine/login_user.js');
-var pendaftaran = require('./isine/pendaftaran.js');
 
 // BO
 var manajemen_basic = require('./isine/manajemen_basic.js');
@@ -117,11 +114,8 @@ app.use('/direktori', direktori);
 app.use('/portofolio', portofolio);
 app.use('/peta_spasial', peta_spasial);
 app.use('/tentang_kami', tentang_kami);
-app.use('/berita', berita);
-app.use('/iuran', iuran);
+app.use('/statistik', statistik);
 app.use('/kontak_kami', kontak_kami);
-app.use('/login_user', login_user);
-app.use('/pendaftaran', pendaftaran);
 
 // BO
 app.use('/manajemen_basic', manajemen_basic);

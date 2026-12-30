@@ -1,9 +1,9 @@
-/* Halaman satu berita: /berita/detail/3. Id dikirim template lewat data-id di #baca. */
+/* Halaman satu berita: berita-baca.html?id=3. Di Express, ganti dengan rute dan template sendiri. */
 (function () {
   'use strict';
   var D = window.INKINDO_DATA, U = window.INKINDO, aman = U.aman;
   var $ = function (id) { return document.getElementById(id); };
-  var id = $('baca').dataset.id;
+  var id = new URLSearchParams(location.search).get('id');
   var semua = D.berita.slice().sort(function (a, b) { return b.tanggal.localeCompare(a.tanggal); });
   var b = semua.find(function (x) { return String(x.id) === id; });
 
@@ -21,7 +21,7 @@
   if (b) {
     document.title = b.judul + ' | SIMPRO INKINDO Jawa Tengah';
     $('baca').innerHTML = '<div class="container-xl">' + kembali + U.metaBerita(b) + '<h1>' + aman(b.judul) + '</h1><p class="baca-ringkasan">' + aman(b.ringkasan) + '</p>' +
-      (b.foto ? '<figure><img src="/' + aman(b.foto) + '" alt=""><figcaption>Foto ilustrasi</figcaption></figure>' : '') +
+      (b.foto ? '<figure><img src="' + aman(b.foto) + '" alt=""><figcaption>Foto ilustrasi</figcaption></figure>' : '') +
       '<div class="baca-tata"><div class="baca-isi">' + b.isi.map(blok).join('') + '</div><div class="baca-samping">' +
       D.agenda.filter(function (a) { return a.beritaId === b.id; }).map(acara).join('') +
       '<div><button type="button" class="btn btn-outline-primary" id="salin"><i class="bi bi-link-45deg" aria-hidden="true"></i> <span>Salin tautan berita</span></button><p class="visually-hidden" id="salinInfo" role="status"></p></div></div></div></div>';

@@ -36,7 +36,7 @@ router.get('/', async function(req, res) {
     // Halaman tetap tampil dengan ajakan menghubungi sekretariat
     console.error('Gagal mengambil tarif iuran:', err);
   }
-  res.render('content/iuran', {
+  res.render('content/statistik', {
     tarif: tarif,
     adaRekap: rekap.length > 0,
     // "<" di-escape supaya aman ditulis di dalam <script>

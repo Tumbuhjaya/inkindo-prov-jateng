@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<% let rooturl = ''; %>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portofolio | SIMPRO INKINDO Jawa Tengah</title>
+  <meta name="description" content="Kumpulan project anggota INKINDO Jawa Tengah menurut spesialisasi, lokasi, dan tahun. Prototipe dengan data contoh.">
+  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<% include ../template/header.ejs %>
+<main id="isi" tabindex="-1">
+  <div class="pf-kepala">
+    <div class="container-xl">
+      <h1>Portofolio anggota</h1>
+      <p>Lihat hasil kerja anggota, lalu hubungi yang mengerjakannya. Semua project di sini data contoh dan fotonya hanya ilustrasi.</p>
+      <form class="pf-saring" id="pfForm" role="search">
+        <div class="pf-cari"><label for="q">Nama project atau anggota</label><input class="form-control" id="q" name="q" type="search" placeholder="Misalnya jembatan" autocomplete="off"></div>
+        <div><label for="pfKab">Lokasi</label><select class="form-select" id="pfKab"></select></div>
+        <div><label for="pfTahun">Tahun</label><select class="form-select" id="pfTahun"></select></div>
+        <div class="pf-bidang" id="pfBidang" role="group" aria-label="Spesialisasi, bisa pilih lebih dari satu"></div>
+      </form>
+    </div>
+  </div>
+
+  <div class="container-xl pf-isi">
+    <div class="pf-ringkas">
+      <h2 id="jumlah" tabindex="-1" aria-live="polite"></h2>
+      <div class="label-aktif m-0" id="pfKonsultan"></div>
+      <button type="button" class="btn btn-link px-0" id="pfSemuaTahun" data-semua-tahun hidden><i class="bi bi-chevron-left" aria-hidden="true"></i> Kembali ke semua tahun</button>
+      <button type="button" class="btn btn-link px-0" id="pfReset" data-reset hidden>Reset filter</button>
+    </div>
+    <div id="pfHasil"></div>
+    <div class="kosong-hasil" id="kosong" hidden>
+      <h3>Tidak ada project yang cocok</h3>
+      <p>Kurangi filter, atau mulai lagi dari semua project.</p>
+      <button type="button" class="btn btn-primary" data-reset>Reset filter</button>
+    </div>
+    <div class="text-center"><button type="button" class="btn btn-outline-primary" id="pfLagi" hidden></button></div>
+  </div>
+
+  <div class="modal fade" id="detail" tabindex="-1" aria-labelledby="detailJudul" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-body">
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup detail"></button>
+          <figure><img id="detailFoto" alt="" width="960" height="640"><figcaption>Foto ilustrasi</figcaption></figure>
+          <div class="detail-teks">
+            <h2 id="detailJudul"></h2>
+            <div id="detailIsi"></div>
+            <div class="detail-pindah">
+              <button type="button" class="btn btn-outline-primary" id="detailMundur"><i class="bi bi-chevron-left" aria-hidden="true"></i> Sebelumnya</button>
+              <button type="button" class="btn btn-outline-primary" id="detailMaju">Berikutnya <i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<% include ../template/footer.ejs %>
+<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
+<script src="<%= rooturl %>/assets/js/umum.js"></script>
+<script src="<%= rooturl %>/assets/js/portofolio.js"></script>
+</body>
+</html>

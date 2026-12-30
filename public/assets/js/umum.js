@@ -5,6 +5,14 @@
   var angka = new Intl.NumberFormat('id-ID');
   var kepala = document.getElementById('kepala');
 
+  /* Alamat berkas di data ditulis tanpa garis miring depan; dibuat absolut supaya benar juga di /direktori/detail/12 */
+  (function absolut(x) {
+    Object.keys(x).forEach(function (n) {
+      if (typeof x[n] === 'string') { if (x[n].indexOf('assets/') === 0) x[n] = '/' + x[n]; }
+      else if (x[n] && typeof x[n] === 'object') absolut(x[n]);
+    });
+  })(D);
+
   /* Bilah logo per cincin, dari dalam ke luar. Dipakai untuk penanda kualifikasi dan hiasan ajakan. */
   var BILAH = [
     [['t', '306,460 463,331 408,460'], ['b', '465,296 605,459 468,405'], ['b', '520,461 624,461 467,588'], ['b', '322,463 466,514 465,622']],
@@ -57,8 +65,42 @@
     el.forEach(function (e) { io.observe(e); });
   }
 
-  /* Tandai menu halaman ini. Di Express, ganti dengan variabel template. */
-  var berkas = document.body.dataset.menuAktif || location.pathname.split('/').pop() || 'index.html';
+  /* Gelombang titik cahaya di bawah kotak pencarian dan di footer tema SIMPRO */
+  function gelombang(kanvas) {
+    var g = kanvas.getContext('2d'), lebarLama = 0;
+    function gambar() {
+      var L = kanvas.clientWidth, T = kanvas.clientHeight, r = Math.min(window.devicePixelRatio || 1, 2);
+      if (!L || L === lebarLama) return;
+      lebarLama = L; kanvas.width = L * r; kanvas.height = T * r;
+      g.setTransform(r, 0, 0, r, 0, 0); g.globalCompositeOperation = 'lighter';
+      var baris = 26, jarak = Math.max(5, L / 190), n = Math.ceil(L / jarak) + 1;
+      /* Tinggi permukaan: naik di kedua tepi, turun di tengah */
+      function y(x, d) {
+        var u = x / L * 2 - 1;
+        return T * (.42 - .26 * u * u + .1 * Math.sin(u * 5 + d * 3.2) + d * (.5 + .12 * Math.sin(u * 7 - d * 4)));
+      }
+      for (var b = 0; b < baris; b++) {
+        var d = b / (baris - 1);
+        for (var i = 0; i < n; i++) {
+          var x = i * jarak + (b % 2) * jarak / 2, puncak = .5 + .5 * Math.sin(x / L * 13 + d * 6);
+          g.fillStyle = 'rgba(' + (30 + 90 * puncak | 0) + ',' + (140 + 80 * puncak | 0) + ',255,' + ((1 - d * .75) * (.25 + .65 * puncak)).toFixed(2) + ')';
+          g.beginPath(); g.arc(x, y(x, d), .55 + d * .7 + puncak * .35, 0, 6.3); g.fill();
+        }
+      }
+      [0, .3].forEach(function (d) {
+        var w = g.createLinearGradient(0, 0, L, 0);
+        w.addColorStop(0, 'rgba(60,190,255,.95)'); w.addColorStop(.5, 'rgba(20,110,230,.25)'); w.addColorStop(1, 'rgba(60,190,255,.95)');
+        g.strokeStyle = w; g.lineWidth = d ? 1 : 1.6; g.shadowColor = '#19a0ff'; g.shadowBlur = 14 * r;
+        g.beginPath(); for (var x = 0; x <= L; x += 6) g.lineTo(x, y(x, d)); g.stroke();
+      });
+      g.shadowBlur = 0;
+    }
+    gambar(); window.addEventListener('resize', gambar);
+  }
+  document.querySelectorAll('.hero-gelombang').forEach(gelombang);
+
+  /* Tandai menu halaman ini; halaman turunan menyebut induknya lewat data-menu-aktif di <body> */
+  var berkas = document.body.dataset.menuAktif || location.pathname.replace(/\/+$/, '');
   document.querySelectorAll('[data-menu] a').forEach(function (a) {
     if (a.getAttribute('href') === berkas) a.setAttribute('aria-current', 'page');
   });
@@ -120,5 +162,9 @@
     simpanKalender(D.agenda.find(function (a) { return String(a.id) === b.dataset.kalender; }));
   });
 
-  window.INKINDO = { SUREL: SUREL, kabarSalah: kabarSalah, pasangSalin: pasangSalin, metaBerita: metaBerita, waktuAgenda: waktuAgenda, aman: aman, cincin: cincin, tanggal: tanggal, hitung: hitung, amati: amati, BILAH: BILAH, angka: function (n) { return angka.format(n); } };
+  /* Logo dummy dipakai sampai anggota punya logo sendiri: isi "logo": "assets/img/logo-anggota/nama-file.svg" pada datanya */
+  var JML_DUMMY = 8;
+  function logoAnggota(k) { return k.logo || '/assets/img/logo-anggota/dummy-' + (k.id % JML_DUMMY + 1) + '.svg'; }
+
+  window.INKINDO = { logoAnggota: logoAnggota, SUREL: SUREL, kabarSalah: kabarSalah, pasangSalin: pasangSalin, metaBerita: metaBerita, waktuAgenda: waktuAgenda, aman: aman, cincin: cincin, tanggal: tanggal, hitung: hitung, amati: amati, BILAH: BILAH, angka: function (n) { return angka.format(n); } };
 })();

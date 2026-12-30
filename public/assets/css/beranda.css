@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Beranda SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 judul hero, 2 bagian lain, 3 gerak, 4 pencarian, 5 apa itu SIMPRO
+   ========================================================================== */
+
+/* 1. Judul hero ------------------------------------------------------------- */
+.hero .hero-judul { position: relative; width: calc(800 * var(--u)); height: calc(335 * var(--u)); max-width: none; margin: 0 auto; font-size: inherit; letter-spacing: 0; text-wrap: nowrap; white-space: nowrap; }
+.hero-judul > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.bola-tepi { fill: none; stroke: #45baff; stroke-width: 2.5; filter: drop-shadow(0 0 7px #1c9cff); }
+.orbit { filter: drop-shadow(0 0 6px rgba(120, 190, 255, .55)); }
+.hero-kata, .hero-sub { position: absolute; left: 50%; }
+.hero-kata { top: calc(79 * var(--u)); transform: translateX(-50%) skewX(-14deg); padding: 0 .06em; font-size: calc(137 * var(--u)); line-height: 1; font-stretch: 125%; font-weight: 800; letter-spacing: -.015em;
+  background: linear-gradient(#fff 18%, #dfe8f3 42%, #93a8c4 58%, #f4f8fd 68%, #b7c6da 84%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 1px 0 #fff) drop-shadow(0 .03em 0 #23467c) drop-shadow(0 .06em .06em rgba(0, 8, 30, .75)); }
+/* Kilau emas di bawah nama */
+.hero-judul::after { content: ""; position: absolute; left: 12%; right: 12%; top: calc(203 * var(--u)); height: calc(18 * var(--u)); transform: translateY(-50%);
+  background: radial-gradient(18% 50% at 45% 50%, #fff4d0, rgba(243, 182, 63, .75) 40%, transparent), linear-gradient(90deg, transparent, var(--emas) 30%, #fff0c4 45%, var(--emas) 65%, transparent) center / 100% 2px no-repeat; }
+.hero-judul .hero-sub { top: calc(230 * var(--u)); transform: translateX(-50%); font-size: calc(42 * var(--u)); line-height: 1.16; font-stretch: 100%; font-weight: 600; text-shadow: 0 2px 10px rgba(0, 12, 40, .7); }
+.hero-sub b { font-weight: 700; color: var(--emas); }
+
+/* 2. Bagian lain -------------------------------------------------------------- */
+.angka dl { display: flex; justify-content: center; margin-block: 0; padding-block: 1.25rem 0; text-align: center; }
+.angka div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding-inline: clamp(.7rem, 4vw, 3.75rem); }
+.angka div + div { border-left: 1px solid var(--garis); }
+/* HP: dua baris berisi dua angka */
+@media (max-width: 575.98px) {
+  .angka dl { display: grid; grid-template-columns: 1fr 1fr; row-gap: 1.5rem; }
+  .angka div:nth-child(3) { border-left: 0; }
+}
+.angka dd { margin: 0; font-variant-numeric: tabular-nums; font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); font-stretch: 118%; font-weight: 680; line-height: 1; }
+.angka dt { margin-top: .3rem; font-weight: 450; line-height: 1.25; color: var(--tinta-2); }
+
+.bidang-daftar a::before { background: var(--emas); }
+.bidang-jumlah b { color: var(--emas); }
+.bidang-daftar a:is(:hover, :focus-visible, .aktif) .bidang-nama { color: var(--emas-muda); }
+.project-petak a:hover h3, .berita-tata a:hover :is(h3, .berita-judul) { color: var(--emas-muda); }
+#sebaran, #project { position: relative; background: linear-gradient(#052a63, #031a42 50%, #052a63); }
+.peta-info { color: #06203f; }
+.berita-utama { position: relative; border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(160deg, #0a3570, #03153a) padding-box, linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box;
+  box-shadow: 0 0 18px rgba(28, 148, 255, .4); }
+.berita-meta b { color: var(--emas); }
+
+.bidang-bingkai { display: none; }
+@media (min-width: 992px) {
+  .bidang-bingkai { display: block; position: relative; margin: 1.5rem; }
+  .bidang-bingkai svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+}
+
+/* 3. Gerak: satu rangkaian saat halaman dibuka --------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-judul::after { animation: kilau 1s .35s var(--kurva) backwards; }
+  @keyframes kilau { from { opacity: 0; transform: translateY(-50%) scaleX(0); } }
+}
+
+/* 4. Pencarian tiga bagian: nama, spesialisasi, kabupaten/kota -------------------------------- */
+.hero .hero-cari { max-width: 1120px; }
+.hero-isian .form-select { text-overflow: ellipsis; }
+@media (min-width: 768px) and (max-width: 991.98px) { .hero .hero-cari > div:first-of-type { grid-column: 1 / -1; } }
+@media (min-width: 992px) { .hero .hero-cari { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 5. SIM dan PRO: biru cahaya bertemu emas ----------------------------------------------- */
+.simpro { border-radius: 20px; overflow: hidden; }
+.simpro-sim { background: linear-gradient(115deg, #0f63bb, #06306b); }
+.simpro-pro { background: linear-gradient(115deg, #ffdf94, #eba931); color: var(--malam); }
+.simpro-sim b { padding-right: .05em; background: linear-gradient(#fff 14%, #dfe8f3 40%, #93a8c4 58%, #f4f8fd 70%, #b7c6da 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.simpro a:hover { color: inherit; text-decoration-thickness: 2px; }
+.simpro-pro :focus-visible { outline-color: var(--malam); }
+
+/* Sebelas spesialisasi bernama panjang: tulisan lebih ringkas, dan fotonya ikut terlihat saat daftar digulir */
+.bidang-nama { font-size: clamp(1.08rem, 1rem + .25vw, 1.22rem); font-stretch: 106%; }
+.bidang-daftar a { padding-block: .75rem; }
+.bidang-jumlah b { font-size: 1.35rem; }
+@media (min-width: 992px) {
+  .bidang-tata { grid-template-columns: 1.3fr 1fr; align-items: start; }
+  .bidang-bingkai { position: sticky; top: 9rem; }
+}

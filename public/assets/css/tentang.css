@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Tentang dengan tema SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 pengenalan, 2 sejarah, 3 visi dan misi, 4 pengurus, 5 cara bergabung
+   ========================================================================== */
+
+.dir-kepala + .neon-alir + .bagian { padding-top: clamp(2.25rem, 4vw, 3.5rem); }
+
+/* 1. Pengenalan ---------------------------------------------------------------- */
+.ttg-siapa { align-items: center; }
+.ttg-siapa h2 { margin-bottom: 1.1rem; }
+.ttg-siapa .ttg-isi { font-size: 1.15rem; }
+.ttg-gedung { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-top: 1rem; border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box; box-shadow: 0 0 18px rgba(28, 148, 255, .4); }
+
+/* 2. Sejarah: garis waktu menyala, berakhir emas di tahun penyatuan --------------- */
+.ttg-sejarah, #pengurus { position: relative; background: linear-gradient(#052a63, #031a42 50%, #052a63); }
+.lini::before { background: #2b8fdc; box-shadow: 0 0 10px rgba(53, 180, 255, .8); }
+/* Layar kecil: garis digambar per tahun agar berhenti tepat di titik terakhir */
+@media (max-width: 991.98px) {
+  .lini::before, .lini li:last-child::before { display: none; }
+  .lini li:not(:last-child)::before { content: ""; position: absolute; left: calc(var(--titik) / 2 - 1.5px); top: calc(.5rem + var(--titik)); bottom: -.5rem; width: 3px; background: #2b8fdc; box-shadow: 0 0 10px rgba(53, 180, 255, .8); }
+}
+.lini li::after { border-color: #7fdcff; background: #04193f; box-shadow: 0 0 10px rgba(53, 180, 255, .8); }
+.lini .utama::after { border-color: var(--emas-muda); background: var(--emas); box-shadow: 0 0 0 5px rgba(243, 182, 63, .25), 0 0 16px rgba(243, 182, 63, .9); }
+.lini b { color: #fff; }
+.lini .utama :is(b, h3) { color: var(--emas); }
+.lini p { color: var(--tinta-2); }
+
+/* 3. Visi dan misi ------------------------------------------------------------------ */
+.visi { border-radius: 20px; background-image: linear-gradient(rgba(2, 18, 50, .8), rgba(2, 18, 50, .8)), url("../img/hero/dieng.jpg"); }
+.visi h2 { color: var(--emas); }
+.misi { overflow: hidden; border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(#04193f, #010e2a) padding-box, linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box;
+  box-shadow: 0 0 22px rgba(28, 148, 255, .45); }
+.misi h2 { background: linear-gradient(160deg, #0f57a5, #06306b); }
+.misi .bi { color: var(--emas); }
+.misi li::before { background: #0c3a78; }
+.misi li:hover .bi { color: var(--emas-muda); }
+@media (min-width: 992px) {
+  .visi { background-image: linear-gradient(90deg, rgba(2, 18, 50, .94), rgba(2, 18, 50, .76) 55%, rgba(2, 18, 50, .15) 90%), url("../img/hero/dieng.jpg"); }
+}
+
+/* 4. Pengurus ------------------------------------------------------------------------- */
+.orang-foto { border-radius: 14px; background: linear-gradient(#0d3f7e, #06224f); box-shadow: 0 0 0 1.5px #2b6cb0; transition: box-shadow .3s; }
+.orang-foto::before { background: linear-gradient(#1c8fe6, #0b4c97); }
+.orang-foto::after { background: var(--emas); }
+.orang p, #pengurus .catatan-contoh { color: var(--tinta-2); }
+@media (hover: hover) { .orang:hover .orang-foto { box-shadow: 0 0 0 1.5px #63cbff, 0 0 20px rgba(28, 148, 255, .6); } }
+
+/* 5. Cara bergabung: tepi atas tiap anak tangga menyala ------------------------------------- */
+/* Ruang untuk garis neon berpelat di atas footer, sama seperti halaman lain */
+.gabung { padding-bottom: clamp(5rem, 8vw, 7rem); }
+.tangga { --lereng: 26px; margin-top: 0; }
+.tangga li { border-radius: 0 0 12px 12px; }
+.tangga li h3 { margin-bottom: .35rem; font-size: 1.25rem; font-weight: 650; font-stretch: 110%; line-height: 1.2; }
+.tangga li { position: relative; background: linear-gradient(#0a3570, #041c48); }
+.tangga li:nth-child(2) { background: linear-gradient(#0c4185, #04204f); }
+.tangga li:nth-child(3) { background: linear-gradient(#0f4f9e, #052659); }
+.tangga li:nth-child(4) { background: linear-gradient(#1263bd, #062c66); }
+.tangga li::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--lereng) + 3px); background: linear-gradient(90deg, #2b8fdc, #a5e4ff 50%, #2b8fdc); clip-path: polygon(0 var(--lereng), 100% 0, 100% 3px, 0 100%); }
+.tangga li:nth-child(4)::before { background: linear-gradient(90deg, var(--emas), var(--emas-muda) 50%, var(--emas)); }
+.tangga li b { color: #fff; }
+.tangga li:nth-child(4) b { color: var(--emas); }
+.tangga li p { color: #d3e4f7; }
+.tangga .btn { --bs-btn-border-radius: 10px; }
+.tangga .btn-outline-primary { --bs-btn-border-color: #3f9fe0; --bs-btn-color: #e6f4ff; --bs-btn-bg: #04193f; --bs-btn-hover-bg: #0c62b3; --bs-btn-hover-border-color: #63cbff; }
+@media (min-width: 992px) {
+  .tangga { --lereng: 40px; }
+}

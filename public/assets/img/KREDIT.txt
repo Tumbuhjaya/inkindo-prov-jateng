@@ -127,5 +127,20 @@ project/desa-dieng.jpg
   Lisensi : CC BY 2.0
   Sumber  : https://commons.wikimedia.org/wiki/File:A_day_in_the_Dieng_Plateau_(14011488960).jpg
 
+hero/sindoro-sumbing.jpg
+  Judul   : Orkestra lima puncak gunung.jpg
+  Pembuat : Bidara26
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Orkestra_lima_puncak_gunung.jpg
+
+hero/semarang-kota.jpg
+  Judul   : Semarang Simpang Lima panorama.jpg (dipotong, langit diperluas, warna diubah ke nuansa senja)
+  Pembuat : Sabung.hamster aka Everyone Sinks Starco
+  Lisensi : CC BY-SA 4.0
+  Sumber  : https://commons.wikimedia.org/wiki/File:Semarang_Simpang_Lima_panorama.jpg
+
 PETA
 Batas kabupaten/kota: geoBoundaries gbOpen IDN ADM2 (BPS, WFP, OCHA ROAP), CC BY 3.0 IGO, disederhanakan.
+
+hero/semarang-senja.jpg
+  Sumber  : dipotong dari gambar rancangan beranda SIMPRO kiriman pemilik situs; langit di area teks dipulihkan. Bukan dari Wikimedia Commons.

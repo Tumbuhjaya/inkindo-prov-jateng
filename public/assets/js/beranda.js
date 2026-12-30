@@ -41,48 +41,79 @@
   }
 
   /* ---------- Hero ---------- */
-  var FOTO = [
-    ['kalikuto', 'Jembatan Kalikuto, Batang–Kendal'], ['semarang-udara', 'Masjid Agung Jawa Tengah, Semarang'],
-    ['lawang-sewu', 'Lawang Sewu, Semarang'], ['tol-semarang-solo', 'Jalan tol Semarang–Solo'], ['dieng', 'Dataran Tinggi Dieng']];
-  var hero = new Kincir($('heroLatar'), function () { return window.innerWidth >= 992 ? 72 : 50; }, 46);
-  var ke = 0, jalan = !tenang.matches, pewaktu;
-  function tampil(i, awal) {
-    ke = (i + FOTO.length) % FOTO.length;
-    hero.pasang('assets/img/hero/' + FOTO[ke][0] + '.jpg', awal);
-    $('heroKet').textContent = FOTO[ke][1];
-    clearTimeout(pewaktu);
-    if (jalan) pewaktu = setTimeout(function () { tampil(ke + 1); }, 6500);
+  /* index.html memakai satu foto tetap; index_baru.ejs masih memakai pergantian foto. */
+  if ($('heroLatar')) fotoBergantian();
+
+  function fotoBergantian() {
+    var FOTO = [
+      ['kalikuto', 'Jembatan Kalikuto, Batang–Kendal'], ['semarang-udara', 'Masjid Agung Jawa Tengah, Semarang'],
+      ['lawang-sewu', 'Lawang Sewu, Semarang'], ['tol-semarang-solo', 'Jalan tol Semarang–Solo'], ['dieng', 'Dataran Tinggi Dieng']];
+    var hero = new Kincir($('heroLatar'), function () { return window.innerWidth >= 992 ? 72 : 50; }, 46);
+    var ke = 0, jalan = !tenang.matches, pewaktu;
+    function tampil(i, awal) {
+      ke = (i + FOTO.length) % FOTO.length;
+      hero.pasang('/assets/img/hero/' + FOTO[ke][0] + '.jpg', awal);
+      $('heroKet').textContent = FOTO[ke][1];
+      clearTimeout(pewaktu);
+      if (jalan) pewaktu = setTimeout(function () { tampil(ke + 1); }, 6500);
+    }
+    function setel() {
+      $('heroJeda').innerHTML = '<i class="bi bi-' + (jalan ? 'pause' : 'play') + '-fill" aria-hidden="true"></i>';
+      $('heroJeda').setAttribute('aria-label', jalan ? 'Hentikan pergantian foto' : 'Jalankan pergantian foto');
+    }
+    $('heroJeda').addEventListener('click', function () { jalan = !jalan; setel(); clearTimeout(pewaktu); if (jalan) tampil(ke + 1); });
+    $('heroMundur').addEventListener('click', function () { tampil(ke - 1); });
+    $('heroMaju').addEventListener('click', function () { tampil(ke + 1); });
+    document.addEventListener('visibilitychange', function () {
+      clearTimeout(pewaktu);
+      if (!document.hidden && jalan) pewaktu = setTimeout(function () { tampil(ke + 1); }, 3000);
+    });
+    setel(); tampil(0, true);
   }
-  function setel() {
-    $('heroJeda').innerHTML = '<i class="bi bi-' + (jalan ? 'pause' : 'play') + '-fill" aria-hidden="true"></i>';
-    $('heroJeda').setAttribute('aria-label', jalan ? 'Hentikan pergantian foto' : 'Jalankan pergantian foto');
-  }
-  $('heroJeda').addEventListener('click', function () { jalan = !jalan; setel(); clearTimeout(pewaktu); if (jalan) tampil(ke + 1); });
-  $('heroMundur').addEventListener('click', function () { tampil(ke - 1); });
-  $('heroMaju').addEventListener('click', function () { tampil(ke + 1); });
-  document.addEventListener('visibilitychange', function () {
-    clearTimeout(pewaktu);
-    if (!document.hidden && jalan) pewaktu = setTimeout(function () { tampil(ke + 1); }, 3000);
-  });
-  setel(); tampil(0, true);
 
   $('jmlKonsultan').textContent = angka(D.konsultan.length);
-  /* Rekap status keanggotaan; angkanya membuka direktori yang sudah disaring */
-  var perStatus = U.hitung(D.konsultan, function (k) { return k.status; });
-  [['jmlAktif', 'Aktif', 'anggota aktif'], ['jmlNonaktif', 'Nonaktif', 'anggota tidak aktif']].forEach(function (x) {
-    var n = angka(perStatus[x[1]] || 0);
-    $(x[0]).textContent = n;
-    $(x[0]).setAttribute('aria-label', n + ' ' + x[2] + ', lihat di direktori');
-  });
-  $('jmlProject').textContent = angka(D.project.length);
+  /* index.html: anggota aktif, tidak aktif, dan spesialisasi; index_baru.ejs: project dan kabupaten/kota. */
+  if ($('jmlAktif')) {
+    var jmlAktif = D.konsultan.filter(function (k) { return k.status === 'Aktif'; }).length;
+    $('jmlAktif').textContent = angka(jmlAktif);
+    $('jmlNonaktif').textContent = angka(D.konsultan.length - jmlAktif);
+    $('jmlSpesialisasi').textContent = angka(D.bidang.length);
+    hitungMundur([['jmlKonsultan', D.konsultan.length], ['jmlAktif', jmlAktif], ['jmlNonaktif', D.konsultan.length - jmlAktif], ['jmlSpesialisasi', D.bidang.length]]);
+  }
+  /* Angka turun dari MULAI ke nilai sebenarnya, sekali, saat ringkasan mulai terlihat.
+     Agar angka naik dari nol, ganti MULAI menjadi 0. */
+  function hitungMundur(daftar) {
+    if (tenang.matches || !window.IntersectionObserver) return;
+    var MULAI = Math.pow(10, String(D.konsultan.length).length) - 1, LAMA = 1800;
+    function tulis(maju) {
+      daftar.forEach(function (d) { $(d[0]).textContent = angka(Math.round(MULAI + (d[1] - MULAI) * maju)); });
+    }
+    tulis(0);
+    var pantau = new IntersectionObserver(function (e) {
+      if (!e.some(function (x) { return x.isIntersecting; })) return;
+      pantau.disconnect();
+      var awal;
+      requestAnimationFrame(function langkah(t) {
+        if (awal === undefined) awal = t;
+        var x = Math.min(1, (t - awal) / LAMA);
+        tulis(1 - Math.pow(1 - x, 3));
+        if (x < 1) requestAnimationFrame(langkah);
+      });
+    }, { threshold: .6 });
+    pantau.observe($(daftar[0][0]));
+  }
+  if ($('jmlProject')) $('jmlProject').textContent = angka(D.project.length);
   if ($('jmlKab')) $('jmlKab').textContent = angka(Object.keys(perKab).length);
 
-  $('saranBidang').innerHTML = D.bidang.map(function (b) { return '<option value="' + aman(b.nama) + '">'; }).join('');
+  /* index.html memilih spesialisasi lewat select; index_baru.ejs masih memakai saran ketik. */
+  if ($('cariBidang')) $('cariBidang').insertAdjacentHTML('beforeend', D.bidang.map(function (b) { return '<option>' + aman(b.nama) + '</option>'; }).join(''));
+  if ($('saranBidang')) $('saranBidang').innerHTML = D.bidang.map(function (b) { return '<option value="' + aman(b.nama) + '">'; }).join('');
   $('cariKab').insertAdjacentHTML('beforeend', D.kabKota.map(function (k) { return '<option>' + aman(k) + '</option>'; }).join(''));
   $('formCari').addEventListener('submit', function (e) {
     e.preventDefault();
     var p = new URLSearchParams(), q = $('cariQ').value.trim();
     if (q) p.set('q', q);
+    if ($('cariBidang') && $('cariBidang').value) p.set('bidang', $('cariBidang').value);
     if ($('cariKab').value) p.set('kab', $('cariKab').value);
     location.href = '/direktori' + (p.toString() ? '?' + p : '');
   });

@@ -10,28 +10,37 @@
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/simpro.css">
+  <link rel="stylesheet" href="<%= rooturl %>/assets/css/tentang.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <% include ../template/header.ejs %>
 <main id="isi" tabindex="-1">
-  <div class="ttg-kepala">
-    <div class="ttg-foto" role="img" aria-label="Halaman dalam Lawang Sewu, Semarang"></div>
-    <div class="ttg-bilah" aria-hidden="true"></div>
-    <div class="container-xl">
+  <div class="dir-kepala halus">
+    <div class="hero-atas">
+      <div class="hero-senja latar-gunung" aria-hidden="true"></div>
+      <svg class="hero-sudut kiri" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
+      <svg class="hero-sudut kanan" viewBox="0 0 130 590" aria-hidden="true"><use href="#sudut"/></svg>
       <h1>Tentang INKINDO Jawa Tengah</h1>
-      <p>Asosiasi badan usaha jasa konsultansi di Jawa Tengah. Anggotanya merencanakan, merancang, dan mengawasi pekerjaan, dari rumah tinggal sampai kawasan.</p>
+      <p class="hero-antar">Asosiasi badan usaha jasa konsultansi di Jawa Tengah. Anggotanya merencanakan, merancang, dan mengawasi pekerjaan, dari rumah tinggal sampai kawasan.</p>
     </div>
   </div>
+  <div class="neon neon-alir" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
 
   <section class="bagian" aria-labelledby="judulSiapa">
-    <div class="container-xl ttg-dua">
-      <h2 id="judulSiapa" class="mb-0" data-u>Bagian dari asosiasi nasional</h2>
-      <p class="ttg-isi" data-u>INKINDO adalah singkatan dari Ikatan Nasional Konsultan Indonesia. Dewan Pengurus Provinsi Jawa Tengah mengurus keanggotaan dan kegiatannya di 35 kabupaten dan kota.</p>
+    <div class="container-xl ttg-dua ttg-siapa">
+      <div>
+        <h2 id="judulSiapa" data-u>Bagian dari asosiasi nasional</h2>
+        <p class="ttg-isi" data-u>INKINDO adalah singkatan dari Ikatan Nasional Konsultan Indonesia. Dewan Pengurus Provinsi Jawa Tengah mengurus keanggotaan dan kegiatannya di 35 kabupaten dan kota.</p>
+      </div>
+      <img class="ttg-gedung" src="<%= rooturl %>/assets/img/hero/lawang-sewu.jpg" width="1920" height="1080" alt="Halaman dalam Lawang Sewu, Semarang" loading="lazy" data-u>
     </div>
   </section>
 
   <section class="bagian ttg-sejarah" aria-labelledby="judulSejarah">
+    <div class="neon" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
+    <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
     <div class="container-xl">
       <h2 id="judulSejarah" data-u>Dua perhimpunan menjadi satu</h2>
       <p class="pengantar" data-u>INKINDO lahir dari penyatuan dua organisasi konsultan.</p>
@@ -65,6 +74,8 @@
   </section>
 
   <section class="bagian gelap" id="pengurus" aria-labelledby="judulPengurus">
+    <div class="neon" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
+    <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
     <div class="container-xl">
       <h2 id="judulPengurus" data-u>Susunan pengurus</h2>
       <p class="catatan-contoh" data-u><i class="bi bi-info-circle" aria-hidden="true"></i> Foto, nama, dan jabatan masih contoh. Data resmi diisi pengurus.</p>
@@ -82,42 +93,24 @@
     </div>
   </section>
 
-  <section class="gabung" id="simpro" aria-labelledby="judulSimpro">
-    <div class="container-xl">
-      <div class="ttg-dua">
-        <h2 id="judulSimpro" class="mb-0" data-u>Apa itu SIMPRO?</h2>
-        <p class="ttg-isi" data-u>SIMPRO adalah website yang sedang Anda buka, milik INKINDO Jawa Tengah. Namanya singkatan dari Sistem Informasi &amp; Promosi Anggota: satu tempat untuk mencari anggota dan memperkenalkan usahanya.</p>
-      </div>
-      <div class="simpro" data-u>
-        <div class="simpro-sim">
-          <h3><b>SIM</b> Sistem Informasi</h3>
-          <p>Untuk Anda yang mencari anggota INKINDO. Bandingkan spesialisasi, wilayah, dan kualifikasinya, lalu hubungi langsung.</p>
-          <a href="/direktori">Buka direktori</a>
-        </div>
-        <div class="simpro-pro">
-          <h3><b>PRO</b> Promosi Anggota</h3>
-          <p>Untuk Anda yang punya usaha konsultansi. Tampilkan profil, project, penghargaan, dan karya ilmiah kepada calon klien.</p>
-          <a href="/direktori/detail/2">Lihat contoh profil</a>
-        </div>
-      </div>
-    </div>
+  <section class="gabung" aria-labelledby="judulGabung">
     <div class="container-xl tangga" id="bergabung">
       <div class="tangga-judul">
-        <h3 id="judulGabung" data-u>Cara menjadi anggota</h3>
+        <h2 id="judulGabung" data-u>Cara menjadi anggota</h2>
         <p class="catatan-contoh" data-u><i class="bi bi-info-circle" aria-hidden="true"></i> Alur ini contoh. Syarat resmi diisi sekretariat.</p>
         <div class="d-flex flex-wrap gap-2 mt-4" data-u>
-          <a class="btn btn-primary" href="/pendaftaran">Daftar menjadi anggota</a>
           <a class="btn btn-outline-primary" href="/kontak_kami?keperluan=keanggotaan">Hubungi sekretariat</a>
         </div>
       </div>
       <ol>
-        <li data-u="tangga"><b aria-hidden="true">1</b><h4>Siapkan dokumen usaha</h4><p>Akta pendirian, izin usaha, dan data tenaga ahli.</p></li>
-        <li data-u="tangga"><b aria-hidden="true">2</b><h4>Kirim pendaftaran</h4><p>Isi formulir dan unggah dokumennya.</p></li>
-        <li data-u="tangga"><b aria-hidden="true">3</b><h4>Tunggu pemeriksaan</h4><p>Sekretariat memeriksa kelengkapan dan menghubungi Anda.</p></li>
-        <li data-u="tangga"><b aria-hidden="true">4</b><h4>Profil Anda tayang</h4><p>Usaha Anda muncul di direktori dan peta sebaran.</p></li>
+        <li data-u="tangga"><b aria-hidden="true">1</b><h3>Siapkan dokumen usaha</h3><p>Akta pendirian, izin usaha, dan data tenaga ahli.</p></li>
+        <li data-u="tangga"><b aria-hidden="true">2</b><h3>Kirim pendaftaran</h3><p>Hubungi sekretariat dan kirim dokumennya.</p></li>
+        <li data-u="tangga"><b aria-hidden="true">3</b><h3>Tunggu pemeriksaan</h3><p>Sekretariat memeriksa kelengkapan dan menghubungi Anda.</p></li>
+        <li data-u="tangga"><b aria-hidden="true">4</b><h3>Profil Anda tayang</h3><p>Usaha Anda muncul di direktori dan peta sebaran.</p></li>
       </ol>
     </div>
   </section>
+  <div class="neon neon-bawah" aria-hidden="true" data-u="neon"><svg viewBox="0 0 480 36"><use href="#neonPlat"/></svg></div>
 </main>
 <% include ../template/footer.ejs %>
 <script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>

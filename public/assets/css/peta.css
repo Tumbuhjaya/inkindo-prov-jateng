@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Peta dengan tema SIMPRO: tetap satu layar penuh, tanpa header dan footer.
+   Muat setelah leaflet.css, gaya.css, dan simpro.css.
+   Isi: 1 latar dan plat, 2 panel, 3 tombol di atas peta, 4 popup dan ringkasan
+   ========================================================================== */
+:root { --peta-pilih: #ffc53d; }
+
+/* 1. Latar laut dan plat header --------------------------------------------------- */
+.pt, .pt-peta { background: var(--malam); }
+#petaBesar { background: radial-gradient(70% 75% at 50% 50%, #0d4a94, #052a63 55%, var(--malam)); }
+.pt-plat { display: none; }
+@media (min-width: 1380px) {
+  .pt-plat { --plat: 340px; position: absolute; z-index: 1; top: 0; left: 50%; width: var(--plat); height: var(--tinggi-kepala); margin-left: calc(var(--plat) / -2); display: grid; place-items: center; }
+  .pt-plat .merek { position: relative; }
+  .pt-plat .merek .merek-nama { font-size: 1.9rem; }
+  .pt-plat .merek:focus-visible { outline-color: #0a2350; outline-offset: -2px; }
+  .pt-atas .pt-beranda { display: none; }
+}
+
+/* 2. Panel ---------------------------------------------------------------------------- */
+.pt-panel { background: #03163a; border-right: 1.5px solid var(--cahaya); box-shadow: 0 0 22px rgba(28, 148, 255, .55); }
+.pt-cari { background: linear-gradient(#0a4487, #04245a); }
+.pt-cari :is(.form-control, .form-select) { border-color: #7fa9d6; }
+.pt-cari :is(.form-control, .form-select):focus { border-color: #bfe8ff; box-shadow: 0 0 0 3px rgba(53, 180, 255, .5); }
+.pt-ikhtisar { position: relative; background: #021030; color: #fff; border-block: 1.5px solid #2b8fdc; }
+.pt-ikhtisar::before { content: ""; position: absolute; left: 1.25rem; top: -1.5px; width: 5rem; height: 2px; background: linear-gradient(90deg, var(--emas), var(--emas-muda), transparent); }
+.pt-ikhtisar :is(h2, .btn-link) { color: #fff; }
+.pt-ikhtisar button.btn-link { color: var(--emas); }
+/* Tombol tutup memakai filter pembalik warna, jadi hitam di sini tampil putih */
+.pt-cari .btn-close:focus-visible { outline-color: #000; }
+.pt-ikhtisar .btn-link:focus-visible { outline-color: #fff; }
+.pt-daftar { scrollbar-width: thin; scrollbar-color: #2f78bd transparent; }
+.pt-daftar.per-wilayah { background: none; }
+.per-wilayah button { border-color: var(--garis); }
+.pt-daftar button:hover, .per-wilayah button:hover { background: #0a2f66; }
+.per-wilayah button:not(.nol) b { color: var(--emas); }
+.pt-daftar [aria-pressed=true], .pt-daftar [aria-pressed=true]:hover { background: #0c3a78; box-shadow: inset 5px 0 0 var(--emas); }
+
+/* 3. Tombol di atas peta ------------------------------------------------------------------ */
+:is(.pt-atas, .pt-lapis) .btn, .pt-centang, .pt-penuh { background: #04193f; color: #fff; border: 1.5px solid #3f9fe0; box-shadow: 0 0 12px rgba(28, 148, 255, .45); }
+:is(.pt-atas, .pt-lapis) .btn:hover, .pt-centang:hover, .pt-penuh:hover { background: #0c3a78; color: #fff; border-color: #8fd4ff; }
+.pt-lapis .btn { --bs-btn-border-radius: 10px; }
+.pt-centang, .pt-penuh, .pt-beranda { border-radius: 10px; }
+.pt-lapis .btn-check:checked + .btn { background: var(--emas); border-color: var(--emas); color: var(--malam); }
+.pt-lapis .btn-check:focus-visible + .btn { outline-color: #fff; }
+.pt-atas .pt-saklar, .pt-atas .pt-saklar:active { --bs-btn-border-radius: 10px; background: var(--emas); border-color: var(--emas-muda); color: var(--malam); box-shadow: 0 0 12px rgba(243, 182, 63, .55); }
+.pt-atas .pt-saklar:hover { background: var(--emas-muda); border-color: var(--emas-muda); color: var(--malam); }
+.pt-beranda { background: linear-gradient(#c3cedb, #fff); border: 1.5px solid var(--emas); box-shadow: 0 0 12px rgba(243, 182, 63, .5); }
+.pt-beranda:hover { background: #fff; }
+.pt .leaflet-bar { border: 1.5px solid #3f9fe0; border-radius: 10px; overflow: hidden; box-shadow: 0 0 12px rgba(28, 148, 255, .45); }
+.pt .leaflet-bar a { background: #04193f; color: #fff; border-color: #2b6cb0; }
+.pt .leaflet-bar a:hover { background: #0c3a78; }
+.pt .leaflet-bar a.leaflet-disabled { background: #06224f; color: #7f9cc0; }
+.pt .leaflet-control-attribution { background: rgba(2, 15, 43, .82); color: #c9dcf2; }
+.pt .leaflet-control-attribution a { color: #7cd0ff; }
+.pt .leaflet-control-scale-line { background: rgba(2, 15, 43, .82); border-color: #8fd4ff; color: #fff; text-shadow: none; }
+.pt-gagal { border: 1.5px solid var(--emas); border-radius: 10px; }
+
+/* Nama wilayah: putih berbayang malam, terbaca di atas warna wilayah, laut, dan foto satelit */
+.nama-wilayah span { color: #fff; text-shadow: 0 0 2px #02102c, 0 0 3px #02102c, 0 0 4px #02102c, 0 1px 6px rgba(2, 16, 44, .9); }
+.nama-wilayah.redup span { opacity: .7; }
+
+/* 4. Popup anggota dan ringkasan wilayah ------------------------------------------------------ */
+.leaflet-container .leaflet-popup-content-wrapper, .ringkas-wilayah.leaflet-tooltip { border: 1.5px solid #63cbff; border-radius: 14px; background: linear-gradient(#05204c, #021030); color: var(--tinta-2); box-shadow: 0 0 18px rgba(28, 148, 255, .6); }
+.leaflet-container .leaflet-popup-tip { background: #63cbff; box-shadow: none; }
+.leaflet-container a.leaflet-popup-close-button { color: #fff; }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--emas); }
+.leaflet-container .popup-tautan a { color: var(--emas); }
+.ringkas-wilayah li b { color: var(--emas); }

@@ -198,7 +198,7 @@ router.get('/logout_depan', function(req, res){
 });
 router.get('/logout_opd', function(req, res){
   req.logout();
-  res.redirect(rooturl+'/login_user');
+  res.redirect(rooturl+'/autentifikasi');
 });
 router.get('/logout_google', function(req, res){
   req.logout();

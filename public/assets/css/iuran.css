@@ -1,0 +1,111 @@
+/* ==========================================================================
+   Statistik iuran anggota dengan tema SIMPRO. Muat setelah gaya.css dan simpro.css.
+   Isi: 1 pilihan tahun, 2 kotak grafik, 3 kotak keterangan, 4 kualifikasi,
+   5 kepatuhan per kabupaten/kota, 6 spesialisasi
+   ========================================================================== */
+:root { --seri-realisasi: #2a93e8; --kual-1: #8fd0ff; --kual-2: #3b93e0; --kual-3: #1f66b5; --kotak: #04193f; }
+
+/* 1. Pilihan tahun ---------------------------------------------------- */
+.iu { display: grid; gap: 1.5rem; padding-block: clamp(2.5rem, 5vw, 4rem) 7rem; }
+.iu > * { min-width: 0; margin: 0; }
+.iu h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); }
+
+/* 2. Kotak grafik ------------------------------------------------------------------ */
+.iu-kotak { padding: clamp(1.1rem, 3vw, 2rem); border: 1.5px solid transparent; border-radius: 20px;
+  background: linear-gradient(var(--kotak), var(--kotak)) padding-box, linear-gradient(100deg, #63cbff, #1583dc 30%, #7fdcff 50%, #1f7ed0 66%, #ffcf6b 80%, #1f7ed0) border-box;
+  box-shadow: 0 0 18px rgba(28, 148, 255, .4); }
+.iu-kotak h3 { margin: 0; font-size: 1.35rem; }
+.iu details { margin-top: 1rem; }
+.iu summary { width: max-content; padding-block: .5rem; font-weight: 600; color: var(--biru-tekan); cursor: pointer; }
+.iu summary:hover { color: var(--emas-muda); }
+.iu-gulir { overflow-x: auto; }
+.iu-gulir table { width: 100%; min-width: 38rem; font-variant-numeric: tabular-nums; }
+.iu-gulir :is(th, td) { padding: .6rem .75rem; text-align: right; border-bottom: 1px solid var(--garis); white-space: nowrap; }
+.iu-gulir :is(th, td):first-child { text-align: left; }
+.iu-gulir thead th { font-weight: 600; color: var(--emas-muda); }
+.iu-gulir .pilih > * { background: #0c3a78; }
+
+/* 3. Kotak keterangan di dekat kursor ------------------------------------------------------ */
+.iu-lingkaran { position: relative; }
+.iu-lingkaran svg { display: block; width: 100%; overflow: visible; }
+.iu-info { position: absolute; z-index: 1; top: 0; left: 0; width: max-content; max-width: 16rem; padding: .7rem .9rem; border: 1px solid #3f9fe0; border-radius: 10px; background: #020f2b; box-shadow: 0 6px 20px rgba(0, 0, 0, .5); line-height: 1.4; pointer-events: none; }
+.iu-info p { margin: 0; color: var(--tinta-2); }
+.iu-info b { color: #fff; white-space: nowrap; }
+
+/* 4. Kualifikasi -------------------------------------------------------------------------- */
+.iu-kual { display: grid; gap: 1.75rem; align-items: center; justify-items: center; }
+.iu-kual > div:last-child { width: 100%; }
+.iu-kual p { margin: .3rem 0 1rem; color: var(--tinta-2); }
+.iu-lingkaran { width: min(100%, 300px); }
+.iu-lingkaran path { stroke: var(--kotak); stroke-width: 2; transition: filter .2s; }
+.iu-lingkaran path:is(:hover, .sorot) { filter: brightness(1.15); }
+.iu-lingkaran text { font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.iu-kunci { width: 100%; max-width: 30rem; }
+.iu-kunci tr { border-top: 1px solid var(--garis); }
+.iu-kunci :is(th, td) { padding: .75rem .5rem; font-size: 1.1rem; font-weight: 600; }
+.iu-kunci tbody tr:is(:hover, .sorot) { background: #0a2f66; }
+.iu-kunci i { display: inline-block; width: 14px; height: 14px; margin-right: .7rem; border-radius: 4px; background: var(--w); vertical-align: -1px; }
+.iu-kunci td { text-align: right; font-variant-numeric: tabular-nums; }
+.iu-kunci td:last-child { font-weight: 450; color: var(--tinta-2); }
+@media (min-width: 768px) { .iu-kual { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 3rem; } .iu-kual > div:last-child { justify-self: start; } }
+
+/* 5. Kepatuhan per kabupaten/kota ------------------------------------------------------------- */
+.iu-patuh { --lunas: #4fd18b; --sebagian: #f3b63f; --belum: #ff8a8a; }
+.iu-patuh .iu-antar { max-width: 46rem; margin: .5rem 0 .75rem; color: var(--tinta-2); }
+.iu-patuh h4 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.iu-patuh h4 + p { margin: .15rem 0 .75rem; color: var(--tinta-2); }
+.iu-patuh :is(.iu-lunas, .iu-sebagian, .iu-belum) { margin-right: .45rem; }
+.iu-lunas { color: var(--lunas); } .iu-sebagian { color: var(--sebagian); } .iu-belum { color: var(--belum); }
+.iu-ringkas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; margin: 1.25rem 0 1.75rem; padding-block: 1rem; border-block: 1px solid var(--garis); }
+.iu-ringkas dt { font-weight: 450; color: var(--tinta-2); }
+.iu-ringkas dd { margin: 0; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem); font-weight: 700; }
+.iu-sebar { display: grid; gap: 2rem; }
+.iu-sebar > * { min-width: 0; }
+.iu-sebar :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.iu-bilah { height: 8px; border-radius: 4px; background: linear-gradient(var(--seri-realisasi), var(--seri-realisasi)) 0 / var(--n) 100% no-repeat #0c3165; overflow: hidden; }
+.iu-anggota li { display: grid; grid-template-columns: minmax(0, 1fr) 3.2rem; gap: .35rem .9rem; align-items: center; padding-block: .75rem; border-top: 1px solid var(--garis); }
+.iu-anggota li a { grid-column: 1 / -1; font-weight: 600; color: var(--tinta); }
+.iu-anggota li a:hover, .iu-semua a:hover { color: var(--emas-muda); }
+.iu-anggota .iu-status { grid-column: 1 / -1; color: var(--tinta-2); }
+.iu-sebar b { white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.iu-urut { position: relative; }
+.iu-urut .iu-rata { display: flex; align-items: center; gap: .6rem; }
+.iu-rata::before { content: ""; width: 0; height: 1.1rem; border-left: 2px dashed var(--emas); }
+.iu-urut button, .iu-sumbu { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 3.2rem; column-gap: .9rem; align-items: center; width: 100%; padding: 0 .6rem; }
+.iu-urut button { height: 38px; border: 0; border-radius: 8px; background: none; color: var(--tinta); text-align: left; }
+.iu-sumbu { position: relative; height: 1.8rem; font-size: .875rem; font-variant-numeric: tabular-nums; color: var(--tinta-2); }
+.iu-sumbu span { grid-area: 1 / 2; justify-self: start; position: relative; left: calc(var(--i) * 25%); transform: translateX(-50%); }
+.iu-sumbu span:nth-child(1) { --i: 0; } .iu-sumbu span:nth-child(2) { --i: 1; } .iu-sumbu span:nth-child(3) { --i: 2; } .iu-sumbu span:nth-child(4) { --i: 3; } .iu-sumbu span:nth-child(5) { --i: 4; }
+/* Garis kisi dan garis rata-rata digambar per baris; barisnya rapat sehingga garisnya menyambung */
+.iu-batang { position: relative; align-self: stretch; border-right: 1px solid rgba(110, 180, 255, .18); background: linear-gradient(90deg, rgba(110, 180, 255, .18) 1px, transparent 1px) 0 0 / 25% 100%; }
+.iu-batang::before { content: ""; position: absolute; inset: 9px auto 9px 0; width: var(--n); border-radius: 0 4px 4px 0; background: var(--seri-realisasi); }
+.iu-batang::after { content: ""; position: absolute; inset-block: 0; left: var(--rata); border-left: 2px dashed var(--emas); }
+.iu-urut .iu-kosong { margin: .9rem 0 0; color: var(--tinta-2); }
+.iu-anggota { scroll-margin-top: 7.5rem; }
+.iu-urut button:hover { background: #0a2f66; }
+.iu-urut [aria-pressed=true], .iu-urut [aria-pressed=true]:hover { background: #0c3a78; box-shadow: inset 3px 0 var(--emas); }
+.iu-gulir .iu-semua { min-width: 62rem; }
+.iu-semua :is(th, td):nth-child(2) { text-align: left; }
+.iu-semua a { color: var(--tinta); }
+.iu-gulir .iu-semua :is(th, td).pilih { background: #0c3a78; }
+@media (min-width: 576px) { .iu-anggota li { grid-template-columns: minmax(0, 1fr) 11.5rem minmax(0, 7rem) 3.2rem; } .iu-anggota li a, .iu-anggota .iu-status { grid-column: auto; } }
+@media (max-width: 575.98px) { .iu-urut button, .iu-sumbu { grid-template-columns: 7.4rem minmax(0, 1fr) 2.9rem; column-gap: .6rem; padding-inline: .4rem; } .iu-urut button span:first-child { font-size: .95rem; } .iu-sumbu span:nth-child(even) { display: none; } }
+@media (min-width: 768px) { .iu-ringkas { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 992px) {
+  .iu-sebar { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 3rem; align-items: start; }
+  .iu-anggota { position: sticky; top: 7.5rem; }
+  .iu-anggota li { grid-template-columns: minmax(0, 1fr) 7rem 3.2rem; }
+  .iu-anggota li a { grid-column: 1 / -1; }
+  .iu-anggota .iu-status { grid-column: 1; }
+}
+
+/* 6. Spesialisasi: panjang batang dibanding spesialisasi terbanyak ------------------------------ */
+.iu-spes p { max-width: 46rem; margin: .5rem 0 1rem; color: var(--tinta-2); }
+.iu-spes ul { margin: 0; padding: 0; list-style: none; }
+.iu-spes a { display: grid; gap: .3rem 1.25rem; align-items: center; padding: .6rem; border-radius: 8px; color: var(--tinta); text-decoration: none; }
+.iu-spes a:hover { background: #0a2f66; }
+.iu-isi { display: flex; align-items: center; gap: .75rem; }
+.iu-isi::before { content: ""; width: calc((100% - 6.5rem) * var(--n)); height: 24px; border-radius: 0 4px 4px 0; background: var(--seri-realisasi); }
+.iu-isi b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.iu-isi small { font-size: 1em; font-weight: 450; color: var(--tinta-2); }
+@media (min-width: 768px) { .iu-spes a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }

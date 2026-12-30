@@ -6,7 +6,12 @@
   var jmlProject = U.hitung(D.project, function (p) { return p.konsultanId; });
   function tanpaAwalan(n) { return n.replace(/^(PT|CV)\.?\s+/i, ''); }
   function rapi(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-  D.konsultan.forEach(function (k) { k._cari = ' ' + rapi(k.nama + ' ' + k.bidang.join(' ')); k._n = jmlProject[k.id] || 0; });
+  /* data-cari="nama" pada kolom pencarian: cocokkan nama perusahaan saja. Tanpa itu (halaman .ejs), nama dan spesialisasi. */
+  var hanyaNama = $('q').dataset.cari === 'nama';
+  D.konsultan.forEach(function (k) { k._cari = ' ' + rapi(hanyaNama ? k.nama : k.nama + ' ' + k.bidang.join(' ')); k._n = jmlProject[k.id] || 0; });
+
+  /* Pilihan urutan dibaca dari <select>; yang pertama adalah bawaan. Nilai kosong ("Urutkan") = urutan data anggota */
+  var pilihanUrut = [].map.call($('urut').options, function (o) { return o.value; });
 
   /* ---------- Keadaan <-> URL: q, kab, bidang (berulang), kualifikasi, status, urut, tampil, hal ---------- */
   var STATUS = { Aktif: 'Anggota aktif', Nonaktif: 'Tidak aktif' };
@@ -18,7 +23,7 @@
       q: (p.get('q') || '').trim(), kab: sah(p.get('kab'), D.kabKota),
       bidang: BIDANG.filter(function (b) { return p.getAll('bidang').some(function (v) { return v.toLowerCase() === b.toLowerCase(); }); }),
       kualifikasi: sah(p.get('kualifikasi'), D.kualifikasi), status: sah(p.get('status'), Object.keys(STATUS)),
-      urut: p.get('urut') === 'project' ? 'project' : 'nama', tampil: p.get('tampil') === 'daftar' ? 'daftar' : 'kartu',
+      urut: pilihanUrut.indexOf(p.get('urut')) >= 0 ? p.get('urut') : pilihanUrut[0], tampil: p.get('tampil') === 'daftar' ? 'daftar' : 'kartu',
       hal: Math.max(1, parseInt(p.get('hal'), 10) || 1)
     };
   }
@@ -29,7 +34,7 @@
     s.bidang.forEach(function (b) { p.append('bidang', b); });
     if (s.kualifikasi) p.set('kualifikasi', s.kualifikasi);
     if (s.status) p.set('status', s.status);
-    if (s.urut !== 'nama') p.set('urut', s.urut);
+    if (s.urut !== pilihanUrut[0]) p.set('urut', s.urut);
     if (s.tampil !== 'kartu') p.set('tampil', s.tampil);
     if (hal > 1) p.set('hal', hal);
     return location.pathname + (p.toString() ? '?' + p : '');
@@ -86,16 +91,39 @@
     var n = l.length - (s.q ? 1 : 0);
     $('jmlFilter').textContent = n ? ' (' + n + ')' : '';
   }
+  function bidangKartu(k) {
+    return '<ul class="kons-bidang" aria-label="Spesialisasi">' + k.bidang.map(function (b) { return '<li' + (s.bidang.indexOf(b) >= 0 ? ' class="cocok"' : '') + '>' + aman(b) + '</li>'; }).join('') + '</ul>';
+  }
+  function kontakKartu(k) {
+    return '<div class="kons-bawah">' +
+      '<a href="tel:' + k.telepon.replace(/\D/g, '') + '"><i class="bi bi-telephone" aria-hidden="true"></i> ' + aman(k.telepon) + '</a>' +
+      '<a href="mailto:' + aman(k.email) + '"><i class="bi bi-envelope" aria-hidden="true"></i> ' + aman(k.email) + '</a></div>';
+  }
+  /* direktori.html: kualifikasi dan status berdampingan. direktori.ejs: lencana status dan jumlah project. */
+  var kartuStatus = hanyaNama; /* hanya direktori.html; direktori.ejs memakai kartu lama */
+  function logoKartu(k) {
+    return '<img class="kons-logo" src="' + aman(U.logoAnggota(k)) + '" alt="" width="64" height="64" loading="lazy">';
+  }
+  /* Alamat di kartu: tanpa "Jawa Tengah" (semua anggota di provinsi ini), kabupaten/kota selalu disebut */
+  function alamatKartu(k) {
+    var a = (k.alamat || '').replace(/,\s*Jawa Tengah\s*$/i, '');
+    if (a.indexOf(k.kabKota) < 0) a += (a ? ', ' : '') + k.kabKota;
+    return a.replace(k.kabKota, k.kabKota.replace(/ /g, '\u00a0')); /* nama kota tidak terpisah baris */
+  }
   function kartu(k) {
     var aktif = k.status === 'Aktif';
+    if (kartuStatus) return '<li class="kons"><div class="kons-atas">' + logoKartu(k) + '<h3><a href="/direktori/detail/' + k.id + '">' + aman(k.nama) + '</a></h3>' +
+      '<p class="kons-info"><i class="bi bi-geo-alt" aria-hidden="true"></i><span><span class="visually-hidden">Alamat: </span>' + aman(alamatKartu(k)) + '</span></p></div>' +
+      bidangKartu(k) +
+      '<div class="kons-angka"><p class="kons-kual"><span>Kualifikasi</span> <b>' + k.kualifikasi + '</b></p>' +
+      '<p class="kons-anggota' + (aktif ? '' : ' non') + '"><i class="bi bi-' + (aktif ? 'check' : 'x') + '-circle-fill" aria-hidden="true"></i><span>Status</span> <b>' + (aktif ? 'Aktif' : 'Tidak aktif') + '</b></p></div>' +
+      kontakKartu(k) + '</li>';
     return '<li class="kons"><div class="kons-atas"><div><h3><a href="/direktori/detail/' + k.id + '">' + aman(k.nama) + '</a></h3><p class="kons-lokasi">' + aman(k.kabKota) + '<br>Anggota sejak ' + k.anggotaSejak + '</p></div>' +
       '<p class="kons-status' + (aktif ? '' : ' non') + '"><i class="bi bi-' + (aktif ? 'check' : 'x') + '-circle-fill" aria-hidden="true"></i> ' + STATUS[aktif ? 'Aktif' : 'Nonaktif'] + '</p></div>' +
-      '<ul class="kons-bidang" aria-label="Spesialisasi">' + k.bidang.map(function (b) { return '<li' + (s.bidang.indexOf(b) >= 0 ? ' class="cocok"' : '') + '>' + aman(b) + '</li>'; }).join('') + '</ul>' +
+      bidangKartu(k) +
       '<div class="kons-angka"><p class="kons-kual"><span>Kualifikasi</span> <b>' + k.kualifikasi + '</b></p>' +
-      '<p class="jml-project">' + (k._n ? '<a href="/portofolio?konsultan=' + k.id + '"><b>' + angka(k._n) + '</b> project</a>' : 'Belum ada project') + '</p></div>' +
-      '<div class="kons-bawah">' +
-      '<a href="tel:' + k.telepon.replace(/\D/g, '') + '"><i class="bi bi-telephone" aria-hidden="true"></i> ' + aman(k.telepon) + '</a>' +
-      '<a href="mailto:' + aman(k.email) + '"><i class="bi bi-envelope" aria-hidden="true"></i> ' + aman(k.email) + '</a></div></li>';
+      '<p class="jml-project">' + (k._n ? '<a href="/portofolio?konsultan=' + k.id + '"><b>' + angka(k._n) + '</b> portofolio</a>' : 'Belum ada portofolio') + '</p></div>' +
+      kontakKartu(k) + '</li>';
   }
   function gambarHalaman(jml) {
     if (jml < 2) { $('halaman').innerHTML = ''; return; }
@@ -114,6 +142,7 @@
   function gambar() {
     var h = saring().sort(function (a, b) {
       var nama = tanpaAwalan(a.nama).localeCompare(tanpaAwalan(b.nama), 'id');
+      if (!s.urut) return a.id - b.id;
       return s.urut === 'project' ? b._n - a._n || nama : nama;
     });
     var jml = Math.max(1, Math.ceil(h.length / PER));

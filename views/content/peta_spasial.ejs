@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="id">
-<% let rooturl = ''; %>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peta anggota | SIMPRO INKINDO Jawa Tengah</title>
   <meta name="description" content="Peta sebaran anggota INKINDO di 35 kabupaten dan kota Jawa Tengah. Prototipe dengan data contoh.">
-  <link rel="icon" type="image/png" href="<%= rooturl %>/assets/img/favicon.png">
-  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="<%= rooturl %>/assets/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="<%= rooturl %>/assets/css/gaya.css">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/assets/css/gaya.css">
+  <link rel="stylesheet" href="/assets/css/simpro.css">
+  <link rel="stylesheet" href="/assets/css/peta.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -21,7 +22,7 @@
     <div class="pt-cari">
       <div class="pt-judul"><p>Peta anggota</p><button type="button" class="btn-close btn-close-white" id="ptTutup" aria-label="Sembunyikan panel"></button></div>
       <form id="ptForm" role="search">
-        <div><label class="visually-hidden" for="q">Nama atau spesialisasi</label><input class="form-control" id="q" type="search" placeholder="Nama atau spesialisasi" autocomplete="off"></div>
+        <div><label class="visually-hidden" for="q">Nama perusahaan anggota</label><input class="form-control" id="q" type="search" data-cari="nama" placeholder="Nama perusahaan anggota" autocomplete="off"></div>
         <div><label class="visually-hidden" for="ptKab">Kabupaten/kota</label><select class="form-select" id="ptKab"></select></div>
         <div><label class="visually-hidden" for="ptBidang">Spesialisasi</label><select class="form-select" id="ptBidang"></select></div>
       </form>
@@ -37,8 +38,26 @@
   <div class="pt-peta">
     <div id="petaBesar" role="region" aria-label="Peta sebaran anggota"></div>
     <div class="pt-atas">
-      <a class="pt-beranda" href="/baru" aria-label="SIMPRO INKINDO Jawa Tengah, kembali ke Beranda" title="Kembali ke Beranda"><img src="<%= rooturl %>/assets/img/logo.png" width="256" height="251" alt=""></a>
+      <a class="pt-beranda" href="/baru" aria-label="SIMPRO INKINDO Jawa Tengah, kembali ke Beranda" title="Kembali ke Beranda"><img src="/assets/img/logo.png" width="256" height="251" alt=""></a>
       <button type="button" class="btn pt-saklar" id="ptSaklar" aria-expanded="false" aria-controls="ptPanel"><i class="bi bi-sliders" aria-hidden="true"></i> <span>Cari dan filter</span></button>
+    </div>
+    <!-- Layar lebar: plat header menggantikan tombol logo sebagai jalan ke Beranda -->
+    <div class="pt-plat">
+      <svg class="kepala-plat" viewBox="0 0 700 160" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gPerak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#aebccd"/><stop offset=".45" stop-color="#e9eef5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <linearGradient id="gTepi"><stop offset="0" stop-color="#ffe7a6"/><stop offset=".2" stop-color="#e9a92f"/><stop offset=".42" stop-color="#ffdf8e"/><stop offset=".5" stop-color="#fff"/><stop offset=".58" stop-color="#ffdf8e"/><stop offset=".8" stop-color="#e9a92f"/><stop offset="1" stop-color="#ffe7a6"/></linearGradient>
+        </defs>
+        <path class="plat-sisi" d="M0 0 50 122Q60 148 34 148H0M700 0 650 122Q640 148 666 148H700"/>
+        <path class="plat-sisi plat-ekor" d="M50 148H128Q147 148 155 163L173 194Q182 210 202 210.5L334 212 350 220 366 212 498 210.5Q518 210 527 194L545 163Q553 148 572 148H650"/>
+        <path class="plat-isi" d="M30 0 76 116Q85 139 110 140L148 140.5Q166 141 174 155L190 184Q198 198 214 198.5L334 200 350 208 366 200 486 198.5Q502 198 510 184L526 155Q534 141 552 140.5L590 140Q615 139 624 116L670 0Z"/>
+      </svg>
+      <a class="merek" href="/baru" aria-label="SIMPRO INKINDO Jawa Tengah, kembali ke Beranda">
+        <span class="merek-nama">SIM</span>
+        <span class="merek-logo"><img src="/assets/img/logo.png" width="256" height="251" alt=""></span>
+        <span class="merek-nama">PRO</span>
+        <span class="merek-daerah">Jawa Tengah</span>
+      </a>
     </div>
     <div class="pt-lapis">
       <div class="btn-group" role="group" aria-label="Jenis peta">
@@ -51,14 +70,14 @@
     <p class="pt-gagal" id="ptGagal" role="status" hidden>Google Maps tidak bisa dimuat. Batas wilayah dan daftar anggota tetap bisa dipakai.</p>
   </div>
 </main>
-<script src="<%= rooturl %>/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="<%= rooturl %>/assets/vendor/leaflet/leaflet.js"></script>
-<script src="<%= rooturl %>/assets/vendor/leaflet-googlemutant/Leaflet.GoogleMutant.js"></script>
-<script src="<%= rooturl %>/assets/data/inkindo-data.js"></script>
-<script src="<%= rooturl %>/assets/data/batas-jateng.js"></script>
-<script src="<%= rooturl %>/assets/data/warna-wilayah.js"></script>
-<script src="<%= rooturl %>/assets/js/konfigurasi.js"></script>
-<script src="<%= rooturl %>/assets/js/umum.js"></script>
-<script src="<%= rooturl %>/assets/js/peta.js"></script>
+<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/leaflet/leaflet.js"></script>
+<script src="/assets/vendor/leaflet-googlemutant/Leaflet.GoogleMutant.js"></script>
+<script src="/assets/data/inkindo-data.js"></script>
+<script src="/assets/data/batas-jateng.js"></script>
+<script src="/assets/data/warna-wilayah.js"></script>
+<script src="/assets/js/konfigurasi.js"></script>
+<script src="/assets/js/umum.js"></script>
+<script src="/assets/js/peta.js"></script>
 </body>
 </html>

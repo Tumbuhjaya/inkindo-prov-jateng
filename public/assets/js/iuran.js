@@ -1,153 +1,158 @@
-/* Halaman iuran: filter tahun, total, grafik target/realisasi, dan pembagian per kualifikasi.
-   Data dari isine/iuran.js: [{ tahun, kualifikasi, target, realisasi }] */
+/* Statistik iuran anggota. Alamat menyimpan tahun yang dipilih: iuran.html?tahun=2023 */
 (function () {
   'use strict';
-  var R = window.IURAN_REKAP, U = window.INKINDO, angka = U.angka;
+  var U = window.INKINDO, PATUH = window.INKINDO_KEPATUHAN, KONSULTAN = window.INKINDO_DATA.konsultan, KUAL = window.INKINDO_DATA.kualifikasi, KABKOTA = window.INKINDO_DATA.kabKota;
   var $ = function (id) { return document.getElementById(id); };
-  /* Satu rona dari muda ke tua, mengikuti urutan kualifikasi */
-  var KUAL = [['K', 'Kecil', '#58a9dd'], ['M', 'Menengah', '#0072bc'], ['B', 'Besar', '#004a7c']];
-  var SERI = [['target', 'Target', '#c2571a'], ['realisasi', 'Realisasi', '#0072bc']];
-  function rupiah(n) { return 'Rp' + angka(n); }
-  function persenDari(n, total) { return total ? (n / total * 100).toLocaleString('id-ID', { maximumFractionDigits: 1 }) + '%' : '0%'; }
-  function jumlah(d, k) { return d.reduce(function (a, x) { return a + x[k]; }, 0); }
-
-  var TAHUN = R.map(function (x) { return x.tahun; }).filter(function (t, i, a) { return a.indexOf(t) === i; });
-  var perTahun = TAHUN.map(function (t) {
-    var d = R.filter(function (x) { return x.tahun === t; });
-    return { tahun: t, target: jumlah(d, 'target'), realisasi: jumlah(d, 'realisasi') };
-  });
-  function bacaTahun() { var t = Number(new URLSearchParams(location.search).get('tahun')); return TAHUN.indexOf(t) >= 0 ? t : 0; }
-  var pilihan = bacaTahun(); /* 0 = semua tahun */
-
-  $('iuranTahun').innerHTML = [0].concat(TAHUN).map(function (t) { return '<button type="button" data-tahun="' + t + '">' + (t || 'Semua tahun') + '</button>'; }).join('');
-  $('iuranTabel').innerHTML = perTahun.map(function (x) {
-    return '<tr><th scope="row">' + x.tahun + '</th><td>' + rupiah(x.target) + '</td><td>' + rupiah(x.realisasi) + '</td><td>' + rupiah(x.target - x.realisasi) + '</td></tr>';
-  }).join('');
-
-  /* ---------- Grafik garis: digambar sesuai lebar wadah supaya teks tidak mengecil di HP ---------- */
-  var wadah = $('iuranGrafik'), info = document.createElement('div'), letak = [], T = 340, ATAS = 16, BAWAH = 34, KIRI = 62;
-  info.className = 'iuran-info'; info.hidden = true;
-  function langkahSumbu(maks) {
-    var kasar = maks / 4, p = Math.pow(10, Math.floor(Math.log(kasar) / Math.LN10));
-    return [1, 2, 2.5, 5, 10].map(function (x) { return x * p; }).find(function (x) { return x >= kasar; });
+  var AWAL = PATUH.tahun[0], AKHIR = PATUH.tahun[PATUH.tahun.length - 1];
+  function persen(a, b) { return (b ? a / b * 100 : 0).toFixed(1).replace('.', ',') + '%'; }
+  function svg(nama, sifat, isi) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', nama);
+    Object.keys(sifat || {}).forEach(function (k) { e.setAttribute(k, sifat[k]); });
+    if (isi !== undefined) e.textContent = isi;
+    return e;
   }
-  function ringkas(n) { return n >= 1e9 ? angka(n / 1e9) + ' M' : n ? angka(n / 1e6) + ' jt' : '0'; }
-  function grafik() {
-    var L = wadah.clientWidth; if (!L) return;
-    var maks = Math.max.apply(null, perTahun.map(function (x) { return Math.max(x.target, x.realisasi); })) || 1;
-    var step = langkahSumbu(maks), atas = Math.ceil(maks / step) * step, n = TAHUN.length;
-    var lebar = L - KIRI - 28, x = function (i) { return KIRI + 14 + (n < 2 ? lebar / 2 : i * lebar / (n - 1)); };
-    var y = function (v) { return ATAS + (1 - v / atas) * (T - ATAS - BAWAH); };
-    var s = '<svg height="' + T + '" viewBox="0 0 ' + L + ' ' + T + '" role="img" tabindex="0" aria-label="Grafik target dan realisasi iuran ' + TAHUN[0] + ' sampai ' + TAHUN[n - 1] + '. Gunakan panah kiri dan kanan untuk membaca per tahun; angka lengkap ada di tabel.">';
-    for (var v = 0; v <= atas; v += step) s += '<line x1="' + KIRI + '" x2="' + L + '" y1="' + y(v) + '" y2="' + y(v) + '" stroke="#cbdde7"/><text x="' + (KIRI - 10) + '" y="' + (y(v) + 5) + '" text-anchor="end">' + ringkas(v) + '</text>';
-    letak = TAHUN.map(function (t, i) { return x(i); });
-    var tiap = Math.ceil(n * 46 / lebar);
-    TAHUN.forEach(function (t, i) {
-      if (t === pilihan) s += '<line x1="' + x(i) + '" x2="' + x(i) + '" y1="' + ATAS + '" y2="' + y(0) + '" stroke="#4a6375"/>';
-      if ((n - 1 - i) % tiap === 0 || t === pilihan) s += '<text x="' + x(i) + '" y="' + (T - 10) + '" text-anchor="middle"' + (t === pilihan ? ' class="pilih"' : '') + '>' + t + '</text>';
+  function el(nama, isi) { var e = document.createElement(nama); if (isi !== undefined) e.textContent = isi; return e; }
+
+  /* ---------- Tahun terpilih; 0 = semua tahun ---------- */
+  var tahun = 0;
+  function baca() { var t = +new URLSearchParams(location.search).get('tahun'); tahun = PATUH.tahun.indexOf(t) >= 0 ? t : 0; }
+  [0].concat(PATUH.tahun).forEach(function (t) {
+    var b = el('button', t || 'Semua tahun'); b.type = 'button'; b.dataset.tahun = t; $('iuTahun').append(b);
+  });
+  $('iuTahun').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || +b.dataset.tahun === tahun) return;
+    tahun = +b.dataset.tahun; tampil();
+    try { history.pushState(null, '', location.pathname + (tahun ? '?tahun=' + tahun : '')); } catch (x) { /* tetap jalan tanpa URL */ }
+  });
+  window.addEventListener('popstate', function () { baca(); tampil(); });
+
+  function tampil() {
+    $('iuTahun').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.tahun === tahun); });
+    $('iuJudul').textContent = tahun ? 'Statistik tahun ' + tahun : 'Statistik tahun ' + AWAL + ' sampai ' + AKHIR;
+    kepatuhan();
+  }
+
+  /* ---------- Kotak keterangan di dekat kursor ---------- */
+  function info(wadah) {
+    var k = el('div'); k.className = 'iu-info'; k.hidden = true; wadah.append(k);
+    return {
+      buka: function (isi, x, y) {
+        k.replaceChildren.apply(k, isi); k.hidden = false;
+        var L = wadah.clientWidth, l = k.offsetWidth;
+        k.style.left = Math.max(0, Math.min(L - l, x + 14 + l > L ? x - 14 - l : x + 14)) + 'px'; k.style.top = Math.max(0, y) + 'px';
+      },
+      tutup: function () { k.hidden = true; }
+    };
+  }
+
+  /* ---------- Kualifikasi: dihitung dari daftar anggota ---------- */
+  function lingkaran() {
+    var n = U.hitung(KONSULTAN, function (k) { return k.kualifikasi; }), total = KONSULTAN.length, w = $('iuLingkaran'), sudut = -Math.PI / 2;
+    var s = svg('svg', { viewBox: '-105 -105 210 210', role: 'img', 'aria-label': 'Diagram lingkaran anggota menurut kualifikasi; angkanya ada di tabel sebelahnya' }), k = info(w);
+    w.prepend(s); $('iuJumlah').textContent = 'Dari ' + U.angka(total) + ' anggota di direktori (masih data contoh).';
+    KUAL.forEach(function (q, i) {
+      var j = n[q] || 0, a = sudut, b = a + j / total * 2 * Math.PI, t = (a + b) / 2, warna = 'var(--kual-' + (i + 1) + ')', p; sudut = b;
+      var baris = el('tr'), h = el('th'), kotak = el('i'); h.scope = 'row'; kotak.style.setProperty('--w', warna); h.append(kotak, q);
+      baris.append(h, el('td', persen(j, total)), el('td', U.angka(j) + ' anggota')); $('iuKunci').append(baris);
+      if (!j) return;
+      p = svg('path', { style: 'fill:' + warna, d: j === total ? 'M0-100A100 100 0 1 1-.01-100Z' : 'M0 0L' + 100 * Math.cos(a) + ' ' + 100 * Math.sin(a) + 'A100 100 0 ' + (b - a > Math.PI ? 1 : 0) + ' 1 ' + 100 * Math.cos(b) + ' ' + 100 * Math.sin(b) + 'Z' });
+      s.append(p);
+      if (j / total >= .08) s.append(svg('text', { x: 66 * Math.cos(t), y: 66 * Math.sin(t), fill: i === 2 ? '#fff' : '#020f2b', 'font-size': 14 }, Math.round(j / total * 100) + '%'));
+      function nyala(ya) { baris.classList.toggle('sorot', ya); p.classList.toggle('sorot', ya); }
+      p.addEventListener('pointermove', function (e) {
+        var r = w.getBoundingClientRect(); nyala(true);
+        k.buka([el('b', persen(j, total)), el('p', q + ', ' + U.angka(j) + ' anggota')], e.clientX - r.left, e.clientY - r.top - 20);
+      });
+      p.addEventListener('pointerleave', function () { nyala(false); k.tutup(); });
+      baris.addEventListener('pointerenter', function () { nyala(true); }); baris.addEventListener('pointerleave', function () { nyala(false); });
     });
-    s += '<line class="bidik" y1="' + ATAS + '" y2="' + y(0) + '" stroke="#7f9bab" visibility="hidden"/>';
-    function garis(k) { return perTahun.map(function (d, i) { return x(i) + ',' + y(d[k]); }); }
-    s += '<polygon class="celah" fill="#57c5d0" points="' + garis('target').concat(garis('realisasi').reverse()).join(' ') + '"/>';
-    SERI.forEach(function (k) {
-      s += '<g class="seri" data-seri="' + k[0] + '"><polyline fill="none" stroke="' + k[2] + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="' + perTahun.map(function (d, i) { return x(i) + ',' + y(d[k[0]]); }).join(' ') + '"/>' +
-        perTahun.map(function (d, i) { return '<circle cx="' + x(i) + '" cy="' + y(d[k[0]]) + '" r="' + (d.tahun === pilihan ? 7 : 5) + '" fill="' + k[2] + '" stroke="#fff" stroke-width="2"/>'; }).join('') + '</g>';
+  }
+
+  /* ---------- Kepatuhan tiap anggota, dikelompokkan per kabupaten/kota ---------- */
+  var STATUS = { lunas: ['check-circle-fill', 'Lunas'], sebagian: ['circle-half', 'Sebagian'], belum: ['x-circle-fill', 'Belum bayar'] };
+  var wilayah = '', nilai = {};
+  function bulat(n) { return n === null ? '–' : Math.round(n) + '%'; }
+  function rata(d) { d = d.filter(function (x) { return typeof x === 'number'; }); return d.length ? d.reduce(function (a, b) { return a + b; }, 0) / d.length : null; }
+  /* Rata-rata seorang anggota pada tahun terpilih, atau pada semua tahun; null = belum menjadi anggota */
+  function patuh(k, t) { var d = PATUH.anggota[k.id] || []; return rata(t ? [d[PATUH.tahun.indexOf(t)]] : d); }
+  function status(n) { return n >= 100 ? 'lunas' : n > 0 ? 'sebagian' : 'belum'; }
+  /* Satu tahun: statusnya. Semua tahun: berapa tahun yang lunas, supaya 96% dan 11% tidak sama-sama "Sebagian" */
+  function keterangan(k, s) {
+    if (tahun) return STATUS[s][1];
+    var d = PATUH.anggota[k.id].filter(function (x) { return typeof x === 'number'; });
+    return 'Lunas ' + d.filter(function (x) { return x >= 100; }).length + ' dari ' + d.length + ' tahun';
+  }
+  function tanda(s) { var i = el('i'); i.className = 'bi bi-' + STATUS[s][0] + ' iu-' + s; i.setAttribute('aria-hidden', 'true'); return i; }
+  function bilah(n) { var b = el('span'); b.className = 'iu-bilah'; b.style.setProperty('--n', n + '%'); return b; }
+  function batang(n) { var b = bilah(n); b.className = 'iu-batang'; return b; }
+  function tautan(k) { var a = el('a', k.nama); a.href = '/direktori/detail/' + k.id; return a; }
+
+  function siapKepatuhan() {
+    var w = $('iuUrut'), ket = info(w), daftar = $('iuWilayah');
+    daftar.addEventListener('pointermove', function (e) {
+      var b = e.target.closest('button'), r = w.getBoundingClientRect(), v = b && nilai[b.dataset.nama]; if (!v) return ket.tutup();
+      ket.buka([el('b', b.dataset.nama), el('p', 'Kepatuhan ' + bulat(v.rata)), el('p', U.angka(v.isi.length) + ' anggota')], e.clientX - r.left, e.clientY - r.top + 16);
     });
-    wadah.innerHTML = s + '</svg>';
-    info.hidden = true; wadah.appendChild(info);
-  }
-  var sorot = -1;
-  function bidik(i) {
-    sorot = i;
-    var g = wadah.querySelector('.bidik');
-    info.hidden = i < 0; g.setAttribute('visibility', i < 0 ? 'hidden' : 'visible');
-    if (i < 0) return;
-    var d = perTahun[i];
-    g.setAttribute('x1', letak[i]); g.setAttribute('x2', letak[i]);
-    info.innerHTML = '<div>' + d.tahun + '</div>' + SERI.map(function (k) { return '<div><i style="background:' + k[2] + '"></i><b>' + rupiah(d[k[0]]) + '</b> ' + k[1].toLowerCase() + '</div>'; }).join('') +
-      '<div><b>' + rupiah(d.target - d.realisasi) + '</b> tunggakan</div>';
-    var kiri = letak[i] + 14;
-    if (kiri + info.offsetWidth > wadah.clientWidth) kiri = letak[i] - 14 - info.offsetWidth;
-    info.style.left = Math.max(0, Math.min(kiri, wadah.clientWidth - info.offsetWidth)) + 'px';
-    /* Di antara kedua garis dan dasar grafik, supaya garis tetap terlihat */
-    info.style.top = T - BAWAH - info.offsetHeight - 10 + 'px';
-  }
-  function terdekat(e) {
-    var px = e.clientX - wadah.getBoundingClientRect().left, b = 0;
-    letak.forEach(function (x, i) { if (Math.abs(x - px) < Math.abs(letak[b] - px)) b = i; });
-    return b;
-  }
-  ['pointermove', 'pointerdown'].forEach(function (n) { wadah.addEventListener(n, function (e) { bidik(terdekat(e)); }); });
-  wadah.addEventListener('pointerleave', function () { bidik(-1); });
-  wadah.addEventListener('focusin', function () { if (sorot < 0) bidik(TAHUN.length - 1); });
-  wadah.addEventListener('focusout', function () { bidik(-1); });
-  wadah.addEventListener('keydown', function (e) {
-    var g = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!g) return;
-    e.preventDefault(); bidik(Math.max(0, Math.min(TAHUN.length - 1, sorot + g)));
-  });
-
-  /* Menyorot kartu total ikut menonjolkan garisnya di grafik; tunggakan = celah di antara kedua garis */
-  document.querySelectorAll('.iuran-total [data-seri]').forEach(function (k) {
-    k.addEventListener('pointerenter', function () { wadah.dataset.sorot = k.dataset.seri; });
-    k.addEventListener('pointerleave', function () { delete wadah.dataset.sorot; });
-  });
-
-  /* ---------- Angka total berjalan dari nilai lama ke nilai baru ---------- */
-  var diam = window.matchMedia('(prefers-reduced-motion: reduce)').matches, nilai = {}, jalan = {}, batas = {};
-  function hitungNaik(id, ke) {
-    var dari = nilai[id] || 0, mulai;
-    function selesai() { cancelAnimationFrame(jalan[id]); nilai[id] = ke; $(id).textContent = rupiah(ke); }
-    cancelAnimationFrame(jalan[id]); clearTimeout(batas[id]);
-    if (diam) return selesai();
-    /* Pengaman: di perangkat lambat atau tab latar, nilai akhir tetap tampil tepat waktu */
-    batas[id] = setTimeout(selesai, 1000);
-    function langkah(t) {
-      mulai = mulai || t;
-      var p = Math.min(1, (t - mulai) / 900);
-      nilai[id] = p < 1 ? Math.round(dari + (ke - dari) * (1 - Math.pow(1 - p, 3))) : ke;
-      $(id).textContent = rupiah(nilai[id]);
-      if (p < 1) jalan[id] = requestAnimationFrame(langkah);
-    }
-    jalan[id] = requestAnimationFrame(langkah);
-  }
-  function porsi(seri, bagian, teks) {
-    var k = document.querySelector('.iuran-total [data-seri=' + seri + ']');
-    k.style.setProperty('--porsi', bagian);
-    k.querySelector('.iuran-ket').textContent = teks;
+    daftar.addEventListener('pointerleave', function () { ket.tutup(); });
+    $('iuWilayah').addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      pilihWilayah(b.dataset.nama);
+      var r = $('iuAnggota').getBoundingClientRect();
+      if (r.top < 0 || r.top > innerHeight * .7) $('iuAnggota').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+    var kepala = ['Anggota', 'Kabupaten/kota'].concat(PATUH.tahun, 'Rata-rata');
+    kepala.forEach(function (x) { var h = el('th', x); h.scope = 'col'; if (+x) h.dataset.tahun = x; $('iuKepala').append(h); });
+    KONSULTAN.slice().sort(function (a, b) { return a.kabKota.localeCompare(b.kabKota, 'id') || a.nama.localeCompare(b.nama, 'id'); }).forEach(function (k) {
+      var b = el('tr'), h = el('th'); h.scope = 'row'; h.append(tautan(k)); b.append(h, el('td', k.kabKota));
+      PATUH.tahun.forEach(function (t) { var d = el('td', bulat(patuh(k, t))); d.dataset.tahun = t; b.append(d); });
+      b.append(el('td', bulat(patuh(k, 0)))); $('iuSemua').append(b);
+    });
   }
 
-  /* ---------- Lingkaran per kualifikasi ---------- */
-  function lingkaran(d) {
-    var total = jumlah(d, 'realisasi'), sudut = 0;
-    var bagian = KUAL.map(function (k) { return { nama: k[1], warna: k[2], n: jumlah(d.filter(function (x) { return x.kualifikasi === k[0]; }), 'realisasi') }; });
-    function persen(n) { return persenDari(n, total); }
-    function titik(a, r) { return (150 + r * Math.sin(a)).toFixed(2) + ' ' + (150 - r * Math.cos(a)).toFixed(2); }
-    $('iuranPie').innerHTML = '<svg viewBox="0 0 300 300" role="img" aria-label="' + bagian.map(function (b) { return b.nama + ' ' + persen(b.n); }).join(', ') + '">' + bagian.map(function (b) {
-      if (!b.n) return '';
-      if (b.n === total) return '<circle cx="150" cy="150" r="145" fill="' + b.warna + '"/>';
-      var a = sudut, z = sudut += b.n / total * 2 * Math.PI;
-      return '<path d="M150 150L' + titik(a, 145) + 'A145 145 0 ' + (z - a > Math.PI ? 1 : 0) + ' 1 ' + titik(z, 145) + 'Z" fill="' + b.warna + '" stroke="#fff" stroke-width="2" stroke-linejoin="round"><title>' + b.nama + ': ' + persen(b.n) + ', ' + rupiah(b.n) + '</title></path>';
-    }).join('') + '</svg>';
-    $('iuranKual').innerHTML = bagian.map(function (b) { return '<li><i style="background:' + b.warna + '"></i>' + b.nama + '<b>' + persen(b.n) + '</b><span>' + rupiah(b.n) + '</span></li>'; }).join('');
+  function kepatuhan() {
+    var isi = KONSULTAN.map(function (k) { return { k: k, n: patuh(k, tahun) }; }).filter(function (x) { return x.n !== null; });
+    var n = U.hitung(isi, function (x) { return status(x.n); }); nilai = {};
+    isi.forEach(function (x) { (nilai[x.k.kabKota] = nilai[x.k.kabKota] || { isi: [] }).isi.push(x); });
+    Object.keys(nilai).forEach(function (w) { nilai[w].rata = rata(nilai[w].isi.map(function (x) { return x.n; })); });
+    var urut = Object.keys(nilai).sort(function (a, b) { return Math.round(nilai[b].rata) - Math.round(nilai[a].rata) || a.localeCompare(b, 'id'); });
+    if (!nilai[wilayah]) wilayah = urut.slice().sort(function (a, b) { return nilai[b].isi.length - nilai[a].isi.length; })[0] || '';
+
+    var semua = rata(isi.map(function (x) { return x.n; })), sisa = KABKOTA.length - urut.length;
+    $('iuWilayah').style.setProperty('--rata', semua + '%');
+    $('iuRata').textContent = 'Rata-rata semua anggota ' + bulat(semua);
+    $('iuKosong').textContent = sisa ? U.angka(sisa) + ' kabupaten/kota lain belum punya anggota, jadi tidak ada di grafik.' : '';
+    var kotak = [['Rata-rata kepatuhan', bulat(semua), null]].concat(Object.keys(STATUS).map(function (s) { return [STATUS[s][1] + (tahun || s === 'sebagian' ? '' : s === 'lunas' ? ' semua tahun' : ' sama sekali'), U.angka(n[s] || 0) + ' anggota', s]; }));
+    $('iuRingkas').replaceChildren.apply($('iuRingkas'), kotak.map(function (x) { var d = el('div'), t = el('dt'); if (x[2]) t.append(tanda(x[2])); t.append(x[0]); d.append(t, el('dd', x[1])); return d; }));
+    $('iuWilayah').replaceChildren.apply($('iuWilayah'), urut.map(function (w) {
+      var l = el('li'), b = el('button'), v = nilai[w]; b.type = 'button'; b.dataset.nama = w;
+      b.append(el('span', w), batang(v.rata), el('b', bulat(v.rata))); l.append(b); return l;
+    }));
+    document.querySelectorAll('.iu-semua [data-tahun]').forEach(function (d) { d.classList.toggle('pilih', +d.dataset.tahun === tahun); });
+    pilihWilayah(wilayah);
   }
 
-  function gambar() {
-    var d = R.filter(function (x) { return !pilihan || x.tahun === pilihan; }), target = jumlah(d, 'target'), realisasi = jumlah(d, 'realisasi');
-    var periode = pilihan ? 'tahun ' + pilihan : 'tahun ' + TAHUN[0] + (TAHUN.length > 1 ? '\u2013' + TAHUN[TAHUN.length - 1] : '');
-    $('iuranTahun').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.tahun) === pilihan); });
-    $('iuranPeriode').textContent = 'Rekap iuran ' + periode;
-    hitungNaik('totalTarget', target); hitungNaik('totalRealisasi', realisasi); hitungNaik('totalTunggakan', target - realisasi);
-    porsi('target', target ? 1 : 0, 'Seluruh tagihan ' + periode);
-    porsi('realisasi', target ? realisasi / target : 0, persenDari(realisasi, target) + ' dari target');
-    porsi('tunggakan', target ? (target - realisasi) / target : 0, persenDari(target - realisasi, target) + ' dari target');
-    $('ketKual').textContent = 'Iuran yang sudah dibayar, ' + periode + '.';
-    grafik(); lingkaran(d);
+  function pilihWilayah(w) {
+    wilayah = w; var v = nilai[w]; if (!v) return;
+    $('iuWilayah').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.nama === w); });
+    $('iuNamaWilayah').textContent = 'Anggota di ' + w;
+    $('iuKetWilayah').textContent = 'Kepatuhan ' + bulat(v.rata) + ' dari ' + U.angka(v.isi.length) + ' anggota, ' + (tahun ? 'tahun ' + tahun : 'tahun ' + AWAL + ' sampai ' + AKHIR);
+    $('iuDaftar').replaceChildren.apply($('iuDaftar'), v.isi.slice().sort(function (a, b) { return b.n - a.n || a.k.nama.localeCompare(b.k.nama, 'id'); }).map(function (x) {
+      var l = el('li'), s = el('span'), t = status(x.n); s.className = 'iu-status'; s.append(tanda(t), keterangan(x.k, t));
+      l.append(tautan(x.k), s, bilah(x.n), el('b', bulat(x.n))); return l;
+    }));
   }
-  $('iuranTahun').addEventListener('click', function (e) {
-    var b = e.target.closest('[data-tahun]'); if (!b) return;
-    pilihan = Number(b.dataset.tahun); gambar();
-    history.replaceState(null, '', location.pathname + (pilihan ? '?tahun=' + pilihan : ''));
-  });
-  gambar();
-  if ('ResizeObserver' in window) { var lama = wadah.clientWidth; new ResizeObserver(function () { if (wadah.clientWidth !== lama) { lama = wadah.clientWidth; grafik(); } }).observe(wadah); }
+
+  /* ---------- Spesialisasi: satu anggota dihitung di tiap spesialisasinya ---------- */
+  function spesialisasi() {
+    var d = window.INKINDO_DATA.bidang.map(function (b) { return [b.nama, KONSULTAN.filter(function (k) { return k.bidang.indexOf(b.nama) >= 0; }).length]; });
+    d.sort(function (a, b) { return b[1] - a[1] || a[0].localeCompare(b[0], 'id'); });
+    $('iuKetSpes').textContent = 'Dari ' + U.angka(KONSULTAN.length) + ' anggota di direktori (masih data contoh). Satu anggota bisa punya lebih dari satu spesialisasi. Pilih batang untuk melihat anggotanya di direktori.';
+    d.forEach(function (x) {
+      var l = el('li'), a = el('a'), b = el('span'), n = el('b', U.angka(x[1])); a.href = '/direktori?' + new URLSearchParams([['bidang', x[0]]]);
+      b.className = 'iu-isi'; b.style.setProperty('--n', x[1] / (d[0][1] || 1)); n.append(el('small', ' anggota')); b.append(n);
+      a.append(el('span', x[0]), b); l.append(a); $('iuSpes').append(l);
+    });
+  }
+
+  siapKepatuhan(); baca(); tampil(); spesialisasi(); lingkaran(); U.amati();
 })();

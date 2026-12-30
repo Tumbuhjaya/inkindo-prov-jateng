@@ -60,7 +60,7 @@
     $('dfKartu').innerHTML = '<div class="kons"><div class="kons-atas"><div><h3>' + (n ? aman(n) : kosong('Nama badan usaha')) + '</h3><p class="kons-lokasi">' + (kab ? aman(kab) : kosong('Kabupaten/kota')) + '</p></div>' +
       '<p class="kons-status tunggu"><i class="bi bi-hourglass-split" aria-hidden="true"></i> Menunggu diperiksa</p></div>' +
       '<ul class="kons-bidang">' + (b.length ? b.map(function (x) { return '<li>' + aman(x) + '</li>'; }).join('') : '<li class="belum">Spesialisasi</li>') + '</ul>' +
-      '<div class="kons-angka"><p class="kons-kual"><span>Kualifikasi</span> <b>' + (q || '\u2013') + '</b></p><p class="jml-project">Belum ada project</p></div>' +
+      '<div class="kons-angka"><p class="kons-kual"><span>Kualifikasi</span> <b>' + (q || '\u2013') + '</b></p><p class="jml-project">Belum ada portofolio</p></div>' +
       '<div class="kons-bawah"><span><i class="bi bi-telephone" aria-hidden="true"></i> ' + (aman(teks('telepon') || teks('whatsapp')) || kosong('Telepon')) + '</span><span><i class="bi bi-envelope" aria-hidden="true"></i> ' + (aman(teks('email')) || kosong('Email')) + '</span></div></div>';
   }
 
