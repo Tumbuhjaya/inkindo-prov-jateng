@@ -1216,6 +1216,35 @@ router.get('/penghargaan/hapus/:id', async function(req, res) {
     }
 });
 
-  
+// ==================== END OF PENGHARGAAN ====================
+
+// SBU
+router.get('/sbu/:id', cek_login, async function(req, res) {
+    try {
+        const anggotaId = req.params.id;
+
+        // Get data anggota
+        const anggota = await sql_enak('anggota')
+            .where('id', anggotaId)
+            .where('deleted_at', null)
+            .first();
+
+        if (!anggota) {
+            return res.status(404).render('error', { message: 'Anggota not found' });
+        }
+
+  res.render('content-backoffice/anggota/sbu',{
+            user: req.user[0],
+            anggota: anggota,
+            anggotaId: anggotaId
+        });
+    } catch (err) {
+        console.error('Error in sbu route:', err);
+        res.status(500).render('error', { message: err.message });
+    }
+})
+
+// ==================== END OF SBU ====================
+
 
 module.exports = router;
