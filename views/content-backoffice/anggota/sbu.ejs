@@ -18,17 +18,18 @@
 				<div class="col-lg-12 col-xl-12">
 					<div class="card">
 						<div class="card-header">
-							<button class="btn btn-primary custom-btn-card-header" data-toggle="modal" data-target="#modalSbu"><i class="fas fa-plus"></i> Tambah Data SBU</button>
+							<button class="btn btn-primary custom-btn-card-header" onclick="tambahSbu()"><i class="fas fa-plus"></i> Tambah Data SBU</button>
 						</div>
 						<div class="card-body">
-							
+
 							<div class="row">
 								<div class="col-12">
 									<div class="table-responsive">
 										<table class="table table-bordered" id="list-data">
-											<thead>                                 
+											<thead>
 												<tr>
 													<th rowspan="2" class="text-center">No.</th>
+													<th rowspan="2">No. Urut Data Nasional</th>
 													<th rowspan="2">Kode Subklasifikasi</th>
 													<th rowspan="2">Subklasifikasi</th>
 													<th colspan="2">Tanggal</th>
@@ -39,38 +40,11 @@
 													<th>Masa Berlaku</th>
 												</tr>
 											</thead>
-											<tbody>                                 
-											<tr>
-												<td class="text-center">1.</td>
-												<td>-</td>
-												<td>-</td>
-												<td>-</td>
-												<td>-</td>
-												<td>
-													<div class="w-100-flex" style="justify-content: center;">
-														<ul class="list-inline mb-0">
-														<li class="list-inline-item">
-															<div class="dropdown">
-																<a class="btn btn-secondary dropdown-toggle" href="#" role="button" id="dropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-																	<i class='fas fa-edit'></i>
-																</a>
-
-																<div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
-																	<a class="dropdown-item" href="#" data-toggle="modal" data-target="#modalSbu">Ubah Data SBU</a>
-																	<a class="dropdown-item" href="#" data-toggle="modal" data-target="#modalIzinSbu">Ubah Data Izin SBU</a>
-																	<!-- <a class="dropdown-item" href="#"></a> -->
-																</div>
-															</div>
-														</li>
-														<li class="list-inline-item"><button class=" btn btn-danger"><i class="fas fa-trash"></i></button></li>
-														</ul> 
-													</div>
-												</td>
-											</tr>
+											<tbody>
 											</tbody>
 										</table>
 									</div>
-								</div>	
+								</div>
 							</div>
 						</div>
 					</div>
@@ -91,11 +65,11 @@
 <% include ../../template-backoffice/footer.ejs %>
 
 <!-- Modal -->
- <div class="modal fade" id="modalSbu" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+ <div class="modal fade" id="modalSbu" tabindex="-1" aria-labelledby="judulModalSbu" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered">
     <div class="modal-content">
 		<div class="modal-header">
-			<h5 class="modal-title" id="exampleModalLabel">Tambah Data Sertifikat Badan Usaha (SBU)</h5>
+			<h5 class="modal-title" id="judulModalSbu">Tambah Data Sertifikat Badan Usaha (SBU)</h5>
 			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 			<span aria-hidden="true">&times;</span>
 			</button>
@@ -106,7 +80,7 @@
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">Kode Subklafisikasi</label>
 						<div class="col-sm-9">
-							<select class="form-control select2" name="" id="" style="width: 100%;">
+							<select class="form-control" name="sbu_id" id="sbu_id" style="width: 100%;">
 								<option value="">-- Pilih --</option>
 							</select>
 						</div>
@@ -115,7 +89,7 @@
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">Subklasifikasi</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="" disabled>
+							<input type="text" class="form-control" id="nama_sbu" disabled>
 						</div>
 					</div>
 				</div>
@@ -123,17 +97,17 @@
 		</div>
 		<div class="modal-footer">
 			<button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-			<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalIzinSbu">Simpan & Lanjut Input Data Izin SBU</button>
+			<button type="button" class="btn btn-primary" id="btn_simpan_sbu" onclick="simpanSbu()">Simpan & Lanjut Input Data Izin SBU</button>
 		</div>
     </div>
   </div>
 </div>
 
-<div class="modal fade" id="modalIzinSbu" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal fade" id="modalIzinSbu" tabindex="-1" aria-labelledby="judulModalIzin" aria-hidden="true">
   <div class="modal-dialog modal-xl modal-dialog-centered">
     <div class="modal-content">
 		<div class="modal-header">
-			<h5 class="modal-title" id="exampleModalLabel">Izin Sertifikat Badan Usaha<br/><small>Kode SBU</small></h5>
+			<h5 class="modal-title" id="judulModalIzin">Izin Sertifikat Badan Usaha<br/><small id="kode_sbu_izin">Kode SBU</small></h5>
 			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
 			<span aria-hidden="true">&times;</span>
 			</button>
@@ -144,63 +118,58 @@
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">No. Urut Data Nasional</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
-						</div>
-					</div>
-					<hr>
-					<div class="form-group row mb-0">
-						<label class="col-sm-3 col-form-label text-uppercase">Id Izin</label>
-						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
+							<input type="text" class="form-control" name="no_urut_nasional" id="no_urut_nasional">
 						</div>
 					</div>
 					<hr>
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">Jenis Usaha</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
+							<input type="text" class="form-control" name="jenis_usaha" id="jenis_usaha">
 						</div>
 					</div>
 					<hr>
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">Sifat</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
+							<input type="text" class="form-control" name="sifat" id="sifat">
 						</div>
 					</div>
 					<hr>
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">KBLI Inputan</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
+							<input type="text" class="form-control" name="kbli_inputan" id="kbli_inputan">
 						</div>
 					</div>
 					<hr>
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">Bentuk Badan Usaha</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
+							<input type="text" class="form-control" name="bentuk_bu" id="bentuk_bu">
 						</div>
 					</div>
 					<hr>
 					<div class="form-group row mb-0">
 						<label class="col-sm-3 col-form-label text-uppercase">Pelaksana Sertifikat</label>
 						<div class="col-sm-9">
-							<input type="text" class="form-control" name="" id="">
+							<input type="text" class="form-control" name="pelaksana_sertifikat" id="pelaksana_sertifikat">
 						</div>
 					</div>
-					<hr>
-					<div class="form-group row mb-0">
-						<label class="col-sm-3 col-form-label text-uppercase">Tanggal Ditetapkan</label>
-						<div class="col-sm-9">
-							<input type="date" class="form-control" name="" id="">
+					<div id="form_tanggal_izin">
+						<hr>
+						<div class="form-group row mb-0">
+							<label class="col-sm-3 col-form-label text-uppercase">Tanggal Ditetapkan</label>
+							<div class="col-sm-9">
+								<input type="date" class="form-control" name="tgl_ditetapkan" id="tgl_ditetapkan">
+							</div>
 						</div>
-					</div>
-					<hr>
-					<div class="form-group row mb-0">
-						<label class="col-sm-3 col-form-label text-uppercase">Tanggal Masa Berlaku</label>
-						<div class="col-sm-9">
-							<input type="date" class="form-control" name="" id="">
+						<hr>
+						<div class="form-group row mb-0">
+							<label class="col-sm-3 col-form-label text-uppercase">Tanggal Masa Berlaku</label>
+							<div class="col-sm-9">
+								<input type="date" class="form-control" name="tgl_masa_berlaku" id="tgl_masa_berlaku">
+							</div>
 						</div>
 					</div>
 				</div>
@@ -208,7 +177,62 @@
 		</div>
 		<div class="modal-footer">
 			<button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
-			<button type="button" class="btn btn-primary">Simpan SBU & Izin SBU</button>
+			<button type="button" class="btn btn-primary" id="btn_simpan_izin" onclick="simpanIzin()">Simpan SBU & Izin SBU</button>
+		</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="modalPerpanjangan" tabindex="-1" aria-labelledby="judulModalPerpanjangan" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+		<div class="modal-header">
+			<h5 class="modal-title" id="judulModalPerpanjangan">Perpanjangan Izin SBU<br/><small id="kode_sbu_perpanjangan">Kode SBU</small></h5>
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+			<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		<div class="modal-body">
+			<input type="hidden" id="perpanjangan_id">
+			<div class="row">
+				<div class="col-12">
+					<div class="form-group row mb-0">
+						<label class="col-sm-3 col-form-label text-uppercase">Tanggal Ditetapkan</label>
+						<div class="col-sm-9">
+							<input type="date" class="form-control" id="p_tgl_ditetapkan">
+						</div>
+					</div>
+					<hr>
+					<div class="form-group row mb-0">
+						<label class="col-sm-3 col-form-label text-uppercase">Tanggal Masa Berlaku</label>
+						<div class="col-sm-9">
+							<input type="date" class="form-control" id="p_tgl_masa_berlaku">
+						</div>
+					</div>
+					<hr>
+					<div class="text-right mb-3">
+						<button type="button" class="btn btn-secondary" id="btn_batal_perpanjangan" onclick="resetPerpanjangan()" style="display: none;">Batal Ubah</button>
+						<button type="button" class="btn btn-primary" id="btn_simpan_perpanjangan" onclick="simpanPerpanjangan()">Tambah Perpanjangan</button>
+					</div>
+					<div class="table-responsive">
+						<table class="table table-bordered w-100" id="list-izin">
+							<thead>
+								<tr>
+									<th class="text-center">No.</th>
+									<th>Tanggal Ditetapkan</th>
+									<th>Tanggal Masa Berlaku</th>
+									<th>Option</th>
+								</tr>
+							</thead>
+							<tbody>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="modal-footer">
+			<button type="button" class="btn btn-secondary" data-dismiss="modal">Tutup</button>
 		</div>
     </div>
   </div>
@@ -216,8 +240,14 @@
 
 <script type="text/javascript">
     var rooturl = ''
-    let data_table  =$('#list-data').DataTable({
-      "language": {
+    const anggotaId = '<%= anggotaId %>';
+    const izin_fields = ['no_urut_nasional', 'jenis_usaha', 'sifat', 'kbli_inputan', 'bentuk_bu', 'pelaksana_sertifikat'];
+    let master_sbu = {};
+    // mode modal: 'tambah' | 'ubah'; izin_aktif = id izin yang sedang diubah
+    let mode = 'tambah';
+    let izin_aktif = null;
+
+    const bahasa = {
           "sProcessing":   "Sedang memproses...",
           "sLengthMenu":   "_MENU_",
           "sZeroRecords":  "Tidak ditemukan data yang sesuai",
@@ -232,83 +262,264 @@
             "sNext":     "Selanjutnya",
             "sLast":     "Terakhir"
           }
-      },
+      };
+
+    function escapeHtml(text) {
+      return $('<div>').text(text == null ? '' : text).html();
+    }
+
+    function formatTanggal(tgl) {
+      if (!tgl) return '-';
+      let p = tgl.split('-');
+      return p[2] + '-' + p[1] + '-' + p[0];
+    }
+
+    function daftarSbu(text) {
+      if (!text) return '-';
+      return text.split('||').map(escapeHtml).join('<br/>');
+    }
+
+    let data_table  =$('#list-data').DataTable({
+      "language": bahasa,
       "processing": true,
-      // "ajax":  `${rooturl}/api_basic/list`,
-      // "columns": [
-      //   { "data": null},
-      //   { "data": null},
-      //   { "data": null,render: function(data){
-      //     let a = ''
-      //           if (data) {
-      //             a = `
-      //             <ul class="list-inline mb-0">
-      //               <li class="list-inline-item"><a href="${rooturl}/manajemen_basic/edit/${data}" class="btn btn-warning"><i class="fas fa-edit"></i></a></li>
-      //               <li class="list-inline-item"><button onclick="hapus(${data})" class="btn btn-danger"><i class="fa fa-trash"></i></button></li>
-      //             </ul></ul>`
-      //           }
-      //           return `<td><center>${a}</center></td>`
-      //   }},
-      // ],
+      "ajax": {
+        "url": `${rooturl}/anggota/sbu/${anggotaId}/list`,
+        "dataSrc": function(json) {
+          return (json && json.data) ? json.data : [];
+        }
+      },
+      "columns": [
+        { "data": null, "defaultContent": "", "sortable": false, "searchable": false },
+        { "data": "no_urut_nasional", "defaultContent": "-", "render": function(data) { return data ? escapeHtml(data) : '-'; } },
+        { "data": "kode_sbu", "defaultContent": "-", "render": daftarSbu },
+        { "data": "nama_sbu", "defaultContent": "-", "render": daftarSbu },
+        { "data": "tgl_ditetapkan", "defaultContent": "-", "render": formatTanggal },
+        { "data": "tgl_masa_berlaku", "defaultContent": "-", "render": formatTanggal },
+        { "data": "id", "sortable": false, "searchable": false, "render": function(data) {
+          return `
+          <div class="w-100-flex" style="justify-content: center;">
+            <ul class="list-inline mb-0">
+            <li class="list-inline-item">
+              <div class="dropdown">
+                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                  <i class='fas fa-edit'></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                  <a class="dropdown-item" href="#" onclick="ubahSbu(${data}); return false;">Ubah Data SBU</a>
+                  <a class="dropdown-item" href="#" onclick="ubahIzin(${data}); return false;">Ubah Data Izin SBU</a>
+                  <a class="dropdown-item" href="#" onclick="bukaPerpanjangan(${data}); return false;">Perpanjangan Izin SBU</a>
+                </div>
+              </div>
+            </li>
+            <li class="list-inline-item"><button class=" btn btn-danger" onclick="hapus(${data})"><i class="fas fa-trash"></i></button></li>
+            </ul>
+          </div>`
+        }},
+      ],
       "columnDefs": [
         { "width": "30px", "targets": 0},
-        { "width": "100px", "targets": 3}
+        { "width": "100px", "targets": 6},
+        { "className": "text-center", "targets": [0]}
       ],
     });
 
     data_table.on( 'draw.dt', function () {
-      let PageInfo = $('#data').DataTable().page.info();
+      let PageInfo = data_table.page.info();
       data_table.column(0, { page: 'current' }).nodes().each( function (cell, i) {
         cell.innerHTML = i + 1 + PageInfo.start;
       });
     });
 
 	let data_table2  =$('#list-izin').DataTable({
-      "language": {
-          "sProcessing":   "Sedang memproses...",
-          "sLengthMenu":   "_MENU_",
-          "sZeroRecords":  "Tidak ditemukan data yang sesuai",
-          "sInfo":         "Menampilkan _START_ sampai _END_ dari _TOTAL_ entri",
-          "sInfoEmpty":    "Menampilkan 0 sampai 0 dari 0 entri",
-          "sInfoFiltered": "(disaring dari _MAX_ entri keseluruhan)",
-          "sInfoPostFix":  "",
-          "sUrl":          "",
-          "oPaginate": {
-            "sFirst":    "Pertama",
-            "sPrevious": "Sebelumnya",
-            "sNext":     "Selanjutnya",
-            "sLast":     "Terakhir"
-          }
-      },
+      "language": bahasa,
       "processing": true,
-      // "ajax":  `${rooturl}/api_basic/list`,
-      // "columns": [
-      //   { "data": null},
-      //   { "data": null},
-      //   { "data": null,render: function(data){
-      //     let a = ''
-      //           if (data) {
-      //             a = `
-      //             <ul class="list-inline mb-0">
-      //               <li class="list-inline-item"><a href="${rooturl}/manajemen_basic/edit/${data}" class="btn btn-warning"><i class="fas fa-edit"></i></a></li>
-      //               <li class="list-inline-item"><button onclick="hapus(${data})" class="btn btn-danger"><i class="fa fa-trash"></i></button></li>
-      //             </ul></ul>`
-      //           }
-      //           return `<td><center>${a}</center></td>`
-      //   }},
-      // ],
+      "data": [],
+      "searching": false,
+      "lengthChange": false,
+      "order": [[2, 'desc']],
+      "columns": [
+        { "data": null, "defaultContent": "", "sortable": false },
+        { "data": "tgl_ditetapkan", "render": function(data, type) { return type === 'display' ? formatTanggal(data) : data; } },
+        { "data": "tgl_masa_berlaku", "render": function(data, type) { return type === 'display' ? formatTanggal(data) : data; } },
+        { "data": "id", "sortable": false, "render": function(data, type, row) {
+          return `
+          <ul class="list-inline mb-0">
+            <li class="list-inline-item"><button onclick="ubahPerpanjangan(${data}, '${row.tgl_ditetapkan || ''}', '${row.tgl_masa_berlaku || ''}')" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></button></li>
+            <li class="list-inline-item"><button onclick="hapusPerpanjangan(${data})" class="btn btn-danger btn-sm"><i class="fa fa-trash"></i></button></li>
+          </ul>`
+        }},
+      ],
       "columnDefs": [
         { "width": "30px", "targets": 0},
-        { "width": "100px", "targets": 3}
+        { "width": "100px", "targets": 3},
+        { "className": "text-center", "targets": [0, 3]}
       ],
     });
 
     data_table2.on( 'draw.dt', function () {
-      let PageInfo = $('#list-izin').DataTable().page.info();
+      let PageInfo = data_table2.page.info();
       data_table2.column(0, { page: 'current' }).nodes().each( function (cell, i) {
         cell.innerHTML = i + 1 + PageInfo.start;
       });
     });
+
+    // ---------- master SBU ----------
+    async function loadMasterSbu() {
+      try {
+        const hsl = await $.ajax({ url: rooturl + '/api/sbu', type: 'GET', dataType: 'json', cache: false });
+        master_sbu = {};
+        $('#sbu_id').empty().append('<option value="">-- Pilih --</option>');
+        (hsl.data || []).forEach(function (s) {
+          master_sbu[s.id] = s;
+          $('#sbu_id').append(new Option(s.kode_sbu + ' - ' + s.sbu, s.id, false, false));
+        });
+      } catch (err) {
+        console.error('Gagal memuat master SBU:', err);
+        swal({title: "Error", text: "Gagal memuat data master SBU", icon: "error", type: "error"});
+      }
+      if ($('#sbu_id').hasClass('select2-hidden-accessible')) {
+        $('#sbu_id').select2('destroy');
+      }
+      $('#sbu_id').select2({ dropdownParent: $('#modalSbu'), width: '100%' });
+    }
+
+    $('#sbu_id').on('change', function () {
+      let s = master_sbu[$(this).val()];
+      $('#nama_sbu').val(s ? s.sbu : '');
+    });
+
+    function kodeSbuTerpilih() {
+      let s = master_sbu[$('#sbu_id').val()];
+      return s ? s.kode_sbu : '';
+    }
+
+    function resetForm() {
+      $('#sbu_id').val('').trigger('change');
+      izin_fields.forEach(function (f) { $('#' + f).val(''); });
+      $('#tgl_ditetapkan').val('');
+      $('#tgl_masa_berlaku').val('');
+    }
+
+    // pindah modal setelah modal sebelumnya benar-benar tertutup agar backdrop tidak dobel
+    function gantiModal(dari, ke) {
+      $(dari).one('hidden.bs.modal', function () { $(ke).modal('show'); });
+      $(dari).modal('hide');
+    }
+
+    function tampilPesan(hsl, sukses) {
+      if (hsl.status === 200) {
+        swal({title: "Sukses", text: sukses, icon: "success", type: "success"});
+        data_table.ajax.reload(null, false);
+        return true;
+      }
+      swal({title: "Peringatan", text: hsl.message || "Gagal menyimpan data", icon: "warning", type: "warning"});
+      return false;
+    }
+
+    function gagal(xhr) {
+      swal({title: "Error", text: (xhr.responseJSON && xhr.responseJSON.data) || "Gagal menyimpan data", icon: "error", type: "error"});
+    }
+
+    // ---------- tambah ----------
+    async function tambahSbu() {
+      mode = 'tambah';
+      izin_aktif = null;
+      await loadMasterSbu();
+      resetForm();
+      $('#judulModalSbu').text('Tambah Data Sertifikat Badan Usaha (SBU)');
+      $('#btn_simpan_sbu').text('Simpan & Lanjut Input Data Izin SBU');
+      $('#judulModalIzin').html('Izin Sertifikat Badan Usaha<br/><small id="kode_sbu_izin"></small>');
+      $('#btn_simpan_izin').text('Simpan SBU & Izin SBU');
+      $('#form_tanggal_izin').show();
+      $('#modalSbu').modal('show');
+    }
+
+    function simpanSbu() {
+      if (!$('#sbu_id').val()) {
+        swal({title: "Peringatan", text: "Kode Subklasifikasi harus dipilih", icon: "warning", type: "warning"});
+        return;
+      }
+
+      if (mode == 'tambah') {
+        $('#kode_sbu_izin').text(kodeSbuTerpilih());
+        gantiModal('#modalSbu', '#modalIzinSbu');
+        return;
+      }
+
+      $.post(rooturl + '/anggota/sbu/update-sbu/' + izin_aktif, { sbu_id: $('#sbu_id').val() })
+        .then(function (hsl) {
+          if (tampilPesan(hsl, "Data SBU berhasil diubah")) $('#modalSbu').modal('hide');
+        }, gagal);
+    }
+
+    async function simpanIzin() {
+      let data = {};
+      izin_fields.forEach(function (f) { data[f] = $('#' + f).val(); });
+
+      if (mode == 'tambah') {
+        const will_insert = await swal({
+          title: "Tambah Data",
+          text: "Apakah anda akan menambahkan data ini?",
+          icon: "warning",
+          dangerMode: true,
+          buttons: ["Tidak", "Ya"],
+        });
+        if (!will_insert) return;
+
+        data.sbu_id = $('#sbu_id').val();
+        data.tgl_ditetapkan = $('#tgl_ditetapkan').val();
+        data.tgl_masa_berlaku = $('#tgl_masa_berlaku').val();
+
+        $.post(rooturl + '/anggota/sbu/' + anggotaId + '/save', data)
+          .then(function (hsl) {
+            if (tampilPesan(hsl, "Data berhasil disimpan")) $('#modalIzinSbu').modal('hide');
+          }, gagal);
+        return;
+      }
+
+      $.post(rooturl + '/anggota/sbu/update-izin/' + izin_aktif, data)
+        .then(function (hsl) {
+          if (tampilPesan(hsl, "Data izin berhasil diubah")) $('#modalIzinSbu').modal('hide');
+        }, gagal);
+    }
+
+    // ---------- ubah ----------
+    async function ambilDetail(id) {
+      try {
+        await loadMasterSbu();
+        const hsl = await $.get(rooturl + '/anggota/sbu-detail/' + id);
+        if (hsl.status !== 200) {
+          swal({title: "Error", text: hsl.message, icon: "error", type: "error"});
+          return false;
+        }
+        mode = 'ubah';
+        izin_aktif = id;
+        resetForm();
+        $('#sbu_id').val(String(hsl.data.sbu_id[0] || '')).trigger('change');
+        izin_fields.forEach(function (f) { $('#' + f).val(hsl.data[f] || ''); });
+        return true;
+      } catch (err) {
+        gagal(err);
+        return false;
+      }
+    }
+
+    async function ubahSbu(id) {
+      if (!await ambilDetail(id)) return;
+      $('#judulModalSbu').text('Ubah Data Sertifikat Badan Usaha (SBU)');
+      $('#btn_simpan_sbu').text('Simpan Data SBU');
+      $('#modalSbu').modal('show');
+    }
+
+    async function ubahIzin(id) {
+      if (!await ambilDetail(id)) return;
+      $('#judulModalIzin').html('Ubah Izin Sertifikat Badan Usaha<br/><small id="kode_sbu_izin"></small>');
+      $('#kode_sbu_izin').text(kodeSbuTerpilih());
+      $('#btn_simpan_izin').text('Simpan Izin SBU');
+      // tanggal dikelola lewat menu Perpanjangan Izin SBU
+      $('#form_tanggal_izin').hide();
+      $('#modalIzinSbu').modal('show');
+    }
 
     async function hapus(id) {
       const willDelete = await swal({
@@ -318,11 +529,85 @@
         dangerMode: true,
         buttons: ["Tidak", "Ya"],
       });
-            
+
       if ( willDelete) {
-        $.get(rooturl+"/manajemen_basic/hapus/"+id).then(function (hsl) {
+        $.get(rooturl+"/anggota/sbu/hapus/"+id).then(function (hsl) {
           swal({title:text_delete.title,text:text_delete.text, icon: text_delete.icon, type:text_delete.type})
-          data_table.ajax.url(rooturl+"/manajemen_basic/list").load();
+          data_table.ajax.reload(null, false);
+        })
+      }
+    }
+
+    // ---------- perpanjangan ----------
+    function loadPerpanjangan() {
+      $.get(rooturl + '/anggota/perpanjangan/' + izin_aktif + '/list').then(function (hsl) {
+        data_table2.clear().rows.add(hsl.data || []).draw();
+      });
+    }
+
+    function resetPerpanjangan() {
+      $('#perpanjangan_id').val('');
+      $('#p_tgl_ditetapkan').val('');
+      $('#p_tgl_masa_berlaku').val('');
+      $('#btn_simpan_perpanjangan').text('Tambah Perpanjangan');
+      $('#btn_batal_perpanjangan').hide();
+    }
+
+    async function bukaPerpanjangan(id) {
+      if (!await ambilDetail(id)) return;
+      $('#kode_sbu_perpanjangan').text(kodeSbuTerpilih());
+      resetPerpanjangan();
+      data_table2.clear().draw();
+      loadPerpanjangan();
+      $('#modalPerpanjangan').modal('show');
+    }
+
+    function ubahPerpanjangan(id, tgl_ditetapkan, tgl_masa_berlaku) {
+      $('#perpanjangan_id').val(id);
+      $('#p_tgl_ditetapkan').val(tgl_ditetapkan);
+      $('#p_tgl_masa_berlaku').val(tgl_masa_berlaku);
+      $('#btn_simpan_perpanjangan').text('Simpan Perubahan');
+      $('#btn_batal_perpanjangan').show();
+    }
+
+    function simpanPerpanjangan() {
+      let data = {
+        tgl_ditetapkan: $('#p_tgl_ditetapkan').val(),
+        tgl_masa_berlaku: $('#p_tgl_masa_berlaku').val()
+      };
+      if (!data.tgl_ditetapkan || !data.tgl_masa_berlaku) {
+        swal({title: "Peringatan", text: "Tanggal ditetapkan dan masa berlaku harus diisi", icon: "warning", type: "warning"});
+        return;
+      }
+
+      let id = $('#perpanjangan_id').val();
+      let url = id
+        ? rooturl + '/anggota/perpanjangan/update/' + id
+        : rooturl + '/anggota/perpanjangan/' + izin_aktif + '/save';
+
+      $.post(url, data).then(function (hsl) {
+        if (tampilPesan(hsl, "Data perpanjangan berhasil disimpan")) {
+          resetPerpanjangan();
+          loadPerpanjangan();
+        }
+      }, gagal);
+    }
+
+    async function hapusPerpanjangan(id) {
+      const willDelete = await swal({
+        title: "Hapus Data",
+        text: "Apakah anda akan menghapus data perpanjangan ini?",
+        icon: "warning",
+        dangerMode: true,
+        buttons: ["Tidak", "Ya"],
+      });
+
+      if (willDelete) {
+        $.get(rooturl + "/anggota/perpanjangan/hapus/" + id).then(function (hsl) {
+          swal({title:text_delete.title,text:text_delete.text, icon: text_delete.icon, type:text_delete.type})
+          resetPerpanjangan();
+          loadPerpanjangan();
+          data_table.ajax.reload(null, false);
         })
       }
     }

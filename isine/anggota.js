@@ -1244,7 +1244,332 @@ router.get('/sbu/:id', cek_login, async function(req, res) {
     }
 })
 
+const izin_fields = ['no_urut_nasional', 'jenis_usaha', 'sifat', 'kbli_inputan', 'bentuk_bu', 'pelaksana_sertifikat'];
+
+function ambil_field(body, fields) {
+    let hasil = {};
+    fields.forEach(function(f) {
+        if (body[f] !== undefined) {
+            hasil[f] = body[f] === '' ? null : body[f];
+        }
+    });
+    return hasil;
+}
+
+function ambil_sbu_ids(body) {
+    let ids = body['sbu_id[]'] || body.sbu_id || [];
+    if (!Array.isArray(ids)) ids = [ids];
+    return ids.filter(function(v) { return v !== '' && v !== null; });
+}
+
+// API list izin SBU milik anggota (beserta SBU dan perpanjangan terakhir)
+router.get('/sbu/:id/list', cek_login, async function(req, res) {
+    try {
+        const anggotaId = req.params.id;
+
+        const data = await sql_enak.raw(`
+            select i.*,
+                GROUP_CONCAT(s.kode_sbu ORDER BY s.kode_sbu SEPARATOR '||') as kode_sbu,
+                GROUP_CONCAT(s.sbu ORDER BY s.kode_sbu SEPARATOR '||') as nama_sbu,
+                (select DATE_FORMAT(p.tgl_ditetapkan, '%Y-%m-%d') from perpanjangan_izin p
+                    where p.izin_id = i.id and p.deleted_at is null
+                    order by p.tgl_masa_berlaku desc, p.id desc limit 1) as tgl_ditetapkan,
+                (select DATE_FORMAT(p.tgl_masa_berlaku, '%Y-%m-%d') from perpanjangan_izin p
+                    where p.izin_id = i.id and p.deleted_at is null
+                    order by p.tgl_masa_berlaku desc, p.id desc limit 1) as tgl_masa_berlaku
+            from izin i
+            left join poll_izin pi on pi.izin_id = i.id and pi.deleted_at is null
+            left join sbu s on s.id = pi.sbu_id and s.deleted_at is null
+            where i.anggota_id = ? and i.deleted_at is null
+            group by i.id
+            order by i.id desc`, [anggotaId]);
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: data[0]
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+// API detail izin SBU (untuk form edit)
+router.get('/sbu-detail/:izin_id', cek_login, async function(req, res) {
+    try {
+        const izinId = req.params.izin_id;
+
+        const izin = await sql_enak('izin')
+            .where('id', izinId)
+            .where('deleted_at', null)
+            .first();
+
+        if (!izin) {
+            return res.status(404).json({
+                status: 404,
+                message: "izin tidak ditemukan",
+                data: null
+            });
+        }
+
+        const sbu = await sql_enak('poll_izin')
+            .where('izin_id', izinId)
+            .where('deleted_at', null)
+            .pluck('sbu_id');
+
+        izin.sbu_id = sbu;
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: izin
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+// API simpan izin baru + SBU + perpanjangan pertama
+router.post('/sbu/:id/save', cek_login, async function(req, res) {
+    try {
+        const anggotaId = req.params.id;
+        let post = req.body;
+        const sbuIds = ambil_sbu_ids(post);
+
+        if (sbuIds.length == 0) {
+            return res.status(201).json({
+                status: 201,
+                message: "SBU belum dipilih",
+                data: null
+            });
+        }
+
+        let izinId;
+        await sql_enak.transaction(async function(trx) {
+            let izin = ambil_field(post, izin_fields);
+            izin.anggota_id = anggotaId;
+            izin.created_at = new Date();
+
+            const result = await trx('izin').insert(izin);
+            izinId = result[0];
+
+            await trx('poll_izin').insert(sbuIds.map(function(sbuId) {
+                return { izin_id: izinId, sbu_id: sbuId, created_at: new Date() };
+            }));
+
+            if (post.tgl_ditetapkan || post.tgl_masa_berlaku) {
+                await trx('perpanjangan_izin').insert({
+                    izin_id: izinId,
+                    tgl_ditetapkan: post.tgl_ditetapkan || null,
+                    tgl_masa_berlaku: post.tgl_masa_berlaku || null,
+                    created_at: new Date()
+                });
+            }
+        });
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: izinId
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+// API update daftar SBU pada izin
+router.post('/sbu/update-sbu/:izin_id', cek_login, async function(req, res) {
+    try {
+        const izinId = req.params.izin_id;
+        const sbuIds = ambil_sbu_ids(req.body);
+
+        if (sbuIds.length == 0) {
+            return res.status(201).json({
+                status: 201,
+                message: "SBU belum dipilih",
+                data: null
+            });
+        }
+
+        // poll_izin punya unique (izin_id, sbu_id), jadi relasi lama dihapus permanen
+        await sql_enak.transaction(async function(trx) {
+            await trx('poll_izin').where('izin_id', izinId).del();
+            await trx('poll_izin').insert(sbuIds.map(function(sbuId) {
+                return { izin_id: izinId, sbu_id: sbuId, created_at: new Date() };
+            }));
+        });
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: "SBU berhasil diupdate"
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+// API update data izin
+router.post('/sbu/update-izin/:izin_id', cek_login, async function(req, res) {
+    try {
+        const izinId = req.params.izin_id;
+
+        await sql_enak('izin')
+            .where('id', izinId)
+            .update(ambil_field(req.body, izin_fields));
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: "izin berhasil diupdate"
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+// API delete izin (soft delete)
+router.get('/sbu/hapus/:izin_id', cek_login, async function(req, res) {
+    try {
+        await sql_enak('izin')
+            .where('id', req.params.izin_id)
+            .update({ deleted_at: new Date() });
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: "izin berhasil dihapus"
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
 // ==================== END OF SBU ====================
+
+// PERPANJANGAN IZIN
+
+router.get('/perpanjangan/:izin_id/list', cek_login, async function(req, res) {
+    try {
+        const data = await sql_enak('perpanjangan_izin')
+            .select('id', 'izin_id',
+                sql_enak.raw("DATE_FORMAT(tgl_ditetapkan, '%Y-%m-%d') as tgl_ditetapkan"),
+                sql_enak.raw("DATE_FORMAT(tgl_masa_berlaku, '%Y-%m-%d') as tgl_masa_berlaku"))
+            .where('izin_id', req.params.izin_id)
+            .where('deleted_at', null)
+            .orderBy('tgl_masa_berlaku', 'desc');
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: data
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+router.post('/perpanjangan/:izin_id/save', cek_login, async function(req, res) {
+    try {
+        let post = ambil_field(req.body, ['tgl_ditetapkan', 'tgl_masa_berlaku']);
+        post.izin_id = req.params.izin_id;
+        post.created_at = new Date();
+
+        const result = await sql_enak('perpanjangan_izin').insert(post);
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: result
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+router.post('/perpanjangan/update/:id', cek_login, async function(req, res) {
+    try {
+        await sql_enak('perpanjangan_izin')
+            .where('id', req.params.id)
+            .update(ambil_field(req.body, ['tgl_ditetapkan', 'tgl_masa_berlaku']));
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: "perpanjangan berhasil diupdate"
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+router.get('/perpanjangan/hapus/:id', cek_login, async function(req, res) {
+    try {
+        await sql_enak('perpanjangan_izin')
+            .where('id', req.params.id)
+            .update({ deleted_at: new Date() });
+
+        res.status(200).json({
+            status: 200,
+            message: "sukses",
+            data: "perpanjangan berhasil dihapus"
+        });
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            status: 500,
+            message: "gagal",
+            data: err.message
+        });
+    }
+});
+
+// ==================== END OF PERPANJANGAN IZIN ====================
 
 
 module.exports = router;

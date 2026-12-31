@@ -144,6 +144,21 @@ router.post('/chart_tagihan', async function(req, res) {
     }
 });
 
+// Master SBU (untuk pilihan select2 di halaman anggota/sbu)
+router.get('/sbu', async function(req, res) {
+  try {
+    let data = await sql_enak('sbu')
+      .select('id', 'kode_sbu', 'sbu')
+      .whereNull('deleted_at')
+      .orderBy('kode_sbu', 'asc');
+
+    res.json({status:200,pesan:'sukses',data:data})
+  } catch (error) {
+    console.log(error);
+    res.json({status:500,pesan:'gagal',data:error})
+  }
+})
+
 // Fungsi untuk mengisi bulan yang hilang
 function fillMissingMonths(data, allMonths) {
     let dataMap = {};
